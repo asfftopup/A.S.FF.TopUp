@@ -855,19 +855,18 @@
   </nav>
 
   <script>
-    // ঐচ্ছিক: Cloudflare Worker URL দিলে ফ্রন্টএন্ড সরাসরি Key/Token ছাড়া সুরক্ষিতভাবে কাজ করবে।
-    // খালি রাখলে সরাসরি নিচের JSONBin / Telegram কনফিগ ব্যবহার করবে।
-    const WORKER_PROXY_URL = "";
+    // Cloudflare Worker Proxy URL সেট করা হয়েছে — এটি ব্যবহার করলে সরাসরি API Key/Token ছাড়াই সুরক্ষিতভাবে কাজ করবে।
+    const WORKER_PROXY_URL = "https://bold-forest-43ee.indiagmail6817246793.workers.dev";
 
     const JSONBIN_BIN_ID = "6b067cb4ac6210605aa290d1";
-    const JSONBIN_API_KEY = "$2a$10$AhZsafNeOZouWRx4.UglpOBFprt4lAhYP9a11LA8MMO5OIkaeMWm6";
+    const JSONBIN_API_KEY = "";
     const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
 
     const ADMIN_EMAIL = "mdassadikislambd123@gmail";
     const ADMIN_PASSWORD = "/like bd 6817246793";
 
-    const TELEGRAM_BOT_TOKEN = "9120055505:AAHFGkjefGTxTEulB16xGbaOgu2AifHPoKg";
-    const TELEGRAM_CHAT_ID = "7283303333";
+    const TELEGRAM_BOT_TOKEN = "";
+    const TELEGRAM_CHAT_ID = "";
 
     const PROFILE_IMAGE_URL = "https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg";
     const WEBSITE_BASE_URL = "https://tinyurl.com/AS-FF-TopUp";
