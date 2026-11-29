@@ -425,6 +425,7 @@
       font-weight: 600;
       color: #60a5fa;
       min-height: 18px;
+      word-break: break-word;
     }
 
     .order-box {
@@ -875,7 +876,6 @@
   </nav>
 
   <script>
-    // ঠিক করা হয়েছে: ওয়ার্কার লিংক খালি রাখা হয়েছে যাতে সরাসরি JSONBin কাজ করে
     const WORKER_PROXY_URL = "";
 
     const JSONBIN_BIN_ID = "6b067cb4ac6210605aa290d1";
@@ -962,6 +962,15 @@
     const ticketsList = document.getElementById("ticketsList");
     const refreshBtn = document.getElementById("refreshBtn");
     const navButtons = document.querySelectorAll(".dock-btn");
+
+    function formatFetchError(err, actionLabel = "API") {
+      const name = err && err.name ? err.name : "Error";
+      const message = err && err.message ? err.message : "Unknown error";
+      if (message === "Failed to fetch" || name === "TypeError") {
+        return `${actionLabel} Failed to fetch (${name}): নেটওয়ার্ক সংযোগ, Ad-Blocker/DNS/VPN, অথবা JSONBin-এর CORS/হোস্ট রিকোয়েস্ট ব্লক হয়েছে।`;
+      }
+      return `${actionLabel} Error (${name}): ${message}`;
+    }
 
     async function sha256Hex(plainText) {
       const encoder = new TextEncoder();
@@ -1194,31 +1203,31 @@
     }
 
     async function fetchCloudState() {
-      if (WORKER_PROXY_URL) {
-        try {
-          const res = await fetch(`${WORKER_PROXY_URL}/state`, { method: "GET" });
-          if (res.ok) {
-            const data = await res.json();
-            return {
-              orders: Array.isArray(data.orders) ? data.orders : [],
-              users: Array.isArray(data.users) ? data.users : [],
-              tickets: Array.isArray(data.tickets) ? data.tickets : [],
-              paymentConfig: data.paymentConfig || null
-            };
+      const cleanBinId = String(JSONBIN_BIN_ID || "").trim();
+      const cleanApiKey = String(JSONBIN_API_KEY || "").trim();
+      const endpoint = `https://api.jsonbin.io/v3/b/${cleanBinId}/latest?meta=false`;
+
+      let res;
+      try {
+        res = await fetch(endpoint, {
+          method: "GET",
+          headers: {
+            "X-Master-Key": cleanApiKey
           }
-        } catch (e) {
-          console.warn("Proxy failed, falling back to direct JSONBin:", e);
-        }
+        });
+      } catch (netErr) {
+        throw new Error(formatFetchError(netErr, "JSONBin GET"));
       }
 
-      const res = await fetch(`${JSONBIN_URL}/latest`, {
-        method: "GET",
-        headers: {
-          "X-Master-Key": JSONBIN_API_KEY,
-          "X-Bin-Meta": "false"
-        }
-      });
-      if (!res.ok) throw new Error(`JSONBin GET Error: ${res.status}`);
+      if (!res.ok) {
+        let details = "";
+        try {
+          const errJson = await res.json();
+          details = errJson && errJson.message ? ` - ${errJson.message}` : "";
+        } catch {}
+        throw new Error(`JSONBin GET HTTP ${res.status}${details}`);
+      }
+
       const data = await res.json();
       const record = data && data.record ? data.record : data;
       return {
@@ -1230,6 +1239,10 @@
     }
 
     async function saveCloudState(nextState) {
+      const cleanBinId = String(JSONBIN_BIN_ID || "").trim();
+      const cleanApiKey = String(JSONBIN_API_KEY || "").trim();
+      const endpoint = `https://api.jsonbin.io/v3/b/${cleanBinId}`;
+
       const payloadData = {
         orders: nextState.orders,
         users: nextState.users,
@@ -1237,31 +1250,29 @@
         paymentConfig: nextState.paymentConfig || paymentConfig
       };
 
-      if (WORKER_PROXY_URL) {
-        try {
-          const res = await fetch(`${WORKER_PROXY_URL}/state`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payloadData)
-          });
-          if (res.ok) {
-            cachedState = { ...nextState, paymentConfig: payloadData.paymentConfig };
-            return await res.json();
-          }
-        } catch (e) {
-          console.warn("Proxy PUT failed, falling back to direct JSONBin:", e);
-        }
+      let res;
+      try {
+        res = await fetch(endpoint, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Master-Key": cleanApiKey
+          },
+          body: JSON.stringify(payloadData)
+        });
+      } catch (netErr) {
+        throw new Error(formatFetchError(netErr, "JSONBin PUT"));
       }
 
-      const res = await fetch(JSONBIN_URL, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Master-Key": JSONBIN_API_KEY
-        },
-        body: JSON.stringify(payloadData)
-      });
-      if (!res.ok) throw new Error(`JSONBin PUT Error: ${res.status}`);
+      if (!res.ok) {
+        let details = "";
+        try {
+          const errJson = await res.json();
+          details = errJson && errJson.message ? ` - ${errJson.message}` : "";
+        } catch {}
+        throw new Error(`JSONBin PUT HTTP ${res.status}${details}`);
+      }
+
       cachedState = { ...nextState, paymentConfig: payloadData.paymentConfig };
       return await res.json();
     }
@@ -1275,24 +1286,6 @@
             ]
           }
         : undefined;
-
-      if (WORKER_PROXY_URL) {
-        try {
-          const res = await fetch(`${WORKER_PROXY_URL}/notify`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              caption: captionText,
-              withPhoto: Boolean(withPhoto),
-              photoUrl: PROFILE_IMAGE_URL,
-              replyMarkup: keyboard || null
-            })
-          });
-          if (res.ok) return;
-        } catch (err) {
-          console.warn("Proxy notify failed, falling back to direct Telegram:", err);
-        }
-      }
 
       if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
       try {
