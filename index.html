@@ -8,14 +8,9 @@
 
   <!-- Firebase SDK (Use a <script> tag / Module CDN Method) -->
   <script type="module">
-    // Import the functions you need from the SDKs you need
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
-    // TODO: Add SDKs for Firebase products that you want to use
-    // https://firebase.google.com/docs/web/setup#available-libraries
 
-    // Your web app's Firebase configuration
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
     const firebaseConfig = {
       apiKey: "AIzaSyCE-FEVFOaGRaDHSk-Wz9v5q3D5Ma6weFA",
       authDomain: "as-ff-topup.firebaseapp.com",
@@ -26,7 +21,6 @@
       measurementId: "G-RXBG2THFP6"
     };
 
-    // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const analytics = getAnalytics(app);
   </script>
@@ -881,7 +875,8 @@
   </nav>
 
   <script>
-    const WORKER_PROXY_URL = "https://bold-forest-43ee.indiagmail6817246793.workers.dev";
+    // ঠিক করা হয়েছে: ওয়ার্কার লিংক খালি রাখা হয়েছে যাতে সরাসরি JSONBin কাজ করে
+    const WORKER_PROXY_URL = "";
 
     const JSONBIN_BIN_ID = "6b067cb4ac6210605aa290d1";
     const JSONBIN_API_KEY = "$2a$10$hFnsw8RXKpBMnoN9zhWweOIDv7RM.6JridYInXonsAzcZcD2UoPTC";
@@ -1200,24 +1195,32 @@
 
     async function fetchCloudState() {
       if (WORKER_PROXY_URL) {
-        const res = await fetch(`${WORKER_PROXY_URL}/state`, { method: "GET" });
-        if (!res.ok) throw new Error(`Proxy GET Error: ${res.status}`);
-        const data = await res.json();
-        return {
-          orders: Array.isArray(data.orders) ? data.orders : [],
-          users: Array.isArray(data.users) ? data.users : [],
-          tickets: Array.isArray(data.tickets) ? data.tickets : [],
-          paymentConfig: data.paymentConfig || null
-        };
+        try {
+          const res = await fetch(`${WORKER_PROXY_URL}/state`, { method: "GET" });
+          if (res.ok) {
+            const data = await res.json();
+            return {
+              orders: Array.isArray(data.orders) ? data.orders : [],
+              users: Array.isArray(data.users) ? data.users : [],
+              tickets: Array.isArray(data.tickets) ? data.tickets : [],
+              paymentConfig: data.paymentConfig || null
+            };
+          }
+        } catch (e) {
+          console.warn("Proxy failed, falling back to direct JSONBin:", e);
+        }
       }
 
       const res = await fetch(`${JSONBIN_URL}/latest`, {
         method: "GET",
-        headers: { "X-Master-Key": JSONBIN_API_KEY }
+        headers: {
+          "X-Master-Key": JSONBIN_API_KEY,
+          "X-Bin-Meta": "false"
+        }
       });
       if (!res.ok) throw new Error(`JSONBin GET Error: ${res.status}`);
       const data = await res.json();
-      const record = data && data.record ? data.record : {};
+      const record = data && data.record ? data.record : data;
       return {
         orders: Array.isArray(record.orders) ? record.orders : [],
         users: Array.isArray(record.users) ? record.users : [],
@@ -1235,14 +1238,19 @@
       };
 
       if (WORKER_PROXY_URL) {
-        const res = await fetch(`${WORKER_PROXY_URL}/state`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payloadData)
-        });
-        if (!res.ok) throw new Error(`Proxy PUT Error: ${res.status}`);
-        cachedState = { ...nextState, paymentConfig: payloadData.paymentConfig };
-        return await res.json();
+        try {
+          const res = await fetch(`${WORKER_PROXY_URL}/state`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payloadData)
+          });
+          if (res.ok) {
+            cachedState = { ...nextState, paymentConfig: payloadData.paymentConfig };
+            return await res.json();
+          }
+        } catch (e) {
+          console.warn("Proxy PUT failed, falling back to direct JSONBin:", e);
+        }
       }
 
       const res = await fetch(JSONBIN_URL, {
@@ -1270,7 +1278,7 @@
 
       if (WORKER_PROXY_URL) {
         try {
-          await fetch(`${WORKER_PROXY_URL}/notify`, {
+          const res = await fetch(`${WORKER_PROXY_URL}/notify`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -1280,10 +1288,10 @@
               replyMarkup: keyboard || null
             })
           });
+          if (res.ok) return;
         } catch (err) {
-          console.error(err);
+          console.warn("Proxy notify failed, falling back to direct Telegram:", err);
         }
-        return;
       }
 
       if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
