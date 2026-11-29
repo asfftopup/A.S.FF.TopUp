@@ -5,6 +5,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A.S FF TopUp — Official Store</title>
+
+  <!-- Firebase SDK (CDN Script Tag) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCE-FEVFOaGRaDHSk-Wz9v5q3D5Ma6weFA",
+      authDomain: "as-ff-topup.firebaseapp.com",
+      projectId: "as-ff-topup",
+      storageBucket: "as-ff-topup.firebasestorage.app",
+      messagingSenderId: "22387329816",
+      appId: "1:22387329816:web:0a61675d74cade0d7fac6d",
+      measurementId: "G-RXBG2THFP6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+  </script>
+
   <style>
     :root {
       --bg: #0b1020;
@@ -855,7 +875,6 @@
   </nav>
 
   <script>
-    // Cloudflare Worker Proxy URL সেট করা হয়েছে — এটি ব্যবহার করলে সরাসরি API Key/Token ছাড়াই সুরক্ষিতভাবে কাজ করবে।
     const WORKER_PROXY_URL = "https://bold-forest-43ee.indiagmail6817246793.workers.dev";
 
     const JSONBIN_BIN_ID = "6b067cb4ac6210605aa290d1";
