@@ -1105,7 +1105,6 @@
       <div id="specialOfferDesc" style="font-size:12px; color:#e2e8f0; margin-top:3px;">নিয়মিত আপডেট ও বিশেষ ছাড়ের প্যাকেজ দেখতে নিচের প্যাকেজ বক্স চেক করুন।</div>
     </div>
 
-    <!-- Live Customizable Social Support Grid -->
     <div class="quick-social-grid">
       <a id="linkTgSupport" href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="q-social-card">
         <div class="q-icon qi-tg">✈️</div>
@@ -1268,7 +1267,6 @@
     </section>
 
     <section id="tabOrdersList" class="panel hidden">
-      <!-- Admin Full Live Customization Controls -->
       <div id="adminPriceManager" class="admin-box hidden">
         <h3>স্পেশাল প্যাকেজ ও সব প্যাকেজের নাম-দাম কাস্টমাইজ করুন</h3>
         <p class="panel-sub">যেকোনো প্যাকেজের নাম বা টাকা বদলে সেভ করলে সব গ্রাহক সাথে সাথে দেখতে ও অর্ডার করতে পারবে।</p>
@@ -1280,8 +1278,11 @@
       </div>
 
       <div id="adminStoreCustomizer" class="admin-box hidden">
-        <h3>স্পেশাল অফার, নোটিশ ও সোশ্যাল অ্যাকাউন্ট লিঙ্ক কাস্টমাইজ করুন</h3>
+        <h3>পপআপ সতর্কতা, স্পেশাল অফার, নোটিশ ও সোশ্যাল লিঙ্ক কাস্টমাইজ করুন</h3>
         <form id="storeCustomizeForm">
+          <label for="adminPopupWarning" class="field-label">পপআপ সতর্কতা / নীতিবাচক নোটিশ বার্তা</label>
+          <textarea id="adminPopupWarning" placeholder="১৮ বছরের নিচে টপ-আপ নিষেধ, বেআইনি লেনদেন বা নীতিগত সতর্কতা লিখুন..." required></textarea>
+
           <label for="adminSpecialTitle" class="field-label">স্পেশাল প্যাকেজ হেডিং</label>
           <input type="text" id="adminSpecialTitle" placeholder="যেমন: বিশেষ ফ্ল্যাশ ডায়মন্ড অফার" required />
 
@@ -1416,7 +1417,6 @@
     const LOGO_IMAGE_URL = "https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg";
 
     const SESSION_KEY = "as_ff_topup_session_v9";
-    const WELCOME_SESSION_KEY = "as_ff_topup_welcome_v3";
 
     const PROCESSING_DURATION_MS = 5000;
     const ADMIN_COMPLETE_DURATION_MS = 180000;
@@ -1424,6 +1424,7 @@
     const DEFAULT_ROCKET_NUM = "01820313593";
 
     const DEFAULT_STORE_CONFIG = {
+      popupWarning: "১৮ বছরের নিচে টপ-আপ নিষেধ। নাবালক বা অপ্রাপ্তবয়স্কদের নিজ দায়িত্বে লেনদেন করা অনুচিত; কোনো ভুল তথ্য, প্রতারণা বা বেআইনি লেনদেনের জন্য কর্তৃপক্ষ দায়ী নয়। হালাল ও সৎ ব্যবসাই আমাদের মূল অঙ্গীকার।",
       specialTitle: "মেগা ডায়মন্ড ও মেম্বারশিপ স্পেশাল অফার",
       specialDesc: "নিয়মিত আপডেট ও বিশেষ ছাড়ের প্যাকেজ দেখতে নিচের প্যাকেজ বক্স চেক করুন।",
       liveNotice: "হালাল ও সৎ ব্যবসাই আমাদের অঙ্গীকার। দ্রুততম সময়ে ডায়মন্ড ও লাইক সার্ভিস চালু আছে।",
@@ -1451,6 +1452,7 @@
     let activeTab = "order";
     let authMode = "register";
     let showAdminBox = false;
+    let popupShownInSession = false;
     let cachedState = {
       orders: [],
       users: [],
@@ -1709,6 +1711,7 @@
 
     function fillAdminStoreForm() {
       const cfg = getActiveStoreConfig();
+      document.getElementById("adminPopupWarning").value = cfg.popupWarning;
       document.getElementById("adminSpecialTitle").value = cfg.specialTitle;
       document.getElementById("adminSpecialDesc").value = cfg.specialDesc;
       document.getElementById("adminLiveNotice").value = cfg.liveNotice;
@@ -1976,11 +1979,10 @@
       return await res.json();
     }
 
-    function showWelcomeModalOnce() {
-      try {
-        if (sessionStorage.getItem(WELCOME_SESSION_KEY) === "1") return;
-        sessionStorage.setItem(WELCOME_SESSION_KEY, "1");
-      } catch {}
+    function showWelcomePopupModal() {
+      if (popupShownInSession) return;
+      popupShownInSession = true;
+      const cfg = getActiveStoreConfig();
 
       modalContainer.classList.remove("hidden");
       modalContainer.innerHTML = `
@@ -1988,17 +1990,16 @@
           <div class="logo-badge" style="margin: 0 auto 14px; width: 76px; height: 76px; font-size: 28px;">
             <img src="${escapeHtml(LOGO_IMAGE_URL)}" alt="A.S FF TopUp" onerror="this.onerror=null; this.parentElement.textContent='AS';" />
           </div>
-          <span style="display:inline-block; background:rgba(34,197,94,0.16); color:#4ade80; padding:4px 14px; border-radius:999px; font-weight:800; font-size:13px; margin-bottom:10px;">আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ</span>
-          <h2 style="margin: 0 0 10px; font-size: 22px;">A.S FF TopUp — Official Store</h2>
-          <p class="panel-sub" style="color:#e2e8f0; font-size:14px; line-height:1.65; text-align:left;">
-            “হালাল ও সৎ ব্যবসাই আমাদের মূল অঙ্গীকার। প্রতিটি কাস্টমারের আমানত রক্ষা করা এবং ১০০% বিশ্বস্ততা ও স্বচ্ছতার সাথে দ্রুততম সময়ে ডায়মন্ড ও লাইক সার্ভিস পৌঁছে দেওয়াই আমাদের লক্ষ্য।”
+          <span style="display:inline-block; background:rgba(239,68,68,0.16); color:#fca5a5; padding:4px 14px; border-radius:999px; font-weight:800; font-size:12px; margin-bottom:10px;">⚠️ জরুরি সতর্কতা ও নীতিমালা</span>
+          <h2 style="margin: 0 0 10px; font-size: 21px;">A.S FF TopUp — Official Store</h2>
+          <p class="panel-sub" style="color:#fecaca; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); border-radius:12px; padding:12px; font-size:13px; line-height:1.65; text-align:left;">
+            ${escapeHtml(cfg.popupWarning)}
           </p>
-          <div class="pay-box" style="text-align:left; margin:16px 0; font-size:13px;">
-            <div style="color:#f87171; font-weight:800; margin-bottom:6px;">⚠️ ১৮ বছরের নিচে টপ-আপ নিষেধ</div>
+          <div class="pay-box" style="text-align:left; margin:14px 0; font-size:13px;">
             <div>✅ <strong>সার্ভিস সময়:</strong> সকাল ৮:০০ – রাত ১০:০০</div>
             <div style="margin-top:4px;">✅ <strong>সরাসরি যোগাযোগ:</strong> 01820313593 (WhatsApp / কল)</div>
           </div>
-          <button type="button" class="btn-ok" style="margin-top:0;" onclick="closeModal()">বিসমিল্লাহ বলে এগিয়ে যান</button>
+          <button type="button" class="btn-ok" style="margin-top:0;" onclick="closeModal()">আমি সতর্কতা বুঝেছি — এগিয়ে যান</button>
         </div>
       `;
     }
@@ -2007,7 +2008,7 @@
       const splash = document.getElementById("splashScreen");
       const fill = document.getElementById("splashLoaderFill");
       if (!splash || !fill) {
-        if (!getSession()) showWelcomeModalOnce();
+        showWelcomePopupModal();
         return;
       }
       let pct = 0;
@@ -2021,7 +2022,7 @@
             splash.style.opacity = "0";
             setTimeout(() => {
               splash.remove();
-              if (!getSession()) showWelcomeModalOnce();
+              showWelcomePopupModal();
             }, 420);
           }, 180);
         } else {
@@ -2405,6 +2406,7 @@
       try {
         const state = await fetchCloudState();
         state.storeConfig = {
+          popupWarning: document.getElementById("adminPopupWarning").value.trim() || DEFAULT_STORE_CONFIG.popupWarning,
           specialTitle: document.getElementById("adminSpecialTitle").value.trim() || DEFAULT_STORE_CONFIG.specialTitle,
           specialDesc: document.getElementById("adminSpecialDesc").value.trim() || DEFAULT_STORE_CONFIG.specialDesc,
           liveNotice: document.getElementById("adminLiveNotice").value.trim() || DEFAULT_STORE_CONFIG.liveNotice,
