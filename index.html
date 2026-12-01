@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A.S FF TopUp — Official Store</title>
 
-  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
@@ -56,7 +55,6 @@
       line-height: 1.5;
     }
 
-    /* Stable Topbar Header */
     .topbar {
       position: sticky;
       top: 0;
@@ -83,24 +81,23 @@
       gap: 10px;
     }
 
-    /* Dynamic User Avatar Badge */
-    .user-avatar-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--primary));
+    .logo-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 18px;
+      font-weight: 900;
+      font-size: 16px;
       color: #fff;
-      border: 2px solid var(--text);
-      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
       overflow: hidden;
       flex-shrink: 0;
     }
 
-    .user-avatar-badge img {
+    .logo-badge img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -144,7 +141,6 @@
       padding: 0 14px;
     }
 
-    /* Policy & Warning Strips */
     .policy-strip {
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.3);
@@ -195,7 +191,7 @@
       padding: 20px;
       text-align: center;
       margin-bottom: 16px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
     }
 
     .wallet-balance {
@@ -334,20 +330,20 @@
       font-size: 12px;
     }
 
-    input, textarea, button {
+    input, textarea, button, select {
       width: 100%;
       border-radius: 11px;
       font-size: 14px;
     }
 
-    input, textarea {
+    input, textarea, select {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 12px 14px;
     }
 
-    input:focus, textarea:focus {
+    input:focus, textarea:focus, select:focus {
       outline: none;
       border-color: var(--primary);
     }
@@ -538,6 +534,43 @@
 
     .admin-box h3 { margin: 0 0 6px; font-size: 15px; }
 
+    .price-edit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .price-edit-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .price-edit-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-edit-item label {
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0;
+      flex: 1;
+    }
+
+    .price-edit-item input {
+      width: 90px;
+      padding: 7px 9px;
+      font-size: 13px;
+    }
+
     .docker-footer { text-align: center; margin-top: 24px; padding-bottom: 20px; }
     .admin-trigger {
       display: inline-block;
@@ -662,38 +695,44 @@
       font-weight: 800;
     }
 
+    .badge {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
 
-  <!-- Stable Topbar Header -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <!-- Dynamic Avatar Badge -->
-        <div id="headerAvatarBadge" class="user-avatar-badge">?</div>
+        <div id="headerLogoBadge" class="logo-badge">
+          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp Logo" onerror="this.onerror=null; this.parentElement.textContent='AS';" />
+        </div>
         <div class="brand-info">
           <h1>A.S FF TopUp</h1>
           <p>সকাল ৮:০০ – রাত ১০:০০ সাপোর্ট খোলা</p>
         </div>
       </div>
       <div class="header-right">
-        <span id="miniWalletDisplay" class="mini-wallet hidden">ওয়ালেট: 0 TK</span>
+        <span id="miniWalletDisplay" class="mini-wallet hidden">ওয়ালেট: 0 TK</span>
         <button type="button" id="logoutBtn" class="btn-ghost btn-mini hidden">লগআউট</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    
-    <!-- Mandatory Legal & Operational Policy Strips -->
     <div class="policy-strip">
       <span>⚠️</span>
-      <div><strong>১৮ বছরের নিচে টপ-আপ নিষেধ:</strong> নাবিক বা ১৮ বছরের কম বয়সীদের জন্য অভিভাবকের অনুমতি বাধ্যতামূলক। বেআইনি লেনদেনের জন্য কর্তৃপক্ষ দায়ী নয়।</div>
+      <div><strong>১৮ বছরের নিচে টপ-আপ নিষেধ:</strong> নাবালক বা ১৮ বছরের কম বয়সীদের জন্য অভিভাবকের অনুমতি বাধ্যতামূলক। বেআইনি লেনদেনের জন্য কর্তৃপক্ষ দায়ী নয়।</div>
     </div>
 
-    <!-- Active Wallet System -->
     <section id="walletPanel" class="wallet-card hidden">
       <small style="color: var(--muted); font-size: 13px;">আপনার বর্তমান ওয়ালেট ব্যালেন্স</small>
       <div id="walletBalanceDisplay" class="wallet-balance">0 TK</div>
@@ -736,12 +775,6 @@
 
         <label for="adminPassword" class="field-label">অ্যাডমিন পাসওয়ার্ড</label>
         <input type="password" id="adminPassword" placeholder="পাসওয়ার্ড লিখুন" required />
-
-        <label for="newBkashNum" class="field-label">বিকাশ পার্সোনাল নম্বর</label>
-        <input type="text" id="newBkashNum" value="01820313593" />
-
-        <label for="newRocketNum" class="field-label">রকেট পার্সোনাল নম্বর</label>
-        <input type="text" id="newRocketNum" value="01820313593" />
 
         <button type="submit">অ্যাডমিন প্যানেলে প্রবেশ করুন</button>
       </form>
@@ -795,58 +828,8 @@
         <input type="hidden" id="serviceType" value="UID TopUp" />
 
         <span class="field-label">প্যাকেজ নির্বাচন করুন</span>
-        <div id="packageGrid" class="pkg-boxes">
-          <div class="pkg-card uid-pkg active" data-value="💎 25 ডায়মন্ড - 22 TK" data-price="22">
-            <div class="pkg-title">💎 25 ডায়মন্ড</div>
-            <div class="pkg-cost">22 TK</div>
-          </div>
-          <div class="pkg-card uid-pkg" data-value="💎 50 ডায়মন্ড - 37 TK" data-price="37">
-            <div class="pkg-title">💎 50 ডায়মন্ড</div>
-            <div class="pkg-cost">37 TK</div>
-          </div>
-          <div class="pkg-card uid-pkg" data-value="💎 115 ডায়মন্ড - 80 TK" data-price="80">
-            <div class="pkg-title">💎 115 ডায়মন্ড</div>
-            <div class="pkg-cost">80 TK</div>
-          </div>
-          <div class="pkg-card uid-pkg" data-value="💎 240 ডায়মন্ড - 156 TK" data-price="156">
-            <div class="pkg-title">💎 240 ডায়মন্ড</div>
-            <div class="pkg-cost">156 TK</div>
-          </div>
-          <div class="pkg-card uid-pkg" data-value="💎 610 ডায়মন্ড - 395 TK" data-price="395">
-            <div class="pkg-title">💎 610 ডায়মন্ড</div>
-            <div class="pkg-cost">395 TK</div>
-          </div>
-          <div class="pkg-card uid-pkg" data-value="💎 1240 ডায়মন্ড - 785 TK" data-price="785">
-            <div class="pkg-title">💎 1240 ডায়মন্ড</div>
-            <div class="pkg-cost">785 TK</div>
-          </div>
-          <div class="pkg-card uid-pkg" data-value="💎 2530 ডায়মন্ড - 1570 TK" data-price="1570">
-            <div class="pkg-title">💎 2530 ডায়মন্ড</div>
-            <div class="pkg-cost">1570 TK</div>
-          </div>
-          <div class="pkg-card uid-pkg" data-value="Weekly - 160 TK" data-price="160">
-            <div class="pkg-title">Weekly</div>
-            <div class="pkg-cost">160 TK</div>
-          </div>
-          <div class="pkg-card uid-pkg" data-value="Monthly - 780 TK" data-price="780">
-            <div class="pkg-title">Monthly</div>
-            <div class="pkg-cost">780 TK</div>
-          </div>
-          <div class="pkg-card uid-pkg soldout" data-value="❌ ২০০০ Unipin (Out of stock) - 1690 TK" data-price="1690" data-disabled="true">
-            <div class="pkg-title">❌ ২০০০ Unipin</div>
-            <div class="pkg-cost">Out of stock — 1690 TK</div>
-          </div>
-
-          <div class="pkg-card likes-pkg hidden" data-value="🔥 200 লাইক - 10 TK" data-price="15">
-            <div class="pkg-title">🔥 200 লাইক</div>
-            <div class="pkg-cost">15 TK</div>
-          </div>
-          <div class="pkg-card likes-pkg hidden" data-value="🔥 220 লাইক - 10 TK" data-price="15">
-            <div class="pkg-title">🔥 220 লাইক</div>
-            <div class="pkg-cost">15 TK</div>
-          </div>
-        </div>
-        <input type="hidden" id="packageName" value="💎 25 ডায়মন্ড - 22 TK" data-price="22" />
+        <div id="packageGrid" class="pkg-boxes"></div>
+        <input type="hidden" id="packageName" value="" data-price="0" />
 
         <label for="playerUid" class="field-label">ইন-গেম UID কোড</label>
         <input type="text" id="playerUid" placeholder="যেমন: 6817246793" required />
@@ -857,6 +840,16 @@
     </section>
 
     <section id="tabOrdersList" class="panel hidden">
+      <div id="adminPriceManager" class="admin-box hidden">
+        <h3>প্যাকেজের দাম পরিবর্তন করুন (কম-বেশি)</h3>
+        <p class="panel-sub">যেকোনো প্যাকেজের টাকা বদলে সেভ করলে সাথে সাথে সাইটে আপডেট হবে।</p>
+        <form id="priceManagerForm">
+          <div id="priceEditorGrid" class="price-edit-grid"></div>
+          <button type="submit" class="btn-ok">দাম আপডেট করুন</button>
+        </form>
+        <div id="priceSaveMsg" class="msg-line"></div>
+      </div>
+
       <div id="adminPaymentSettings" class="admin-box hidden">
         <h3>পেমেন্ট নম্বর আপডেট (পার্সোনাল)</h3>
         <form id="paymentNumbersForm">
@@ -944,38 +937,53 @@
   </nav>
 
   <script>
-    const WORKER_PROXY_URL = "";
     const JSONBIN_BIN_ID = "6b067cb4ac6210605aa290d1";
     const JSONBIN_API_KEY = "$2a$10$hFnsw8RXKpBMnoN9zhWweOIDv7RM.6JridYInXonsAzcZcD2UoPTC";
     const ADMIN_EMAIL = "mdassadikislambd123@gmail";
     const ADMIN_PASSWORD = "/like bd 6817246793";
     const TELEGRAM_BOT_TOKEN = "9120055505:AAEmO_GBnHVHV2a5_FsPirO0h0OsNHo5a_o";
     const TELEGRAM_CHAT_ID = "7283303333";
-    const PROFILE_IMAGE_URL = "https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg";
-    const WEBSITE_BASE_URL = "https://tinyurl.com/AS-FF-TopUp";
+    const LOGO_IMAGE_URL = "https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg";
 
-    const SESSION_KEY = "as_ff_topup_session_v8";
-    const CONFIG_KEY = "as_ff_topup_config_v5";
-    const WELCOME_SESSION_KEY = "as_ff_topup_welcome_v2";
+    const SESSION_KEY = "as_ff_topup_session_v9";
+    const WELCOME_SESSION_KEY = "as_ff_topup_welcome_v3";
 
     const PROCESSING_DURATION_MS = 5000;
     const ADMIN_COMPLETE_DURATION_MS = 180000;
     const DEFAULT_BKASH_NUM = "01820313593";
     const DEFAULT_ROCKET_NUM = "01820313593";
 
+    const DEFAULT_PACKAGES = [
+      { id: "p25", type: "uid", label: "💎 25 ডায়মন্ড", price: 22, soldout: false },
+      { id: "p50", type: "uid", label: "💎 50 ডায়মন্ড", price: 37, soldout: false },
+      { id: "p115", type: "uid", label: "💎 115 ডায়মন্ড", price: 80, soldout: false },
+      { id: "p240", type: "uid", label: "💎 240 ডায়মন্ড", price: 156, soldout: false },
+      { id: "p610", type: "uid", label: "💎 610 ডায়মন্ড", price: 395, soldout: false },
+      { id: "p1240", type: "uid", label: "💎 1240 ডায়মন্ড", price: 785, soldout: false },
+      { id: "p2530", type: "uid", label: "💎 2530 ডায়মন্ড", price: 1570, soldout: false },
+      { id: "pWeekly", type: "uid", label: "Weekly", price: 160, soldout: false },
+      { id: "pMonthly", type: "uid", label: "Monthly", price: 780, soldout: false },
+      { id: "pUnipin", type: "uid", label: "❌ ২০০০ Unipin", price: 1690, soldout: true },
+      { id: "l200", type: "likes", label: "🔥 200 লাইক", price: 15, soldout: false },
+      { id: "l220", type: "likes", label: "🔥 220 লাইক", price: 15, soldout: false }
+    ];
+
     let activeTab = "order";
     let authMode = "register";
     let showAdminBox = false;
-    let cachedState = { orders: [], users: [], tickets: [], paymentConfig: null };
+    let cachedState = {
+      orders: [],
+      users: [],
+      tickets: [],
+      paymentConfig: { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
+      packages: DEFAULT_PACKAGES
+    };
     let countdownInterval = null;
     let processingTimeout = null;
     let adminTimerInterval = null;
 
-    let paymentConfig = { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM };
-
     const modalContainer = document.getElementById("modalContainer");
     const logoutBtn = document.getElementById("logoutBtn");
-    const headerAvatarBadge = document.getElementById("headerAvatarBadge");
     const miniWalletDisplay = document.getElementById("miniWalletDisplay");
     const walletPanel = document.getElementById("walletPanel");
     const walletBalanceDisplay = document.getElementById("walletBalanceDisplay");
@@ -984,6 +992,11 @@
     const adminAuthSection = document.getElementById("adminAuthSection");
     const openAdminBoxBtn = document.getElementById("openAdminBoxBtn");
     const closeAdminBoxBtn = document.getElementById("closeAdminBoxBtn");
+    const adminPriceManager = document.getElementById("adminPriceManager");
+    const priceManagerForm = document.getElementById("priceManagerForm");
+    const priceEditorGrid = document.getElementById("priceEditorGrid");
+    const priceSaveMsg = document.getElementById("priceSaveMsg");
+
     const adminPaymentSettings = document.getElementById("adminPaymentSettings");
     const paymentNumbersForm = document.getElementById("paymentNumbersForm");
     const paymentSaveMsg = document.getElementById("paymentSaveMsg");
@@ -991,7 +1004,6 @@
     const modeRegisterBtn = document.getElementById("modeRegisterBtn");
     const modeLoginBtn = document.getElementById("modeLoginBtn");
     const authHeading = document.getElementById("authHeading");
-    const authSubDesc = document.getElementById("authSubDesc");
     const authSubmitBtn = document.getElementById("authSubmitBtn");
 
     const profileCard = document.getElementById("profileCard");
@@ -1017,6 +1029,7 @@
     const orderForm = document.getElementById("orderForm");
     const serviceTypeInput = document.getElementById("serviceType");
     const packageNameInput = document.getElementById("packageName");
+    const packageGrid = document.getElementById("packageGrid");
     const formStatus = document.getElementById("formStatus");
     const supportForm = document.getElementById("supportForm");
     const supportStatus = document.getElementById("supportStatus");
@@ -1027,41 +1040,40 @@
     const navButtons = document.querySelectorAll(".dock-btn");
 
     function escapeHtml(str) {
-      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
-    function normalizeEmail(val) { return String(val || "").trim().toLowerCase(); }
+
+    function normalizeEmail(val) {
+      return String(val || "").trim().toLowerCase();
+    }
 
     function getSession() {
-      try { return JSON.parse(localStorage.getItem(SESSION_KEY)) || null; } catch { return null; }
+      try {
+        return JSON.parse(localStorage.getItem(SESSION_KEY)) || null;
+      } catch {
+        return null;
+      }
     }
-    function setSession(sessionObj) {
+
+    function saveSession(sessionObj) {
       localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
-      showAdminBox = false;
-      activeTab = sessionObj.role === "admin" ? "orders" : "order";
-      syncNavActive();
-      applySessionUI();
-      loadAndRender();
     }
+
     function clearSession() {
       localStorage.removeItem(SESSION_KEY);
-      if (adminTimerInterval) { clearInterval(adminTimerInterval); adminTimerInterval = null; }
+      if (adminTimerInterval) {
+        clearInterval(adminTimerInterval);
+        adminTimerInterval = null;
+      }
       showAdminBox = false;
       activeTab = "order";
       syncNavActive();
       applySessionUI();
-    }
-
-    /* Dynamic User Avatar Generation */
-    function renderHeaderAvatar(email) {
-      if (!email) {
-        headerAvatarBadge.innerHTML = "?";
-        return;
-      }
-      if (typeof PROFILE_IMAGE_URL === 'string' && PROFILE_IMAGE_URL.trim() !== '') {
-        headerAvatarBadge.innerHTML = `<img src="${escapeHtml(PROFILE_IMAGE_URL)}" onerror="this.onerror=null; this.parentElement.innerHTML='${escapeHtml(email.charAt(0).toUpperCase())}';" />`;
-      } else {
-        headerAvatarBadge.textContent = email.charAt(0).toUpperCase();
-      }
     }
 
     function syncNavActive() {
@@ -1112,23 +1124,87 @@
 
     function computeUserWallet(orders, email) {
       const myOrders = orders.filter((o) => matchesUser(o.customerEmail, email));
-      const totalSpent = myOrders.filter((o) => o.status !== "Cancelled").reduce((sum, o) => sum + (Number(o.price) || 0), 0);
-      const addMoneyRecords = myOrders.filter((o) => o.service === "Add Money" && o.status === "Completed").reduce((sum, o) => sum + (Number(o.price) || 0), 0);
-      const wallet = addMoneyRecords - totalSpent;
-      return Math.max(0, wallet);
+      const totalSpent = myOrders
+        .filter((o) => o.service !== "Add Money" && o.status !== "Cancelled")
+        .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+      const addMoneyRecords = myOrders
+        .filter((o) => o.service === "Add Money" && o.status === "Completed")
+        .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+      return Math.max(0, addMoneyRecords - totalSpent);
     }
 
     function updateCustomerStats(orders, email) {
-      const myOrders = orders.filter((o) => matchesUser(o.customerEmail, email));
-      const totalSpend = myOrders.filter((o) => o.status !== "Cancelled").reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+      const myOrders = orders.filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money");
+      const totalSpend = myOrders
+        .filter((o) => o.status !== "Cancelled")
+        .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
       statOrdersCount.textContent = String(myOrders.length);
       statTotalSpend.textContent = `${totalSpend} TK`;
+    }
+
+    function getActivePackages() {
+      return Array.isArray(cachedState.packages) && cachedState.packages.length
+        ? cachedState.packages
+        : DEFAULT_PACKAGES;
+    }
+
+    function renderPackageCards() {
+      const pkgs = getActivePackages();
+      const currentService = serviceTypeInput.value;
+      const targetType = currentService === "Free Fire Auto Likes" ? "likes" : "uid";
+      const filtered = pkgs.filter((p) => p.type === targetType);
+
+      packageGrid.innerHTML = filtered.map((pkg, idx) => {
+        const fullValue = `${pkg.label} - ${pkg.price} TK`;
+        const isSoldout = Boolean(pkg.soldout);
+        return `
+          <div class="pkg-card ${isSoldout ? "soldout" : (idx === 0 ? "active" : "")}"
+               data-id="${escapeHtml(pkg.id)}"
+               data-value="${escapeHtml(fullValue)}"
+               data-price="${Number(pkg.price) || 0}"
+               data-soldout="${isSoldout ? "true" : "false"}">
+            <div class="pkg-title">${escapeHtml(pkg.label)}</div>
+            <div class="pkg-cost">${isSoldout ? `Out of stock — ${Number(pkg.price) || 0} TK` : `${Number(pkg.price) || 0} TK`}</div>
+          </div>
+        `;
+      }).join("");
+
+      const firstAvailable = packageGrid.querySelector(".pkg-card:not(.soldout)");
+      if (firstAvailable) {
+        packageGrid.querySelectorAll(".pkg-card").forEach((c) => c.classList.remove("active"));
+        firstAvailable.classList.add("active");
+        packageNameInput.value = firstAvailable.dataset.value;
+        packageNameInput.dataset.price = firstAvailable.dataset.price;
+      }
+
+      packageGrid.querySelectorAll(".pkg-card").forEach((box) => {
+        box.addEventListener("click", () => {
+          if (box.dataset.soldout === "true") return;
+          packageGrid.querySelectorAll(".pkg-card").forEach((b) => b.classList.remove("active"));
+          box.classList.add("active");
+          packageNameInput.value = box.dataset.value;
+          packageNameInput.dataset.price = box.dataset.price;
+        });
+      });
+    }
+
+    function renderPriceEditor() {
+      const pkgs = getActivePackages();
+      priceEditorGrid.innerHTML = pkgs.map((pkg) => `
+        <div class="price-edit-item">
+          <label for="price_${escapeHtml(pkg.id)}">${escapeHtml(pkg.label)} (${pkg.type.toUpperCase()})</label>
+          <input type="number" id="price_${escapeHtml(pkg.id)}" data-pkg-id="${escapeHtml(pkg.id)}" value="${Number(pkg.price) || 0}" min="1" required />
+        </div>
+      `).join("");
     }
 
     function renderOrders(orders) {
       const session = getSession();
       if (!session) return;
-      const filtered = session.role === "admin" ? orders : orders.filter((o) => matchesUser(o.customerEmail, session.email));
+      const filtered = session.role === "admin"
+        ? orders
+        : orders.filter((o) => matchesUser(o.customerEmail, session.email));
+
       if (!filtered.length) {
         ordersList.innerHTML = "<p class='panel-sub'>কোনো অর্ডার ইতিহাস নেই।</p>";
         return;
@@ -1137,7 +1213,9 @@
       ordersList.innerHTML = filtered.slice().reverse().map((order) => {
         const isAdminPending = session.role === "admin" && order.status === "Pending";
         const remSec = isAdminPending ? getRemainingAdminSeconds(order.createdAt) : 0;
-        const timerText = isAdminPending ? (remSec > 0 ? `⏳ সময় বাকি: ${formatTime(remSec)}` : "⚠️ সময় শেষ! দ্রুত কমপ্লিট করুন") : "";
+        const timerText = isAdminPending
+          ? (remSec > 0 ? `⏳ সময় বাকি: ${formatTime(remSec)}` : "⚠️ সময় শেষ! দ্রুত কমপ্লিট করুন")
+          : "";
         const timerColor = remSec > 0 ? "#fbbf24" : "#f87171";
 
         return `
@@ -1147,15 +1225,16 @@
               <span class="tag ${statusClass(order.status)}">${escapeHtml(order.status)}</span>
             </div>
             <div>${escapeHtml(order.service)} — <strong>${escapeHtml(order.package)}</strong></div>
+            ${session.role === "admin" ? `<div>Customer: <strong>${escapeHtml(order.customerEmail)}</strong></div>` : ""}
             ${order.service !== "Add Money" ? `<div>UID: <strong>${escapeHtml(order.uid)}</strong></div>` : ""}
             <div>Sender: ${escapeHtml(order.senderPhone || "N/A")} | TrxID: ${escapeHtml(order.trxId)}</div>
             ${isAdminPending ? `<div class="admin-order-timer" data-created="${escapeHtml(order.createdAt || "")}" style="margin-top:8px; font-weight:700; font-size:12px; color:${timerColor};">${timerText}</div>` : ""}
             ${session.role === "admin"
-            ? `<div class="action-pair">
+              ? `<div class="action-pair">
                   <button type="button" class="btn-ok" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'Completed')">Completed</button>
                   <button type="button" class="btn-no" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'Cancelled')">Cancelled</button>
                 </div>`
-            : ""}
+              : ""}
           </div>
         `;
       }).join("");
@@ -1166,11 +1245,15 @@
     function renderTickets(tickets) {
       const session = getSession();
       if (!session) return;
-      const filtered = session.role === "admin" ? tickets : tickets.filter((t) => matchesUser(t.customerEmail, session.email));
+      const filtered = session.role === "admin"
+        ? tickets
+        : tickets.filter((t) => matchesUser(t.customerEmail, session.email));
+
       if (!filtered.length) {
         ticketsList.innerHTML = "<p class='panel-sub'>কোনো সাপোর্ট টিকিট নেই।</p>";
         return;
       }
+
       ticketsList.innerHTML = filtered.slice().reverse().map((ticket) => `
         <div class="order-box">
           <div class="order-head">
@@ -1180,8 +1263,8 @@
           <div>Order ID: ${escapeHtml(ticket.orderId || "N/A")}</div>
           <div>${escapeHtml(ticket.message)}</div>
           ${session.role === "admin" && ticket.status !== "Resolved"
-          ? `<div class="action-pair"><button type="button" class="btn-ok" onclick="resolveTicket('${escapeHtml(ticket.id)}')">Mark Resolved</button></div>`
-          : ""}
+            ? `<div class="action-pair"><button type="button" class="btn-ok" onclick="resolveTicket('${escapeHtml(ticket.id)}')">Mark Resolved</button></div>`
+            : ""}
         </div>
       `).join("");
     }
@@ -1192,7 +1275,6 @@
       supportStatus.textContent = "";
 
       if (!session) {
-        renderHeaderAvatar("");
         miniWalletDisplay.classList.add("hidden");
         logoutBtn.classList.add("hidden");
         walletPanel.classList.add("hidden");
@@ -1201,6 +1283,7 @@
         tabOrdersList.classList.add("hidden");
         tabSupport.classList.add("hidden");
         adminPaymentSettings.classList.add("hidden");
+        adminPriceManager.classList.add("hidden");
 
         if (showAdminBox) {
           authSection.classList.add("hidden");
@@ -1213,7 +1296,6 @@
         return;
       }
 
-      renderHeaderAvatar(session.email);
       logoutBtn.classList.remove("hidden");
       profileCard.classList.remove("hidden");
       adminAuthSection.classList.add("hidden");
@@ -1232,6 +1314,14 @@
       profileSub.textContent = "সাপোর্ট সময়: প্রতিদিন সকাল ৮:০০টা থেকে রাত ১০:০০টা পর্যন্ত।";
       customerStats.classList.toggle("hidden", isAdmin);
       adminPaymentSettings.classList.toggle("hidden", !isAdmin);
+      adminPriceManager.classList.toggle("hidden", !isAdmin);
+
+      if (isAdmin) {
+        const pCfg = cachedState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM };
+        document.getElementById("panelBkashNum").value = pCfg.bkashNum || DEFAULT_BKASH_NUM;
+        document.getElementById("panelRocketNum").value = pCfg.rocketNum || DEFAULT_ROCKET_NUM;
+        renderPriceEditor();
+      }
 
       ordersHeading.textContent = isAdmin ? "সকল অর্ডার" : "আমার অর্ডারসমূহ";
       ticketsHeading.textContent = isAdmin ? "সাপোর্ট টিকিটসমূহ" : "আমার টিকিটসমূহ";
@@ -1259,9 +1349,10 @@
       const cleanBinId = String(JSONBIN_BIN_ID || "").trim();
       const cleanApiKey = String(JSONBIN_API_KEY || "").trim();
       const endpoint = `https://api.jsonbin.io/v3/b/${cleanBinId}/latest?meta=false`;
-      let res;
-      try { res = await fetch(endpoint, { method: "GET", headers: { "X-Master-Key": cleanApiKey } }); }
-      catch (netErr) { throw new Error("নেটওয়ার্ক সংযোগ বিচ্ছিন্ন হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"); }
+      const res = await fetch(endpoint, {
+        method: "GET",
+        headers: { "X-Master-Key": cleanApiKey }
+      });
       if (!res.ok) throw new Error(`Server Error HTTP ${res.status}`);
       const data = await res.json();
       const record = data && data.record ? data.record : data;
@@ -1269,7 +1360,8 @@
         orders: Array.isArray(record.orders) ? record.orders : [],
         users: Array.isArray(record.users) ? record.users : [],
         tickets: Array.isArray(record.tickets) ? record.tickets : [],
-        paymentConfig: record.paymentConfig || null
+        paymentConfig: record.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
+        packages: Array.isArray(record.packages) && record.packages.length ? record.packages : DEFAULT_PACKAGES
       };
     }
 
@@ -1277,21 +1369,26 @@
       const cleanBinId = String(JSONBIN_BIN_ID || "").trim();
       const cleanApiKey = String(JSONBIN_API_KEY || "").trim();
       const endpoint = `https://api.jsonbin.io/v3/b/${cleanBinId}`;
-      const payloadData = { orders: nextState.orders, users: nextState.users, tickets: nextState.tickets, paymentConfig: nextState.paymentConfig || paymentConfig };
-      let res;
-      try {
-        res = await fetch(endpoint, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json", "X-Master-Key": cleanApiKey },
-          body: JSON.stringify(payloadData)
-        });
-      } catch (netErr) { throw new Error("ডাটা সেভ করতে ব্যর্থ হয়েছে। চেক করুন।"); }
+      const payloadData = {
+        orders: nextState.orders || [],
+        users: nextState.users || [],
+        tickets: nextState.tickets || [],
+        paymentConfig: nextState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
+        packages: nextState.packages || DEFAULT_PACKAGES
+      };
+      const res = await fetch(endpoint, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Master-Key": cleanApiKey
+        },
+        body: JSON.stringify(payloadData)
+      });
       if (!res.ok) throw new Error("Save Error.");
-      cachedState = { ...nextState, paymentConfig: payloadData.paymentConfig };
+      cachedState = { ...payloadData };
       return await res.json();
     }
 
-    /* Session-based Auto Welcome Modal */
     function showWelcomeModalOnce() {
       try {
         if (sessionStorage.getItem(WELCOME_SESSION_KEY) === "1") return;
@@ -1301,10 +1398,10 @@
       modalContainer.classList.remove("hidden");
       modalContainer.innerHTML = `
         <div class="modal-sheet" style="text-align:center;">
-          <div class="user-avatar-badge" style="margin: 0 auto 14px; width: 80px; height: 80px; font-size: 32px;">
-            <img src="${escapeHtml(PROFILE_IMAGE_URL)}" onerror="this.onerror=null; this.parentElement.textContent='A';" />
+          <div class="logo-badge" style="margin: 0 auto 14px; width: 76px; height: 76px; font-size: 28px;">
+            <img src="${escapeHtml(LOGO_IMAGE_URL)}" alt="A.S FF TopUp" onerror="this.onerror=null; this.parentElement.textContent='AS';" />
           </div>
-          <span class="salam-pill" style="display:inline-block; background:rgba(34,197,94,0.16); color:#4ade80; padding:4px 14px; border-radius:999px; font-weight:800; font-size:13px; margin-bottom:10px;">আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ</span>
+          <span style="display:inline-block; background:rgba(34,197,94,0.16); color:#4ade80; padding:4px 14px; border-radius:999px; font-weight:800; font-size:13px; margin-bottom:10px;">আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ</span>
           <h2 style="margin: 0 0 10px; font-size: 22px;">A.S FF TopUp — Official Store</h2>
           <p class="panel-sub" style="color:#e2e8f0; font-size:14px; line-height:1.65; text-align:left;">
             “হালাল ও সৎ ব্যবসাই আমাদের মূল অঙ্গীকার। প্রতিটি কাস্টমারের আমানত রক্ষা করা এবং ১০০% বিশ্বস্ততা ও স্বচ্ছতার সাথে দ্রুততম সময়ে ডায়মন্ড ও লাইক সার্ভিস পৌঁছে দেওয়াই আমাদের লক্ষ্য।”
@@ -1322,19 +1419,34 @@
     async function sendTelegramMessage(captionText, withPhoto = false) {
       if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
       try {
-        if (withPhoto && PROFILE_IMAGE_URL) {
+        if (withPhoto && LOGO_IMAGE_URL) {
           const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, photo: PROFILE_IMAGE_URL, caption: captionText, parse_mode: "HTML" })
+            body: JSON.stringify({
+              chat_id: TELEGRAM_CHAT_ID,
+              photo: LOGO_IMAGE_URL,
+              caption: captionText,
+              parse_mode: "HTML"
+            })
           });
           if (!res.ok) {
             await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-              method: "POST", body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: captionText.replace(/<[^>]+>/g, "") })
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: captionText.replace(/<[^>]+>/g, "") })
             });
           }
+        } else {
+          await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: captionText.replace(/<[^>]+>/g, "") })
+          });
         }
-      } catch (err) { console.error(err); }
+      } catch (err) {
+        console.error(err);
+      }
     }
 
     window.copyToClipboard = function(text, btnElement) {
@@ -1353,7 +1465,9 @@
         state.orders = state.orders.map((item) => item.id === orderId ? { ...item, status: newStatus } : item);
         await saveCloudState(state);
         renderAll(state);
-      } catch (err) { alert(err.message); }
+      } catch (err) {
+        alert(err.message);
+      }
     };
 
     window.resolveTicket = async function(ticketId) {
@@ -1364,7 +1478,9 @@
         state.tickets = state.tickets.map((t) => t.id === ticketId ? { ...t, status: "Resolved" } : t);
         await saveCloudState(state);
         renderAll(state);
-      } catch (err) { alert(err.message); }
+      } catch (err) {
+        alert(err.message);
+      }
     };
 
     window.closeModal = function() {
@@ -1374,42 +1490,12 @@
       modalContainer.innerHTML = "";
     };
 
-    function resetPackageSelections() {
-      const visiblePkgs = document.querySelectorAll("#packageGrid .pkg-card:not(.hidden):not(.soldout)");
-      if (visiblePkgs.length > 0) {
-        document.querySelectorAll("#packageGrid .pkg-card").forEach((b) => b.classList.remove("active"));
-        visiblePkgs[0].classList.add("active");
-        packageNameInput.value = visiblePkgs[0].dataset.value;
-        packageNameInput.dataset.price = visiblePkgs[0].dataset.price;
-      }
-    }
-
     document.querySelectorAll("#serviceGrid .srv-card").forEach((box) => {
       box.addEventListener("click", () => {
         document.querySelectorAll("#serviceGrid .srv-card").forEach((b) => b.classList.remove("active"));
         box.classList.add("active");
-        const selectedService = box.dataset.service;
-        serviceTypeInput.value = selectedService;
-        const uidPkgs = document.querySelectorAll(".pkg-card.uid-pkg");
-        const likesPkgs = document.querySelectorAll(".pkg-card.likes-pkg");
-        if (selectedService === "Free Fire Auto Likes") {
-          uidPkgs.forEach((p) => p.classList.add("hidden"));
-          likesPkgs.forEach((p) => p.classList.remove("hidden"));
-        } else {
-          likesPkgs.forEach((p) => p.classList.add("hidden"));
-          uidPkgs.forEach((p) => p.classList.remove("hidden"));
-        }
-        resetPackageSelections();
-      });
-    });
-
-    document.querySelectorAll("#packageGrid .pkg-card").forEach((box) => {
-      box.addEventListener("click", () => {
-        if (box.classList.contains("soldout") || box.classList.contains("hidden")) return;
-        document.querySelectorAll("#packageGrid .pkg-card").forEach((b) => b.classList.remove("active"));
-        box.classList.add("active");
-        packageNameInput.value = box.dataset.value;
-        packageNameInput.dataset.price = box.dataset.price;
+        serviceTypeInput.value = box.dataset.service;
+        renderPackageCards();
       });
     });
 
@@ -1417,11 +1503,15 @@
       authMode = mode;
       custAuthMsg.textContent = "";
       if (mode === "register") {
-        modeRegisterBtn.classList.add("active"); modeLoginBtn.classList.remove("active");
-        authHeading.textContent = "অ্যাকাউন্ট তৈরি করুন"; authSubmitBtn.textContent = "অ্যাকাউন্ট তৈরি করুন";
+        modeRegisterBtn.classList.add("active");
+        modeLoginBtn.classList.remove("active");
+        authHeading.textContent = "অ্যাকাউন্ট তৈরি করুন";
+        authSubmitBtn.textContent = "অ্যাকাউন্ট তৈরি করুন";
       } else {
-        modeLoginBtn.classList.add("active"); modeRegisterBtn.classList.remove("active");
-        authHeading.textContent = "সাইন ইন করুন"; authSubmitBtn.textContent = "সাইন ইন করুন";
+        modeLoginBtn.classList.add("active");
+        modeRegisterBtn.classList.remove("active");
+        authHeading.textContent = "সাইন ইন করুন";
+        authSubmitBtn.textContent = "সাইন ইন করুন";
       }
     }
 
@@ -1434,7 +1524,9 @@
       const session = getSession();
       const normalizedTrx = String(trxId || "").trim().toUpperCase();
       const state = await fetchCloudState();
-      const duplicateTrx = state.orders.some((o) => String(o.trxId || "").trim().toUpperCase() === normalizedTrx && o.status !== "Cancelled");
+      const duplicateTrx = state.orders.some(
+        (o) => String(o.trxId || "").trim().toUpperCase() === normalizedTrx && o.status !== "Cancelled"
+      );
       if (duplicateTrx) throw new Error("এই Transaction ID (TrxID) দিয়ে আগেই অর্ডার জমা দেওয়া হয়েছে!");
 
       const newOrder = {
@@ -1465,12 +1557,12 @@
 
       formStatus.textContent = `সফলভাবে জমা হয়েছে! (${newOrder.id})`;
       orderForm.reset();
-      resetPackageSelections();
+      renderPackageCards();
       renderAll(state);
       return newOrder;
     }
 
-    function showProcessingScreen(newOrder) {
+    function showProcessingScreen() {
       let remainingSec = Math.floor(PROCESSING_DURATION_MS / 1000);
       modalContainer.innerHTML = `
         <div class="modal-sheet" style="text-align:center;">
@@ -1500,18 +1592,18 @@
       }, PROCESSING_DURATION_MS);
     }
 
-    /* Add Money Professional Modal */
     window.showAddMoneyModal = function() {
+      const pCfg = cachedState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM };
       modalContainer.classList.remove("hidden");
       modalContainer.innerHTML = `
         <div class="modal-sheet">
-          <h2 style="margin:0 0 6px;">Add Money (ওয়ালেট রিচার্জ)</h2>
+          <h2 style="margin:0 0 6px;">Add Money (ওয়ালেট রিচার্জ)</h2>
           <p class="panel-sub">টাকা অ্যাড করে ওয়ালেট ব্যালেন্স বাড়ান।</p>
           <div class="pay-box">
             <div><strong>বিকাশ পার্সোনাল (Send Money)</strong></div>
-            <div class="pay-line"><span class="num-pill">${escapeHtml(paymentConfig.bkashNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(paymentConfig.bkashNum)}', this)">কপি</button></div>
+            <div class="pay-line"><span class="num-pill">${escapeHtml(pCfg.bkashNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(pCfg.bkashNum)}', this)">কপি</button></div>
             <div style="margin-top:12px;"><strong>রকেট পার্সোনাল (Send Money)</strong></div>
-            <div class="pay-line"><span class="num-pill">${escapeHtml(paymentConfig.rocketNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(paymentConfig.rocketNum)}', this)">কপি</button></div>
+            <div class="pay-line"><span class="num-pill">${escapeHtml(pCfg.rocketNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(pCfg.rocketNum)}', this)">কপি</button></div>
           </div>
           <form id="addMoneyConfirmForm">
             <label class="field-label">অ্যাড করার পরিমাণ (টাকা)</label>
@@ -1527,16 +1619,19 @@
           </form>
         </div>
       `;
-      document.getElementById("addMoneyConfirmForm").addEventListener("submit", async(e) => {
+      document.getElementById("addMoneyConfirmForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const amt = document.getElementById("addMoneyAmount").value.trim();
         const ph = document.getElementById("amSenderPhone").value.trim();
         const trx = document.getElementById("amTrxId").value.trim();
         document.getElementById("confAmBtn").disabled = true;
         try {
-          const ord = await saveOrderImmediately("Add Money", `${amt} TK`, amt, "N/A", ph, trx);
-          showProcessingScreen(ord);
-        } catch(err) { alert(err.message); closeModal(); }
+          await saveOrderImmediately("Add Money", `${amt} TK`, amt, "N/A", ph, trx);
+          showProcessingScreen();
+        } catch (err) {
+          alert(err.message);
+          closeModal();
+        }
       });
     };
 
@@ -1545,6 +1640,7 @@
       const priceVal = packageNameInput.dataset.price;
       const serviceVal = serviceTypeInput.value;
       const uidVal = document.getElementById("playerUid").value.trim();
+      const pCfg = cachedState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM };
 
       modalContainer.classList.remove("hidden");
       modalContainer.innerHTML = `
@@ -1553,7 +1649,9 @@
           <p class="panel-sub">${escapeHtml(serviceVal)} • ${escapeHtml(pkgVal)}</p>
           <div class="pay-box">
             <div><strong>বিকাশ পার্সোনাল</strong></div>
-            <div class="pay-line"><span class="num-pill">${escapeHtml(paymentConfig.bkashNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(paymentConfig.bkashNum)}', this)">কপি</button></div>
+            <div class="pay-line"><span class="num-pill">${escapeHtml(pCfg.bkashNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(pCfg.bkashNum)}', this)">কপি</button></div>
+            <div style="margin-top:10px;"><strong>রকেট পার্সোনাল</strong></div>
+            <div class="pay-line"><span class="num-pill">${escapeHtml(pCfg.rocketNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(pCfg.rocketNum)}', this)">কপি</button></div>
           </div>
           <form id="paymentConfirmForm">
             <label class="field-label">যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
@@ -1568,7 +1666,7 @@
         </div>
       `;
 
-      document.getElementById("paymentConfirmForm").addEventListener("submit", async(subEvt) => {
+      document.getElementById("paymentConfirmForm").addEventListener("submit", async (subEvt) => {
         subEvt.preventDefault();
         const btn = document.getElementById("confirmOrderBtn");
         btn.disabled = true;
@@ -1576,9 +1674,9 @@
         const senderPhone = document.getElementById("senderPhone").value.trim();
         const trxId = document.getElementById("modalTrxId").value.trim();
         try {
-          const newOrder = await saveOrderImmediately(serviceVal, pkgVal, priceVal, uidVal, senderPhone, trxId);
-          showProcessingScreen(newOrder);
-        } catch(err) {
+          await saveOrderImmediately(serviceVal, pkgVal, priceVal, uidVal, senderPhone, trxId);
+          showProcessingScreen();
+        } catch (err) {
           modalContainer.innerHTML = `
             <div class="modal-sheet" style="text-align:center;">
               <div style="font-size:44px; color:var(--danger); font-weight:800;">✕</div>
@@ -1594,77 +1692,215 @@
     orderForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const session = getSession();
-      if (!session || session.role !== "customer") { formStatus.textContent = "আগে লগইন করুন।"; return; }
+      if (!session || session.role !== "customer") {
+        formStatus.textContent = "আগে লগইন করুন।";
+        return;
+      }
       const uidVal = document.getElementById("playerUid").value.trim();
-      if (!uidVal) { formStatus.textContent = "UID দিন।"; return; }
+      if (!uidVal) {
+        formStatus.textContent = "UID দিন।";
+        return;
+      }
       formStatus.textContent = "";
       showPaymentStepModal();
     });
 
-    window.closeModalAfterSuccess = function() { closeModal(); activeTab = "orders"; syncNavActive(); applySessionUI(); loadAndRender(); };
+    window.closeModalAfterSuccess = function() {
+      closeModal();
+      activeTab = "orders";
+      syncNavActive();
+      applySessionUI();
+      loadAndRender();
+    };
 
-    supportForm.addEventListener("submit", async(e) => {
+    supportForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const session = getSession();
       if (!session || session.role !== "customer") return;
       supportStatus.textContent = "পাঠানো হচ্ছে...";
-      const newTicket = { id: "SUP" + Date.now(), customerEmail: session.email, orderId: document.getElementById("supportOrderId").value.trim(), message: document.getElementById("supportMessage").value.trim(), status: "Open", createdAt: new Date().toISOString() };
+      const newTicket = {
+        id: "SUP" + Date.now(),
+        customerEmail: session.email,
+        orderId: document.getElementById("supportOrderId").value.trim(),
+        message: document.getElementById("supportMessage").value.trim(),
+        status: "Open",
+        createdAt: new Date().toISOString()
+      };
       try {
         const state = await fetchCloudState();
         state.tickets.push(newTicket);
         await saveCloudState(state);
-        supportStatus.textContent = `টিকিট তৈরি হয়েছে (${newTicket.id})`; supportForm.reset(); renderAll(state);
-      } catch (err) { supportStatus.textContent = err.message; }
+        supportStatus.textContent = `টিকিট তৈরি হয়েছে (${newTicket.id})`;
+        supportForm.reset();
+        renderAll(state);
+      } catch (err) {
+        supportStatus.textContent = err.message;
+      }
+    });
+
+    priceManagerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const session = getSession();
+      if (!session || session.role !== "admin") return;
+      priceSaveMsg.textContent = "দাম আপডেট হচ্ছে...";
+      try {
+        const state = await fetchCloudState();
+        const currentPkgs = Array.isArray(state.packages) && state.packages.length ? state.packages : DEFAULT_PACKAGES;
+        const inputs = priceEditorGrid.querySelectorAll("input[data-pkg-id]");
+        const priceMap = {};
+        inputs.forEach((inp) => {
+          priceMap[inp.dataset.pkgId] = Math.max(1, Number(inp.value) || 1);
+        });
+        state.packages = currentPkgs.map((p) => ({
+          ...p,
+          price: priceMap[p.id] !== undefined ? priceMap[p.id] : p.price
+        }));
+        await saveCloudState(state);
+        renderPackageCards();
+        renderPriceEditor();
+        priceSaveMsg.textContent = "সব প্যাকেজের দাম সফলভাবে আপডেট হয়েছে!";
+      } catch (err) {
+        priceSaveMsg.textContent = err.message;
+      }
+    });
+
+    paymentNumbersForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const session = getSession();
+      if (!session || session.role !== "admin") return;
+      paymentSaveMsg.textContent = "সেভ হচ্ছে...";
+      try {
+        const state = await fetchCloudState();
+        state.paymentConfig = {
+          bkashNum: document.getElementById("panelBkashNum").value.trim(),
+          rocketNum: document.getElementById("panelRocketNum").value.trim()
+        };
+        await saveCloudState(state);
+        paymentSaveMsg.textContent = "পেমেন্ট নম্বর সেভ হয়েছে!";
+      } catch (err) {
+        paymentSaveMsg.textContent = err.message;
+      }
+    });
+
+    adminAuthForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = normalizeEmail(document.getElementById("adminEmail").value);
+      const pass = document.getElementById("adminPassword").value;
+      if (email === normalizeEmail(ADMIN_EMAIL) && pass === ADMIN_PASSWORD) {
+        saveSession({ role: "admin", email });
+        showAdminBox = false;
+        activeTab = "orders";
+        syncNavActive();
+        applySessionUI();
+        await loadAndRender();
+      } else {
+        adminAuthMsg.textContent = "ভুল অ্যাডমিন তথ্য!";
+      }
+    });
+
+    customerAuthForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = normalizeEmail(document.getElementById("custGmail").value);
+      const password = document.getElementById("custPassword").value;
+      if (!email.includes("@") || password.length < 6) {
+        custAuthMsg.textContent = "ভ্যালিড Gmail ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।";
+        return;
+      }
+      custAuthMsg.textContent = "প্রসেস হচ্ছে...";
+      try {
+        const state = await fetchCloudState();
+        const existingUser = state.users.find((u) => normalizeEmail(u.email) === email);
+
+        if (authMode === "register") {
+          if (existingUser) {
+            custAuthMsg.textContent = "এই Gmail দিয়ে আগেই অ্যাকাউন্ট আছে। সাইন ইন করুন।";
+            return;
+          }
+          state.users.push({ email, password, createdAt: new Date().toISOString() });
+          await saveCloudState(state);
+          await sendTelegramMessage(
+            `👤 <b>নতুন সদস্য / গ্রাহক যোগ হয়েছে!</b>\n` +
+            `📧 <b>Gmail:</b> ${escapeHtml(email)}\n` +
+            `🕒 <b>সময়:</b> ${new Date().toLocaleString("bn-BD")}`,
+            false
+          );
+        } else {
+          if (!existingUser) {
+            state.users.push({ email, password, createdAt: new Date().toISOString() });
+            await saveCloudState(state);
+          } else if (existingUser.password && existingUser.password !== password) {
+            custAuthMsg.textContent = "পাসওয়ার্ড মেলেনি!";
+            return;
+          }
+        }
+
+        saveSession({ role: "customer", email });
+        activeTab = "order";
+        syncNavActive();
+        applySessionUI();
+        renderAll(state);
+      } catch (err) {
+        custAuthMsg.textContent = err.message;
+      }
     });
 
     function renderAll(state) {
+      cachedState = state;
+      renderPackageCards();
       const session = getSession();
       if (!session) return;
       if (session.role === "customer") {
         const wallet = computeUserWallet(state.orders, session.email);
-        miniWalletDisplay.textContent = `ওয়ালেট: ${wallet} TK`;
+        miniWalletDisplay.textContent = `ওয়ালেট: ${wallet} TK`;
         walletBalanceDisplay.textContent = `${wallet} TK`;
         updateCustomerStats(state.orders, session.email);
+      } else {
+        renderPriceEditor();
       }
-      renderOrders(state.orders); renderTickets(state.tickets);
+      renderOrders(state.orders);
+      renderTickets(state.tickets);
     }
 
     async function loadAndRender() {
       const session = getSession();
-      if (!session) return;
       try {
-        ordersList.innerHTML = "<p class='panel-sub'>লোড হচ্ছে...</p>";
-        ticketsList.innerHTML = "<p class='panel-sub'>লোড হচ্ছে...</p>";
-        const state = await fetchCloudState(); cachedState = state; renderAll(state);
+        if (session) {
+          ordersList.innerHTML = "<p class='panel-sub'>লোড হচ্ছে...</p>";
+          ticketsList.innerHTML = "<p class='panel-sub'>লোড হচ্ছে...</p>";
+        }
+        const state = await fetchCloudState();
+        renderAll(state);
       } catch (err) {
-        ordersList.innerHTML = `<p class='msg-line'>${escapeHtml(err.message)}</p>`;
-        ticketsList.innerHTML = `<p class='msg-line'>${escapeHtml(err.message)}</p>`;
+        renderPackageCards();
+        if (session) {
+          ordersList.innerHTML = `<p class='msg-line'>${escapeHtml(err.message)}</p>`;
+          ticketsList.innerHTML = `<p class='msg-line'>${escapeHtml(err.message)}</p>`;
+        }
       }
     }
 
+    refreshBtn.addEventListener("click", loadAndRender);
+
     navButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeTab = btn.dataset.tab; showAdminBox = false; syncNavActive(); applySessionUI();
+        activeTab = btn.dataset.tab;
+        showAdminBox = false;
+        syncNavActive();
+        applySessionUI();
         if (getSession()) renderAll(cachedState);
       });
     });
 
-    customerAuthForm.addEventListener("submit", async(e) => {
-      e.preventDefault();
-      const email = normalizeEmail(document.getElementById("custGmail").value);
-      const password = document.getElementById("custPassword").value;
-      if (!email.includes("@") || password.length < 6) { custAuthMsg.textContent = "ভ্যালিড তথ্য দিন।"; return; }
-      custAuthMsg.textContent = "প্রসেস হচ্ছে...";
-      try {
-        setSession({ role: "customer", email });
-      } catch (err) { custAuthMsg.textContent = err.message; }
-    });
-
     logoutBtn.addEventListener("click", clearSession);
-    checkUrlAdminParam(); setAuthMode("register"); resetPackageSelections(); syncNavActive(); applySessionUI();
-    if (getSession()) loadAndRender();
-    else showWelcomeModalOnce();
 
+    setAuthMode("register");
+    renderPackageCards();
+    syncNavActive();
+    applySessionUI();
+    loadAndRender();
+    if (!getSession()) {
+      showWelcomeModalOnce();
+    }
   </script>
 </body>
 </html>
