@@ -56,14 +56,16 @@
       line-height: 1.5;
     }
 
+    /* Sticky Topbar with Prominent Logo Overlay Style */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      backdrop-filter: blur(12px);
-      background: rgba(11, 16, 32, 0.85);
-      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(11, 16, 32, 0.94) 0%, rgba(18, 26, 47, 0.88) 100%);
+      border-bottom: 1px solid rgba(59, 130, 246, 0.28);
       padding: 12px 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
     }
 
     .topbar-inner {
@@ -82,17 +84,19 @@
     }
 
     .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       display: grid;
       place-items: center;
       font-weight: 900;
       font-size: 16px;
       color: #fff;
-      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+      border: 2px solid rgba(96, 165, 250, 0.65);
+      box-shadow: 0 8px 22px rgba(59, 130, 246, 0.4);
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .brand-mark img {
@@ -104,9 +108,12 @@
 
     .brand h1 {
       margin: 0;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.3px;
+      background: linear-gradient(90deg, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .brand p {
@@ -139,6 +146,101 @@
       max-width: 880px;
       margin: 18px auto;
       padding: 0 14px;
+    }
+
+    /* Prominent Logo & Ethical Welcome Banner */
+    .welcome-banner {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      background: var(--surface);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+    }
+
+    .welcome-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.22;
+      filter: blur(2px) saturate(1.2);
+      pointer-events: none;
+    }
+
+    .welcome-overlay {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(135deg, rgba(11, 16, 32, 0.88) 0%, rgba(22, 34, 66, 0.84) 100%);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .welcome-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 10px 26px rgba(6, 182, 212, 0.35);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .welcome-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .salam-pill {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .welcome-title {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .welcome-ethics {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+      max-width: 620px;
+      line-height: 1.6;
+    }
+
+    .welcome-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .ethic-tag {
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
     }
 
     .hero-strip {
@@ -392,6 +494,75 @@
       background: var(--danger);
     }
 
+    /* Direct Support Contact Cards */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .contact-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      text-decoration: none;
+      color: var(--text);
+      transition: 0.16s ease;
+    }
+
+    .contact-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .contact-card strong {
+      font-size: 14px;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .contact-card span {
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .contact-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .cb-wa {
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+    }
+
+    .cb-tg {
+      background: rgba(6, 182, 212, 0.18);
+      color: #67e8f9;
+    }
+
+    .cb-ph {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+    }
+
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -520,7 +691,7 @@
       right: 0;
       z-index: 40;
       backdrop-filter: blur(12px);
-      background: rgba(11, 16, 32, 0.9);
+      background: rgba(11, 16, 32, 0.92);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -550,8 +721,8 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(5px);
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
       z-index: 100;
       display: grid;
       place-items: center;
@@ -560,14 +731,14 @@
 
     .modal-sheet {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(59, 130, 246, 0.35);
       border-radius: var(--radius);
       width: 100%;
       max-width: 480px;
       padding: 22px;
       max-height: 92vh;
       overflow-y: auto;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
     }
 
     .pay-box {
@@ -634,6 +805,7 @@
   </style>
 </head>
 <body>
+  <!-- Sticky Topbar with Logo & Quick Menu -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -646,6 +818,7 @@
         </div>
       </div>
       <div class="top-right">
+        <button type="button" id="openWelcomeModalBtn" class="btn-ghost btn-mini">স্বাগতম বার্তা</button>
         <span id="sessionBadge" class="badge">Guest</span>
         <button type="button" id="logoutBtn" class="btn-ghost btn-mini hidden">লগআউট</button>
       </div>
@@ -653,6 +826,26 @@
   </header>
 
   <main class="wrap">
+    <!-- Featured Logo Banner with Salam & Ethical Business Message -->
+    <section class="welcome-banner">
+      <img class="welcome-bg-img" src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="Background Logo" />
+      <div class="welcome-overlay">
+        <div class="welcome-avatar">
+          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp Official Logo" />
+        </div>
+        <span class="salam-pill">আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ</span>
+        <h2 class="welcome-title">A.S FF TopUp — Official Store-এ আপনাকে স্বাগতম!</h2>
+        <p class="welcome-ethics">
+          “হালাল ও সৎ ব্যবসাই আমাদের মূল অঙ্গীকার। প্রতিটি কাস্টমারের আমানত রক্ষা করা এবং ১০০% বিশ্বস্ততা ও স্বচ্ছতার সাথে দ্রুততম সময়ে ডায়মন্ড ও গেম সার্ভিস পৌঁছে দেওয়াই আমাদের লক্ষ্য।”
+        </p>
+        <div class="welcome-tags">
+          <span class="ethic-tag">✓ ১০০% বিশ্বস্ত ও হালাল লেনদেন</span>
+          <span class="ethic-tag">⚡ ১–৩ মিনিটে ডেলিভারি</span>
+          <span class="ethic-tag">🛡️ আমানতদারিতা ও সার্বক্ষণিক সাপোর্ট</span>
+        </div>
+      </div>
+    </section>
+
     <div class="hero-strip">
       <strong>দ্রুত ও নিরাপদ গেম টপ-আপ ও লাইক স্টোর</strong>
       <span>সার্ভিস সময়: সকাল ০৮:০০ – রাত ১০:০০</span>
@@ -844,6 +1037,33 @@
         </div>
       </div>
 
+      <!-- Direct WhatsApp, Telegram & Phone Support Links -->
+      <div class="contact-grid">
+        <a href="https://wa.me/8801820313593" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div>
+            <strong>WhatsApp সাপোর্ট</strong>
+            <span>01820313593</span>
+          </div>
+          <span class="contact-badge cb-wa">মেসেজ করুন</span>
+        </a>
+
+        <a href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div>
+            <strong>Telegram বট / সাপোর্ট</strong>
+            <span>@A_S_FPTopUp_bot</span>
+          </div>
+          <span class="contact-badge cb-tg">টেলিগ্রামে যান</span>
+        </a>
+
+        <a href="tel:+8801820313593" class="contact-card">
+          <div>
+            <strong>সরাসরি কল / নম্বর</strong>
+            <span>01820313593</span>
+          </div>
+          <span class="contact-badge cb-ph">কল করুন</span>
+        </a>
+      </div>
+
       <div id="supportFormBox">
         <form id="supportForm">
           <label for="supportOrderId" class="field-label">Order ID (ঐচ্ছিক)</label>
@@ -893,6 +1113,7 @@
 
     const SESSION_KEY = "as_ff_topup_session_v7";
     const CONFIG_KEY = "as_ff_topup_config_v4";
+    const WELCOME_SEEN_KEY = "as_ff_topup_welcome_seen_v1";
     const PROCESSING_DURATION_MS = 5000;
     const ADMIN_COMPLETE_DURATION_MS = 180000;
 
@@ -915,6 +1136,7 @@
     const modalContainer = document.getElementById("modalContainer");
     const sessionBadge = document.getElementById("sessionBadge");
     const logoutBtn = document.getElementById("logoutBtn");
+    const openWelcomeModalBtn = document.getElementById("openWelcomeModalBtn");
     const authSection = document.getElementById("authSection");
     const adminAuthSection = document.getElementById("adminAuthSection");
     const openAdminBoxBtn = document.getElementById("openAdminBoxBtn");
@@ -962,6 +1184,37 @@
     const ticketsList = document.getElementById("ticketsList");
     const refreshBtn = document.getElementById("refreshBtn");
     const navButtons = document.querySelectorAll(".dock-btn");
+
+    /* Welcome & Ethical Statement Modal */
+    function showWelcomeModal(forceOpen = false) {
+      try {
+        if (!forceOpen && sessionStorage.getItem(WELCOME_SEEN_KEY) === "1") return;
+        sessionStorage.setItem(WELCOME_SEEN_KEY, "1");
+      } catch {}
+
+      modalContainer.classList.remove("hidden");
+      modalContainer.innerHTML = `
+        <div class="modal-sheet" style="text-align:center;">
+          <div class="welcome-avatar" style="margin: 0 auto 14px; width: 86px; height: 86px;">
+            <img src="${PROFILE_IMAGE_URL}" alt="A.S FF TopUp" />
+          </div>
+          <span class="salam-pill">আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ</span>
+          <h2 style="margin: 6px 0 10px; font-size: 20px;">A.S FF TopUp স্টোরে স্বাগতম</h2>
+          <p class="panel-sub" style="color:#e2e8f0; font-size:14px; line-height:1.65;">
+            আমরা বিশ্বাস করি, <strong>“সততা ও আমানতদারিতাই ব্যবসার প্রকৃত মূলধন।”</strong><br/>
+            আপনার প্রতিটি টাকা ও গেম আইডির নিরাপত্তা আমাদের কাছে পবিত্র আমানত। কোনো প্রকার প্রতারণা বা গোপন চার্জ ছাড়াই দ্রুততম সময়ে ডায়মন্ড ও লাইক সার্ভিস দিতে আমরা প্রতিশ্রুতিবদ্ধ।
+          </p>
+          <div class="pay-box" style="text-align:left; margin-top:14px;">
+            <div>✅ <strong>সার্ভিস সময়:</strong> প্রতিদিন সকাল ৮:০০ – রাত ১০:০০</div>
+            <div style="margin-top:4px;">✅ <strong>ডেলিভারি সময়:</strong> পেমেন্টের ১ থেকে ৩ মিনিটের মধ্যে</div>
+            <div style="margin-top:4px;">✅ <strong>সরাসরি যোগাযোগ:</strong> 01820313593 (WhatsApp / কল)</div>
+          </div>
+          <button type="button" class="btn-ok" onclick="closeModal()">বিসমিল্লাহ বলে এগিয়ে যান</button>
+        </div>
+      `;
+    }
+
+    openWelcomeModalBtn.addEventListener("click", () => showWelcomeModal(true));
 
     function formatFetchError(err, actionLabel = "API") {
       const name = err && err.name ? err.name : "Error";
@@ -1908,6 +2161,9 @@
     resetPackageSelections();
     syncNavActive();
     applySessionUI();
+    if (!getSession() && !showAdminBox) {
+      showWelcomeModal(false);
+    }
     if (getSession()) {
       loadAndRender();
     }
