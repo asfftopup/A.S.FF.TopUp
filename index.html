@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A.S FF TopUp — Official Store</title>
 
-  <!-- Firebase SDK (Use a <script> tag / Module CDN Method) -->
+  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
@@ -56,16 +56,16 @@
       line-height: 1.5;
     }
 
-    /* Sticky Topbar with Prominent Logo Overlay Style */
+    /* Stable Topbar Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
       backdrop-filter: blur(14px);
-      background: linear-gradient(180deg, rgba(11, 16, 32, 0.94) 0%, rgba(18, 26, 47, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(11, 16, 32, 0.95) 0%, rgba(18, 26, 47, 0.9) 100%);
       border-bottom: 1px solid rgba(59, 130, 246, 0.28);
-      padding: 12px 16px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+      padding: 10px 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
 
     .topbar-inner {
@@ -74,196 +74,88 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand-mark {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+    /* Dynamic User Avatar Badge */
+    .user-avatar-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
       display: grid;
       place-items: center;
-      font-weight: 900;
-      font-size: 16px;
+      font-weight: 800;
+      font-size: 18px;
       color: #fff;
-      border: 2px solid rgba(96, 165, 250, 0.65);
-      box-shadow: 0 8px 22px rgba(59, 130, 246, 0.4);
+      border: 2px solid var(--text);
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
       overflow: hidden;
       flex-shrink: 0;
     }
 
-    .brand-mark img {
+    .user-avatar-badge img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .brand h1 {
+    .brand-info h1 {
       margin: 0;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 800;
-      letter-spacing: 0.3px;
-      background: linear-gradient(90deg, #ffffff, #93c5fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.2px;
+      color: #fff;
     }
 
-    .brand p {
+    .brand-info p {
       margin: 2px 0 0;
       font-size: 11px;
-      color: var(--muted);
+      color: #6ee7b7;
+      font-weight: 600;
     }
 
-    .top-right {
+    .header-right {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .badge {
-      background: rgba(59, 130, 246, 0.14);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      padding: 5px 11px;
+    .mini-wallet {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      max-width: 155px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 800;
+      color: #4ade80;
     }
 
     .wrap {
       max-width: 880px;
-      margin: 18px auto;
+      margin: 16px auto;
       padding: 0 14px;
     }
 
-    /* Prominent Logo & Ethical Welcome Banner */
-    .welcome-banner {
-      position: relative;
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-bottom: 16px;
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      background: var(--surface);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
-    }
-
-    .welcome-bg-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.22;
-      filter: blur(2px) saturate(1.2);
-      pointer-events: none;
-    }
-
-    .welcome-overlay {
-      position: relative;
-      z-index: 2;
-      background: linear-gradient(135deg, rgba(11, 16, 32, 0.88) 0%, rgba(22, 34, 66, 0.84) 100%);
-      padding: 20px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .welcome-avatar {
-      width: 78px;
-      height: 78px;
-      border-radius: 20px;
-      border: 2.5px solid var(--accent);
-      box-shadow: 0 10px 26px rgba(6, 182, 212, 0.35);
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-
-    .welcome-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .salam-pill {
-      display: inline-block;
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .welcome-title {
-      margin: 0 0 6px;
-      font-size: 19px;
-      font-weight: 800;
-      color: #f8fafc;
-    }
-
-    .welcome-ethics {
-      margin: 0;
-      font-size: 13px;
-      color: #cbd5e1;
-      max-width: 620px;
-      line-height: 1.6;
-    }
-
-    .welcome-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .ethic-tag {
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      color: #93c5fd;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .hero-strip {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(6, 182, 212, 0.1));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .hero-strip strong {
-      font-size: 13px;
-      color: #e2e8f0;
-    }
-
-    .hero-strip span {
+    /* Policy & Warning Strips */
+    .policy-strip {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
       font-size: 12px;
-      color: var(--muted);
+      color: #fcd34d;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
     }
 
     .panel {
@@ -294,6 +186,23 @@
       margin: 4px 0 0;
       font-size: 13px;
       color: var(--muted);
+    }
+
+    .wallet-card {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .wallet-balance {
+      font-size: 32px;
+      font-weight: 900;
+      color: #6ee7b7;
+      margin: 8px 0;
     }
 
     .seg-tabs {
@@ -471,7 +380,7 @@
     .btn-mini {
       width: auto;
       margin: 0;
-      padding: 7px 12px;
+      padding: 6px 12px;
       font-size: 12px;
       border-radius: 9px;
     }
@@ -494,7 +403,6 @@
       background: var(--danger);
     }
 
-    /* Direct Support Contact Cards */
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -548,20 +456,9 @@
       text-align: center;
     }
 
-    .cb-wa {
-      background: rgba(34, 197, 94, 0.18);
-      color: #4ade80;
-    }
-
-    .cb-tg {
-      background: rgba(6, 182, 212, 0.18);
-      color: #67e8f9;
-    }
-
-    .cb-ph {
-      background: rgba(59, 130, 246, 0.18);
-      color: #93c5fd;
-    }
+    .cb-wa { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .cb-tg { background: rgba(6, 182, 212, 0.18); color: #67e8f9; }
+    .cb-ph { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
 
     .stats-row {
       display: grid;
@@ -624,32 +521,12 @@
       font-weight: 800;
     }
 
-    .tag-pending {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fbbf24;
-    }
+    .tag-pending { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .tag-done { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .tag-cancel { background: rgba(239, 68, 68, 0.18); color: #f87171; }
 
-    .tag-done {
-      background: rgba(34, 197, 94, 0.18);
-      color: #4ade80;
-    }
-
-    .tag-cancel {
-      background: rgba(239, 68, 68, 0.18);
-      color: #f87171;
-    }
-
-    .action-pair {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .action-pair button {
-      margin: 0;
-      padding: 8px 10px;
-      font-size: 13px;
-    }
+    .action-pair { display: flex; gap: 8px; margin-top: 10px; }
+    .action-pair button { margin: 0; padding: 8px 10px; font-size: 13px; }
 
     .admin-box {
       background: var(--surface-2);
@@ -659,29 +536,18 @@
       margin-bottom: 16px;
     }
 
-    .admin-box h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-    }
+    .admin-box h3 { margin: 0 0 6px; font-size: 15px; }
 
-    .footer-admin {
-      text-align: center;
-      margin-top: 18px;
-    }
-
+    .docker-footer { text-align: center; margin-top: 24px; padding-bottom: 20px; }
     .admin-trigger {
       display: inline-block;
       width: auto;
       margin: 0;
-      padding: 5px 12px;
-      background: transparent;
+      padding: 6px 14px;
+      background: rgba(148, 163, 184, 0.1);
       color: var(--muted);
-      font-size: 11px;
-    }
-
-    .admin-trigger:hover {
-      background: transparent;
-      color: var(--text);
+      font-size: 12px;
+      border-radius: 20px;
     }
 
     .dock-nav {
@@ -691,7 +557,7 @@
       right: 0;
       z-index: 40;
       backdrop-filter: blur(12px);
-      background: rgba(11, 16, 32, 0.92);
+      background: rgba(11, 16, 32, 0.95);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -714,15 +580,13 @@
       color: #93c5fd;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.82);
-      backdrop-filter: blur(6px);
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(8px);
       z-index: 100;
       display: grid;
       place-items: center;
@@ -735,10 +599,10 @@
       border-radius: var(--radius);
       width: 100%;
       max-width: 480px;
-      padding: 22px;
-      max-height: 92vh;
+      padding: 24px;
+      max-height: 94vh;
       overflow-y: auto;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
 
     .pay-box {
@@ -765,7 +629,6 @@
       border-radius: 9px;
       font-weight: 800;
       font-size: 15px;
-      letter-spacing: 0.5px;
     }
 
     .copy-chip {
@@ -799,57 +662,43 @@
       font-weight: 800;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
-  <!-- Sticky Topbar with Logo & Quick Menu -->
+
+  <!-- Stable Topbar Header -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-mark">
-          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp" />
-        </div>
-        <div>
+        <!-- Dynamic Avatar Badge -->
+        <div id="headerAvatarBadge" class="user-avatar-badge">?</div>
+        <div class="brand-info">
           <h1>A.S FF TopUp</h1>
           <p>সকাল ৮:০০ – রাত ১০:০০ সাপোর্ট খোলা</p>
         </div>
       </div>
-      <div class="top-right">
-        <button type="button" id="openWelcomeModalBtn" class="btn-ghost btn-mini">স্বাগতম বার্তা</button>
-        <span id="sessionBadge" class="badge">Guest</span>
+      <div class="header-right">
+        <span id="miniWalletDisplay" class="mini-wallet hidden">ওয়ালেট: 0 TK</span>
         <button type="button" id="logoutBtn" class="btn-ghost btn-mini hidden">লগআউট</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- Featured Logo Banner with Salam & Ethical Business Message -->
-    <section class="welcome-banner">
-      <img class="welcome-bg-img" src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="Background Logo" />
-      <div class="welcome-overlay">
-        <div class="welcome-avatar">
-          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp Official Logo" />
-        </div>
-        <span class="salam-pill">আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ</span>
-        <h2 class="welcome-title">A.S FF TopUp — Official Store-এ আপনাকে স্বাগতম!</h2>
-        <p class="welcome-ethics">
-          “হালাল ও সৎ ব্যবসাই আমাদের মূল অঙ্গীকার। প্রতিটি কাস্টমারের আমানত রক্ষা করা এবং ১০০% বিশ্বস্ততা ও স্বচ্ছতার সাথে দ্রুততম সময়ে ডায়মন্ড ও গেম সার্ভিস পৌঁছে দেওয়াই আমাদের লক্ষ্য।”
-        </p>
-        <div class="welcome-tags">
-          <span class="ethic-tag">✓ ১০০% বিশ্বস্ত ও হালাল লেনদেন</span>
-          <span class="ethic-tag">⚡ ১–৩ মিনিটে ডেলিভারি</span>
-          <span class="ethic-tag">🛡️ আমানতদারিতা ও সার্বক্ষণিক সাপোর্ট</span>
-        </div>
-      </div>
-    </section>
-
-    <div class="hero-strip">
-      <strong>দ্রুত ও নিরাপদ গেম টপ-আপ ও লাইক স্টোর</strong>
-      <span>সার্ভিস সময়: সকাল ০৮:০০ – রাত ১০:০০</span>
+    
+    <!-- Mandatory Legal & Operational Policy Strips -->
+    <div class="policy-strip">
+      <span>⚠️</span>
+      <div><strong>১৮ বছরের নিচে টপ-আপ নিষেধ:</strong> নাবিক বা ১৮ বছরের কম বয়সীদের জন্য অভিভাবকের অনুমতি বাধ্যতামূলক। বেআইনি লেনদেনের জন্য কর্তৃপক্ষ দায়ী নয়।</div>
     </div>
+
+    <!-- Active Wallet System -->
+    <section id="walletPanel" class="wallet-card hidden">
+      <small style="color: var(--muted); font-size: 13px;">আপনার বর্তমান ওয়ালেট ব্যালেন্স</small>
+      <div id="walletBalanceDisplay" class="wallet-balance">0 TK</div>
+      <button type="button" class="btn-ok btn-mini" style="margin-top: 8px;" onclick="showAddMoneyModal()">+ টাকা অ্যাড করুন (Add Money)</button>
+    </section>
 
     <section id="authSection" class="panel">
       <div class="panel-head">
@@ -988,11 +837,11 @@
             <div class="pkg-cost">Out of stock — 1690 TK</div>
           </div>
 
-          <div class="pkg-card likes-pkg hidden" data-value="🔥 200 লাইক - 15 TK" data-price="15">
+          <div class="pkg-card likes-pkg hidden" data-value="🔥 200 লাইক - 10 TK" data-price="15">
             <div class="pkg-title">🔥 200 লাইক</div>
             <div class="pkg-cost">15 TK</div>
           </div>
-          <div class="pkg-card likes-pkg hidden" data-value="🔥 220 লাইক - 15 TK" data-price="15">
+          <div class="pkg-card likes-pkg hidden" data-value="🔥 220 লাইক - 10 TK" data-price="15">
             <div class="pkg-title">🔥 220 লাইক</div>
             <div class="pkg-cost">15 TK</div>
           </div>
@@ -1037,7 +886,6 @@
         </div>
       </div>
 
-      <!-- Direct WhatsApp, Telegram & Phone Support Links -->
       <div class="contact-grid">
         <a href="https://wa.me/8801820313593" target="_blank" rel="noopener noreferrer" class="contact-card">
           <div>
@@ -1081,8 +929,8 @@
       <div id="ticketsList"></div>
     </section>
 
-    <div id="discreetFooter" class="footer-admin">
-      <button type="button" id="openAdminBoxBtn" class="admin-trigger">Admin</button>
+    <div class="docker-footer">
+      <button type="button" id="openAdminBoxBtn" class="admin-trigger">Admin Panel</button>
     </div>
   </main>
 
@@ -1097,26 +945,21 @@
 
   <script>
     const WORKER_PROXY_URL = "";
-
     const JSONBIN_BIN_ID = "6b067cb4ac6210605aa290d1";
     const JSONBIN_API_KEY = "$2a$10$hFnsw8RXKpBMnoN9zhWweOIDv7RM.6JridYInXonsAzcZcD2UoPTC";
-    const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
-
     const ADMIN_EMAIL = "mdassadikislambd123@gmail";
     const ADMIN_PASSWORD = "/like bd 6817246793";
-
     const TELEGRAM_BOT_TOKEN = "9120055505:AAEmO_GBnHVHV2a5_FsPirO0h0OsNHo5a_o";
     const TELEGRAM_CHAT_ID = "7283303333";
-
     const PROFILE_IMAGE_URL = "https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg";
     const WEBSITE_BASE_URL = "https://tinyurl.com/AS-FF-TopUp";
 
-    const SESSION_KEY = "as_ff_topup_session_v7";
-    const CONFIG_KEY = "as_ff_topup_config_v4";
-    const WELCOME_SEEN_KEY = "as_ff_topup_welcome_seen_v1";
+    const SESSION_KEY = "as_ff_topup_session_v8";
+    const CONFIG_KEY = "as_ff_topup_config_v5";
+    const WELCOME_SESSION_KEY = "as_ff_topup_welcome_v2";
+
     const PROCESSING_DURATION_MS = 5000;
     const ADMIN_COMPLETE_DURATION_MS = 180000;
-
     const DEFAULT_BKASH_NUM = "01820313593";
     const DEFAULT_ROCKET_NUM = "01820313593";
 
@@ -1128,20 +971,19 @@
     let processingTimeout = null;
     let adminTimerInterval = null;
 
-    let paymentConfig = {
-      bkashNum: DEFAULT_BKASH_NUM,
-      rocketNum: DEFAULT_ROCKET_NUM
-    };
+    let paymentConfig = { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM };
 
     const modalContainer = document.getElementById("modalContainer");
-    const sessionBadge = document.getElementById("sessionBadge");
     const logoutBtn = document.getElementById("logoutBtn");
-    const openWelcomeModalBtn = document.getElementById("openWelcomeModalBtn");
+    const headerAvatarBadge = document.getElementById("headerAvatarBadge");
+    const miniWalletDisplay = document.getElementById("miniWalletDisplay");
+    const walletPanel = document.getElementById("walletPanel");
+    const walletBalanceDisplay = document.getElementById("walletBalanceDisplay");
+
     const authSection = document.getElementById("authSection");
     const adminAuthSection = document.getElementById("adminAuthSection");
     const openAdminBoxBtn = document.getElementById("openAdminBoxBtn");
     const closeAdminBoxBtn = document.getElementById("closeAdminBoxBtn");
-    const discreetFooter = document.getElementById("discreetFooter");
     const adminPaymentSettings = document.getElementById("adminPaymentSettings");
     const paymentNumbersForm = document.getElementById("paymentNumbersForm");
     const paymentSaveMsg = document.getElementById("paymentSaveMsg");
@@ -1164,7 +1006,6 @@
     const tabOrdersList = document.getElementById("tabOrdersList");
     const tabSupport = document.getElementById("tabSupport");
     const supportFormBox = document.getElementById("supportFormBox");
-
     const ordersHeading = document.getElementById("ordersHeading");
     const ticketsHeading = document.getElementById("ticketsHeading");
 
@@ -1185,228 +1026,181 @@
     const refreshBtn = document.getElementById("refreshBtn");
     const navButtons = document.querySelectorAll(".dock-btn");
 
-    /* Welcome & Ethical Statement Modal */
-    function showWelcomeModal(forceOpen = false) {
-      try {
-        if (!forceOpen && sessionStorage.getItem(WELCOME_SEEN_KEY) === "1") return;
-        sessionStorage.setItem(WELCOME_SEEN_KEY, "1");
-      } catch {}
-
-      modalContainer.classList.remove("hidden");
-      modalContainer.innerHTML = `
-        <div class="modal-sheet" style="text-align:center;">
-          <div class="welcome-avatar" style="margin: 0 auto 14px; width: 86px; height: 86px;">
-            <img src="${PROFILE_IMAGE_URL}" alt="A.S FF TopUp" />
-          </div>
-          <span class="salam-pill">আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ</span>
-          <h2 style="margin: 6px 0 10px; font-size: 20px;">A.S FF TopUp স্টোরে স্বাগতম</h2>
-          <p class="panel-sub" style="color:#e2e8f0; font-size:14px; line-height:1.65;">
-            আমরা বিশ্বাস করি, <strong>“সততা ও আমানতদারিতাই ব্যবসার প্রকৃত মূলধন।”</strong><br/>
-            আপনার প্রতিটি টাকা ও গেম আইডির নিরাপত্তা আমাদের কাছে পবিত্র আমানত। কোনো প্রকার প্রতারণা বা গোপন চার্জ ছাড়াই দ্রুততম সময়ে ডায়মন্ড ও লাইক সার্ভিস দিতে আমরা প্রতিশ্রুতিবদ্ধ।
-          </p>
-          <div class="pay-box" style="text-align:left; margin-top:14px;">
-            <div>✅ <strong>সার্ভিস সময়:</strong> প্রতিদিন সকাল ৮:০০ – রাত ১০:০০</div>
-            <div style="margin-top:4px;">✅ <strong>ডেলিভারি সময়:</strong> পেমেন্টের ১ থেকে ৩ মিনিটের মধ্যে</div>
-            <div style="margin-top:4px;">✅ <strong>সরাসরি যোগাযোগ:</strong> 01820313593 (WhatsApp / কল)</div>
-          </div>
-          <button type="button" class="btn-ok" onclick="closeModal()">বিসমিল্লাহ বলে এগিয়ে যান</button>
-        </div>
-      `;
-    }
-
-    openWelcomeModalBtn.addEventListener("click", () => showWelcomeModal(true));
-
-    function formatFetchError(err, actionLabel = "API") {
-      const name = err && err.name ? err.name : "Error";
-      const message = err && err.message ? err.message : "Unknown error";
-      if (message === "Failed to fetch" || name === "TypeError") {
-        return `${actionLabel} Failed to fetch (${name}): নেটওয়ার্ক সংযোগ, Ad-Blocker/DNS/VPN, অথবা JSONBin-এর CORS/হোস্ট রিকোয়েস্ট ব্লক হয়েছে।`;
-      }
-      return `${actionLabel} Error (${name}): ${message}`;
-    }
-
-    async function sha256Hex(plainText) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(String(plainText || ""));
-      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      return Array.from(new Uint8Array(hashBuffer))
-        .map((b) => b.toString(16).padStart(2, "0"))
-        .join("");
-    }
-
-    function getAdminDirectUrl() {
-      const base = (WEBSITE_BASE_URL || window.location.href.split("?")[0]).trim();
-      const separator = base.includes("?") ? "&" : "?";
-      return `${base}${separator}admin=1`;
-    }
-
-    function checkUrlAdminParam() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get("admin") === "1") {
-          const currentSession = getSession();
-          if (currentSession && currentSession.role === "admin") {
-            activeTab = "orders";
-            showAdminBox = false;
-          } else {
-            showAdminBox = true;
-          }
-        }
-      } catch (err) {
-        console.error(err);
-      }
-    }
-
-    function syncAdminNumberInputs() {
-      const bInput = document.getElementById("panelBkashNum");
-      const rInput = document.getElementById("panelRocketNum");
-      if (bInput) bInput.value = paymentConfig.bkashNum;
-      if (rInput) rInput.value = paymentConfig.rocketNum;
-    }
-
-    function loadPaymentConfig() {
-      try {
-        const saved = localStorage.getItem(CONFIG_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          paymentConfig = {
-            bkashNum: parsed.bkashNum || DEFAULT_BKASH_NUM,
-            rocketNum: parsed.rocketNum || DEFAULT_ROCKET_NUM
-          };
-        }
-      } catch (err) {
-        console.error(err);
-      }
-      syncAdminNumberInputs();
-    }
-
-    function savePaymentConfig(bkash, rocket) {
-      paymentConfig = { bkashNum: bkash, rocketNum: rocket };
-      try {
-        localStorage.setItem(CONFIG_KEY, JSON.stringify(paymentConfig));
-      } catch (err) {
-        console.error(err);
-      }
-      syncAdminNumberInputs();
-    }
-
-    function resetPackageSelections() {
-      const visiblePkgs = document.querySelectorAll("#packageGrid .pkg-card:not(.hidden):not(.soldout)");
-      if (visiblePkgs.length > 0) {
-        document.querySelectorAll("#packageGrid .pkg-card").forEach((b) => b.classList.remove("active"));
-        visiblePkgs[0].classList.add("active");
-        packageNameInput.value = visiblePkgs[0].dataset.value;
-        packageNameInput.dataset.price = visiblePkgs[0].dataset.price;
-      }
-    }
-
-    document.querySelectorAll("#serviceGrid .srv-card").forEach((box) => {
-      box.addEventListener("click", () => {
-        document.querySelectorAll("#serviceGrid .srv-card").forEach((b) => b.classList.remove("active"));
-        box.classList.add("active");
-        const selectedService = box.dataset.service;
-        serviceTypeInput.value = selectedService;
-
-        const uidPkgs = document.querySelectorAll(".pkg-card.uid-pkg");
-        const likesPkgs = document.querySelectorAll(".pkg-card.likes-pkg");
-
-        if (selectedService === "Free Fire Auto Likes") {
-          uidPkgs.forEach((p) => p.classList.add("hidden"));
-          likesPkgs.forEach((p) => p.classList.remove("hidden"));
-        } else {
-          likesPkgs.forEach((p) => p.classList.add("hidden"));
-          uidPkgs.forEach((p) => p.classList.remove("hidden"));
-        }
-        resetPackageSelections();
-      });
-    });
-
-    document.querySelectorAll("#packageGrid .pkg-card").forEach((box) => {
-      box.addEventListener("click", () => {
-        if (box.classList.contains("soldout") || box.classList.contains("hidden")) return;
-        document.querySelectorAll("#packageGrid .pkg-card").forEach((b) => b.classList.remove("active"));
-        box.classList.add("active");
-        packageNameInput.value = box.dataset.value;
-        packageNameInput.dataset.price = box.dataset.price;
-      });
-    });
-
     function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
-
-    function normalizeEmail(val) {
-      return String(val || "").trim().toLowerCase();
-    }
-
-    function setAuthMode(mode) {
-      authMode = mode;
-      custAuthMsg.textContent = "";
-      if (mode === "register") {
-        modeRegisterBtn.classList.add("active");
-        modeLoginBtn.classList.remove("active");
-        authHeading.textContent = "অ্যাকাউন্ট তৈরি করুন";
-        authSubDesc.textContent = "Gmail ও পাসওয়ার্ড দিয়ে নতুন অ্যাকাউন্ট তৈরি করুন।";
-        authSubmitBtn.textContent = "অ্যাকাউন্ট তৈরি করুন";
-      } else {
-        modeLoginBtn.classList.add("active");
-        modeRegisterBtn.classList.remove("active");
-        authHeading.textContent = "সাইন ইন করুন";
-        authSubDesc.textContent = "আপনার Gmail ও পাসওয়ার্ড দিয়ে সাইন ইন করুন।";
-        authSubmitBtn.textContent = "সাইন ইন করুন";
-      }
-    }
-
-    modeRegisterBtn.addEventListener("click", () => setAuthMode("register"));
-    modeLoginBtn.addEventListener("click", () => setAuthMode("login"));
-
-    openAdminBoxBtn.addEventListener("click", () => {
-      showAdminBox = true;
-      document.getElementById("newBkashNum").value = paymentConfig.bkashNum;
-      document.getElementById("newRocketNum").value = paymentConfig.rocketNum;
-      applySessionUI();
-    });
-
-    closeAdminBoxBtn.addEventListener("click", () => {
-      showAdminBox = false;
-      adminAuthMsg.textContent = "";
-      applySessionUI();
-    });
+    function normalizeEmail(val) { return String(val || "").trim().toLowerCase(); }
 
     function getSession() {
-      try {
-        return JSON.parse(localStorage.getItem(SESSION_KEY)) || null;
-      } catch {
-        return null;
+      try { return JSON.parse(localStorage.getItem(SESSION_KEY)) || null; } catch { return null; }
+    }
+    function setSession(sessionObj) {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+      showAdminBox = false;
+      activeTab = sessionObj.role === "admin" ? "orders" : "order";
+      syncNavActive();
+      applySessionUI();
+      loadAndRender();
+    }
+    function clearSession() {
+      localStorage.removeItem(SESSION_KEY);
+      if (adminTimerInterval) { clearInterval(adminTimerInterval); adminTimerInterval = null; }
+      showAdminBox = false;
+      activeTab = "order";
+      syncNavActive();
+      applySessionUI();
+    }
+
+    /* Dynamic User Avatar Generation */
+    function renderHeaderAvatar(email) {
+      if (!email) {
+        headerAvatarBadge.innerHTML = "?";
+        return;
+      }
+      if (typeof PROFILE_IMAGE_URL === 'string' && PROFILE_IMAGE_URL.trim() !== '') {
+        headerAvatarBadge.innerHTML = `<img src="${escapeHtml(PROFILE_IMAGE_URL)}" onerror="this.onerror=null; this.parentElement.innerHTML='${escapeHtml(email.charAt(0).toUpperCase())}';" />`;
+      } else {
+        headerAvatarBadge.textContent = email.charAt(0).toUpperCase();
       }
     }
 
     function syncNavActive() {
-      navButtons.forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === activeTab);
-      });
+      navButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === activeTab));
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function getRemainingAdminSeconds(createdAt) {
+      if (!createdAt) return Math.floor(ADMIN_COMPLETE_DURATION_MS / 1000);
+      const elapsedSec = Math.floor((Date.now() - new Date(createdAt).getTime()) / 1000);
+      return Math.max(0, Math.floor(ADMIN_COMPLETE_DURATION_MS / 1000) - elapsedSec);
+    }
+
+    function startAdminOrderTimers() {
+      if (adminTimerInterval) clearInterval(adminTimerInterval);
+      adminTimerInterval = setInterval(() => {
+        const timerEls = document.querySelectorAll(".admin-order-timer[data-created]");
+        if (!timerEls.length) return;
+        timerEls.forEach((el) => {
+          const created = el.getAttribute("data-created");
+          const rem = getRemainingAdminSeconds(created);
+          if (rem > 0) {
+            el.textContent = `⏳ কমপ্লিট করার সময় বাকি: ${formatTime(rem)}`;
+            el.style.color = "#fbbf24";
+          } else {
+            el.textContent = "⚠️ ৩ মিনিট সময় শেষ! দ্রুত কমপ্লিট করুন";
+            el.style.color = "#f87171";
+          }
+        });
+      }, 1000);
+    }
+
+    function statusClass(status) {
+      const s = String(status || "").toLowerCase();
+      if (s === "completed" || s === "resolved") return "tag-done";
+      if (s === "cancelled") return "tag-cancel";
+      return "tag-pending";
+    }
+
+    function matchesUser(itemEmail, sessionEmail) {
+      return normalizeEmail(itemEmail) === normalizeEmail(sessionEmail);
+    }
+
+    function computeUserWallet(orders, email) {
+      const myOrders = orders.filter((o) => matchesUser(o.customerEmail, email));
+      const totalSpent = myOrders.filter((o) => o.status !== "Cancelled").reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+      const addMoneyRecords = myOrders.filter((o) => o.service === "Add Money" && o.status === "Completed").reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+      const wallet = addMoneyRecords - totalSpent;
+      return Math.max(0, wallet);
+    }
+
+    function updateCustomerStats(orders, email) {
+      const myOrders = orders.filter((o) => matchesUser(o.customerEmail, email));
+      const totalSpend = myOrders.filter((o) => o.status !== "Cancelled").reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+      statOrdersCount.textContent = String(myOrders.length);
+      statTotalSpend.textContent = `${totalSpend} TK`;
+    }
+
+    function renderOrders(orders) {
+      const session = getSession();
+      if (!session) return;
+      const filtered = session.role === "admin" ? orders : orders.filter((o) => matchesUser(o.customerEmail, session.email));
+      if (!filtered.length) {
+        ordersList.innerHTML = "<p class='panel-sub'>কোনো অর্ডার ইতিহাস নেই।</p>";
+        return;
+      }
+
+      ordersList.innerHTML = filtered.slice().reverse().map((order) => {
+        const isAdminPending = session.role === "admin" && order.status === "Pending";
+        const remSec = isAdminPending ? getRemainingAdminSeconds(order.createdAt) : 0;
+        const timerText = isAdminPending ? (remSec > 0 ? `⏳ সময় বাকি: ${formatTime(remSec)}` : "⚠️ সময় শেষ! দ্রুত কমপ্লিট করুন") : "";
+        const timerColor = remSec > 0 ? "#fbbf24" : "#f87171";
+
+        return `
+          <div class="order-box">
+            <div class="order-head">
+              <strong>${escapeHtml(order.id)}</strong>
+              <span class="tag ${statusClass(order.status)}">${escapeHtml(order.status)}</span>
+            </div>
+            <div>${escapeHtml(order.service)} — <strong>${escapeHtml(order.package)}</strong></div>
+            ${order.service !== "Add Money" ? `<div>UID: <strong>${escapeHtml(order.uid)}</strong></div>` : ""}
+            <div>Sender: ${escapeHtml(order.senderPhone || "N/A")} | TrxID: ${escapeHtml(order.trxId)}</div>
+            ${isAdminPending ? `<div class="admin-order-timer" data-created="${escapeHtml(order.createdAt || "")}" style="margin-top:8px; font-weight:700; font-size:12px; color:${timerColor};">${timerText}</div>` : ""}
+            ${session.role === "admin"
+            ? `<div class="action-pair">
+                  <button type="button" class="btn-ok" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'Completed')">Completed</button>
+                  <button type="button" class="btn-no" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'Cancelled')">Cancelled</button>
+                </div>`
+            : ""}
+          </div>
+        `;
+      }).join("");
+
+      if (session.role === "admin") startAdminOrderTimers();
+    }
+
+    function renderTickets(tickets) {
+      const session = getSession();
+      if (!session) return;
+      const filtered = session.role === "admin" ? tickets : tickets.filter((t) => matchesUser(t.customerEmail, session.email));
+      if (!filtered.length) {
+        ticketsList.innerHTML = "<p class='panel-sub'>কোনো সাপোর্ট টিকিট নেই।</p>";
+        return;
+      }
+      ticketsList.innerHTML = filtered.slice().reverse().map((ticket) => `
+        <div class="order-box">
+          <div class="order-head">
+            <strong>${escapeHtml(ticket.id)}</strong>
+            <span class="tag ${statusClass(ticket.status)}">${escapeHtml(ticket.status)}</span>
+          </div>
+          <div>Order ID: ${escapeHtml(ticket.orderId || "N/A")}</div>
+          <div>${escapeHtml(ticket.message)}</div>
+          ${session.role === "admin" && ticket.status !== "Resolved"
+          ? `<div class="action-pair"><button type="button" class="btn-ok" onclick="resolveTicket('${escapeHtml(ticket.id)}')">Mark Resolved</button></div>`
+          : ""}
+        </div>
+      `).join("");
     }
 
     function applySessionUI() {
       const session = getSession();
       formStatus.textContent = "";
       supportStatus.textContent = "";
-      paymentSaveMsg.textContent = "";
 
       if (!session) {
-        sessionBadge.textContent = "Guest";
+        renderHeaderAvatar("");
+        miniWalletDisplay.classList.add("hidden");
         logoutBtn.classList.add("hidden");
+        walletPanel.classList.add("hidden");
         profileCard.classList.add("hidden");
         tabOrder.classList.add("hidden");
         tabOrdersList.classList.add("hidden");
         tabSupport.classList.add("hidden");
         adminPaymentSettings.classList.add("hidden");
-        discreetFooter.classList.remove("hidden");
 
         if (showAdminBox) {
           authSection.classList.add("hidden");
@@ -1419,19 +1213,25 @@
         return;
       }
 
+      renderHeaderAvatar(session.email);
       logoutBtn.classList.remove("hidden");
       profileCard.classList.remove("hidden");
-      discreetFooter.classList.add("hidden");
       adminAuthSection.classList.add("hidden");
 
       const isAdmin = session.role === "admin";
-      sessionBadge.textContent = isAdmin ? "Admin" : session.email;
+      if (!isAdmin) {
+        miniWalletDisplay.classList.remove("hidden");
+        walletPanel.classList.remove("hidden");
+      } else {
+        miniWalletDisplay.classList.add("hidden");
+        walletPanel.classList.add("hidden");
+      }
+
       rolePill.textContent = isAdmin ? "ADMIN" : "GMAIL USER";
       profileTitle.textContent = isAdmin ? `Admin (${session.email})` : session.email;
       profileSub.textContent = "সাপোর্ট সময়: প্রতিদিন সকাল ৮:০০টা থেকে রাত ১০:০০টা পর্যন্ত।";
       customerStats.classList.toggle("hidden", isAdmin);
       adminPaymentSettings.classList.toggle("hidden", !isAdmin);
-      if (isAdmin) syncAdminNumberInputs();
 
       ordersHeading.textContent = isAdmin ? "সকল অর্ডার" : "আমার অর্ডারসমূহ";
       ticketsHeading.textContent = isAdmin ? "সাপোর্ট টিকিটসমূহ" : "আমার টিকিটসমূহ";
@@ -1459,28 +1259,10 @@
       const cleanBinId = String(JSONBIN_BIN_ID || "").trim();
       const cleanApiKey = String(JSONBIN_API_KEY || "").trim();
       const endpoint = `https://api.jsonbin.io/v3/b/${cleanBinId}/latest?meta=false`;
-
       let res;
-      try {
-        res = await fetch(endpoint, {
-          method: "GET",
-          headers: {
-            "X-Master-Key": cleanApiKey
-          }
-        });
-      } catch (netErr) {
-        throw new Error(formatFetchError(netErr, "JSONBin GET"));
-      }
-
-      if (!res.ok) {
-        let details = "";
-        try {
-          const errJson = await res.json();
-          details = errJson && errJson.message ? ` - ${errJson.message}` : "";
-        } catch {}
-        throw new Error(`JSONBin GET HTTP ${res.status}${details}`);
-      }
-
+      try { res = await fetch(endpoint, { method: "GET", headers: { "X-Master-Key": cleanApiKey } }); }
+      catch (netErr) { throw new Error("নেটওয়ার্ক সংযোগ বিচ্ছিন্ন হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"); }
+      if (!res.ok) throw new Error(`Server Error HTTP ${res.status}`);
       const data = await res.json();
       const record = data && data.record ? data.record : data;
       return {
@@ -1495,410 +1277,75 @@
       const cleanBinId = String(JSONBIN_BIN_ID || "").trim();
       const cleanApiKey = String(JSONBIN_API_KEY || "").trim();
       const endpoint = `https://api.jsonbin.io/v3/b/${cleanBinId}`;
-
-      const payloadData = {
-        orders: nextState.orders,
-        users: nextState.users,
-        tickets: nextState.tickets,
-        paymentConfig: nextState.paymentConfig || paymentConfig
-      };
-
+      const payloadData = { orders: nextState.orders, users: nextState.users, tickets: nextState.tickets, paymentConfig: nextState.paymentConfig || paymentConfig };
       let res;
       try {
         res = await fetch(endpoint, {
           method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Master-Key": cleanApiKey
-          },
+          headers: { "Content-Type": "application/json", "X-Master-Key": cleanApiKey },
           body: JSON.stringify(payloadData)
         });
-      } catch (netErr) {
-        throw new Error(formatFetchError(netErr, "JSONBin PUT"));
-      }
-
-      if (!res.ok) {
-        let details = "";
-        try {
-          const errJson = await res.json();
-          details = errJson && errJson.message ? ` - ${errJson.message}` : "";
-        } catch {}
-        throw new Error(`JSONBin PUT HTTP ${res.status}${details}`);
-      }
-
+      } catch (netErr) { throw new Error("ডাটা সেভ করতে ব্যর্থ হয়েছে। চেক করুন।"); }
+      if (!res.ok) throw new Error("Save Error.");
       cachedState = { ...nextState, paymentConfig: payloadData.paymentConfig };
       return await res.json();
     }
 
-    async function sendTelegramMessage(captionText, withPhoto = false, includeAdminButton = false) {
-      const adminUrl = getAdminDirectUrl();
-      const keyboard = includeAdminButton && /^https?:\/\//i.test(adminUrl)
-        ? {
-            inline_keyboard: [
-              [{ text: "🔐 অ্যাডমিন প্যানেলে লগইন করুন", url: adminUrl }]
-            ]
-          }
-        : undefined;
+    /* Session-based Auto Welcome Modal */
+    function showWelcomeModalOnce() {
+      try {
+        if (sessionStorage.getItem(WELCOME_SESSION_KEY) === "1") return;
+        sessionStorage.setItem(WELCOME_SESSION_KEY, "1");
+      } catch {}
 
+      modalContainer.classList.remove("hidden");
+      modalContainer.innerHTML = `
+        <div class="modal-sheet" style="text-align:center;">
+          <div class="user-avatar-badge" style="margin: 0 auto 14px; width: 80px; height: 80px; font-size: 32px;">
+            <img src="${escapeHtml(PROFILE_IMAGE_URL)}" onerror="this.onerror=null; this.parentElement.textContent='A';" />
+          </div>
+          <span class="salam-pill" style="display:inline-block; background:rgba(34,197,94,0.16); color:#4ade80; padding:4px 14px; border-radius:999px; font-weight:800; font-size:13px; margin-bottom:10px;">আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ</span>
+          <h2 style="margin: 0 0 10px; font-size: 22px;">A.S FF TopUp — Official Store</h2>
+          <p class="panel-sub" style="color:#e2e8f0; font-size:14px; line-height:1.65; text-align:left;">
+            “হালাল ও সৎ ব্যবসাই আমাদের মূল অঙ্গীকার। প্রতিটি কাস্টমারের আমানত রক্ষা করা এবং ১০০% বিশ্বস্ততা ও স্বচ্ছতার সাথে দ্রুততম সময়ে ডায়মন্ড ও লাইক সার্ভিস পৌঁছে দেওয়াই আমাদের লক্ষ্য।”
+          </p>
+          <div class="pay-box" style="text-align:left; margin:16px 0; font-size:13px;">
+            <div style="color:#f87171; font-weight:800; margin-bottom:6px;">⚠️ ১৮ বছরের নিচে টপ-আপ নিষেধ</div>
+            <div>✅ <strong>সার্ভিস সময়:</strong> সকাল ৮:০০ – রাত ১০:০০</div>
+            <div style="margin-top:4px;">✅ <strong>সরাসরি যোগাযোগ:</strong> 01820313593 (WhatsApp / কল)</div>
+          </div>
+          <button type="button" class="btn-ok" style="margin-top:0;" onclick="closeModal()">বিসমিল্লাহ বলে এগিয়ে যান</button>
+        </div>
+      `;
+    }
+
+    async function sendTelegramMessage(captionText, withPhoto = false) {
       if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
       try {
         if (withPhoto && PROFILE_IMAGE_URL) {
-          const payload = {
-            chat_id: TELEGRAM_CHAT_ID,
-            photo: PROFILE_IMAGE_URL,
-            caption: captionText,
-            parse_mode: "HTML"
-          };
-          if (keyboard) payload.reply_markup = keyboard;
-
           const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, photo: PROFILE_IMAGE_URL, caption: captionText, parse_mode: "HTML" })
           });
-
           if (!res.ok) {
-            const msgPayload = {
-              chat_id: TELEGRAM_CHAT_ID,
-              text: captionText.replace(/<[^>]+>/g, "")
-            };
-            if (keyboard) msgPayload.reply_markup = keyboard;
-
             await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(msgPayload)
+              method: "POST", body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: captionText.replace(/<[^>]+>/g, "") })
             });
           }
-        } else {
-          const msgPayload = {
-            chat_id: TELEGRAM_CHAT_ID,
-            text: captionText.replace(/<[^>]+>/g, "")
-          };
-          if (keyboard) msgPayload.reply_markup = keyboard;
-
-          await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(msgPayload)
-          });
         }
-      } catch (err) {
-        console.error(err);
-      }
+      } catch (err) { console.error(err); }
     }
 
-    function statusClass(status) {
-      const s = String(status || "").toLowerCase();
-      if (s === "completed" || s === "resolved") return "tag-done";
-      if (s === "cancelled") return "tag-cancel";
-      return "tag-pending";
-    }
-
-    function matchesUser(itemEmail, sessionEmail) {
-      return normalizeEmail(itemEmail) === normalizeEmail(sessionEmail);
-    }
-
-    function updateCustomerStats(orders, email) {
-      const myOrders = orders.filter((o) => matchesUser(o.customerEmail || o.customerUsername, email));
-      const totalSpend = myOrders
-        .filter((o) => o.status !== "Cancelled")
-        .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
-
-      statOrdersCount.textContent = String(myOrders.length);
-      statTotalSpend.textContent = `${totalSpend} TK`;
-    }
-
-    function fallbackCopy(text, btnElement) {
-      const tempInput = document.createElement("input");
-      tempInput.value = text;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand("copy");
-      document.body.removeChild(tempInput);
-      const originalText = btnElement.textContent;
-      btnElement.textContent = "কপি হয়েছে";
-      setTimeout(() => { btnElement.textContent = originalText; }, 1800);
-    }
-
-    window.copyToClipboard = function (text, btnElement) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          const originalText = btnElement.textContent;
-          btnElement.textContent = "কপি হয়েছে";
-          setTimeout(() => { btnElement.textContent = originalText; }, 1800);
-        }).catch(() => fallbackCopy(text, btnElement));
-      } else {
-        fallbackCopy(text, btnElement);
-      }
+    window.copyToClipboard = function(text, btnElement) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btnElement.textContent;
+        btnElement.textContent = "কপি হয়েছে";
+        setTimeout(() => { btnElement.textContent = orig; }, 1800);
+      });
     };
 
-    function formatTime(totalSeconds) {
-      const mins = Math.floor(totalSeconds / 60);
-      const secs = totalSeconds % 60;
-      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-    }
-
-    function getRemainingAdminSeconds(createdAt) {
-      if (!createdAt) return Math.floor(ADMIN_COMPLETE_DURATION_MS / 1000);
-      const elapsedSec = Math.floor((Date.now() - new Date(createdAt).getTime()) / 1000);
-      const totalSec = Math.floor(ADMIN_COMPLETE_DURATION_MS / 1000);
-      return Math.max(0, totalSec - elapsedSec);
-    }
-
-    function startAdminOrderTimers() {
-      if (adminTimerInterval) clearInterval(adminTimerInterval);
-      adminTimerInterval = setInterval(() => {
-        const timerEls = document.querySelectorAll(".admin-order-timer[data-created]");
-        if (!timerEls.length) return;
-
-        timerEls.forEach((el) => {
-          const created = el.getAttribute("data-created");
-          const rem = getRemainingAdminSeconds(created);
-          if (rem > 0) {
-            el.textContent = `⏳ কমপ্লিট করার সময় বাকি: ${formatTime(rem)}`;
-            el.style.color = "#fbbf24";
-          } else {
-            el.textContent = "⚠️ ৩ মিনিট সময় শেষ! দ্রুত কমপ্লিট করুন";
-            el.style.color = "#f87171";
-          }
-        });
-      }, 1000);
-    }
-
-    function renderOrders(orders) {
-      const session = getSession();
-      if (!session) return;
-
-      const filtered = session.role === "admin"
-        ? orders
-        : orders.filter((o) => matchesUser(o.customerEmail || o.customerUsername, session.email));
-
-      if (!filtered.length) {
-        ordersList.innerHTML = "<p class='panel-sub'>কোনো অর্ডার নেই।</p>";
-        return;
-      }
-
-      ordersList.innerHTML = filtered.slice().reverse().map((order) => {
-        const isAdminPending = session.role === "admin" && order.status === "Pending";
-        const remSec = isAdminPending ? getRemainingAdminSeconds(order.createdAt) : 0;
-        const timerText = isAdminPending
-          ? (remSec > 0
-              ? `⏳ কমপ্লিট করার সময় বাকি: ${formatTime(remSec)}`
-              : "⚠️ ৩ মিনিট সময় শেষ! দ্রুত কমপ্লিট করুন")
-          : "";
-        const timerColor = remSec > 0 ? "#fbbf24" : "#f87171";
-
-        return `
-          <div class="order-box">
-            <div class="order-head">
-              <strong>${escapeHtml(order.id)}</strong>
-              <span class="tag ${statusClass(order.status)}">${escapeHtml(order.status)}</span>
-            </div>
-            <div>${escapeHtml(order.service)} — <strong>${escapeHtml(order.package)}</strong></div>
-            <div>UID: <strong>${escapeHtml(order.uid)}</strong> | Sender: ${escapeHtml(order.senderPhone || "N/A")} | TrxID: ${escapeHtml(order.trxId)}</div>
-            ${
-              isAdminPending
-                ? `<div class="admin-order-timer" data-created="${escapeHtml(order.createdAt || "")}" style="margin-top:8px; font-weight:700; font-size:12px; color:${timerColor};">${timerText}</div>`
-                : ""
-            }
-            ${
-              session.role === "admin"
-                ? `<div class="action-pair">
-                    <button type="button" class="btn-ok" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'Completed')">Completed</button>
-                    <button type="button" class="btn-no" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'Cancelled')">Cancelled</button>
-                  </div>`
-                : ""
-            }
-          </div>
-        `;
-      }).join("");
-
-      if (session.role === "admin") {
-        startAdminOrderTimers();
-      }
-    }
-
-    function renderTickets(tickets) {
-      const session = getSession();
-      if (!session) return;
-
-      const filtered = session.role === "admin"
-        ? tickets
-        : tickets.filter((t) => matchesUser(t.customerEmail || t.customerUsername, session.email));
-
-      if (!filtered.length) {
-        ticketsList.innerHTML = "<p class='panel-sub'>কোনো সাপোর্ট টিকিট নেই।</p>";
-        return;
-      }
-
-      ticketsList.innerHTML = filtered.slice().reverse().map((ticket) => `
-        <div class="order-box">
-          <div class="order-head">
-            <strong>${escapeHtml(ticket.id)}</strong>
-            <span class="tag ${statusClass(ticket.status)}">${escapeHtml(ticket.status)}</span>
-          </div>
-          <div>Order ID: ${escapeHtml(ticket.orderId || "N/A")}</div>
-          <div>${escapeHtml(ticket.message)}</div>
-          ${
-            session.role === "admin" && ticket.status !== "Resolved"
-              ? `<div class="action-pair">
-                  <button type="button" class="btn-ok" onclick="resolveTicket('${escapeHtml(ticket.id)}')">Mark Resolved</button>
-                </div>`
-              : ""
-          }
-        </div>
-      `).join("");
-    }
-
-    function renderAll(state) {
-      const session = getSession();
-      if (!session) return;
-      if (state.paymentConfig && state.paymentConfig.bkashNum && state.paymentConfig.rocketNum) {
-        paymentConfig = {
-          bkashNum: state.paymentConfig.bkashNum,
-          rocketNum: state.paymentConfig.rocketNum
-        };
-        syncAdminNumberInputs();
-      }
-      if (session.role === "customer") updateCustomerStats(state.orders, session.email);
-      renderOrders(state.orders);
-      renderTickets(state.tickets);
-    }
-
-    async function loadAndRender() {
-      const session = getSession();
-      if (!session) return;
-      try {
-        ordersList.innerHTML = "<p class='panel-sub'>লোড হচ্ছে...</p>";
-        ticketsList.innerHTML = "<p class='panel-sub'>লোড হচ্ছে...</p>";
-        const state = await fetchCloudState();
-        cachedState = state;
-        renderAll(state);
-      } catch (err) {
-        ordersList.innerHTML = `<p class='msg-line'>${escapeHtml(err.message)}</p>`;
-        ticketsList.innerHTML = `<p class='msg-line'>${escapeHtml(err.message)}</p>`;
-      }
-    }
-
-    function setSession(sessionObj) {
-      localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
-      showAdminBox = false;
-      activeTab = sessionObj.role === "admin" ? "orders" : "order";
-      syncNavActive();
-      applySessionUI();
-      loadAndRender();
-    }
-
-    function clearSession() {
-      localStorage.removeItem(SESSION_KEY);
-      if (adminTimerInterval) { clearInterval(adminTimerInterval); adminTimerInterval = null; }
-      showAdminBox = false;
-      activeTab = "order";
-      syncNavActive();
-      applySessionUI();
-    }
-
-    navButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeTab = btn.dataset.tab;
-        showAdminBox = false;
-        syncNavActive();
-        applySessionUI();
-        if (getSession()) renderAll(cachedState);
-      });
-    });
-
-    customerAuthForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = normalizeEmail(document.getElementById("custGmail").value);
-      const password = document.getElementById("custPassword").value;
-      if (!email.includes("@") || password.length < 6) {
-        custAuthMsg.textContent = "সঠিক Gmail এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।";
-        return;
-      }
-      custAuthMsg.textContent = "অপেক্ষা করুন...";
-      try {
-        const state = await fetchCloudState();
-        const passwordHash = await sha256Hex(password);
-        const existingUser = state.users.find((u) => normalizeEmail(u.email || u.username) === email);
-
-        if (authMode === "register") {
-          if (existingUser) {
-            custAuthMsg.textContent = "এই Gmail দিয়ে আগেই অ্যাকাউন্ট আছে। সাইন ইন করুন।";
-            return;
-          }
-          state.users.push({ email, passwordHash, createdAt: new Date().toISOString() });
-          await saveCloudState(state);
-          customerAuthForm.reset();
-          setSession({ role: "customer", email });
-        } else {
-          if (!existingUser) {
-            custAuthMsg.textContent = "এই Gmail দিয়ে কোনো অ্যাকাউন্ট নেই।";
-            return;
-          }
-          const matchesHash = existingUser.passwordHash === passwordHash;
-          const matchesLegacy = !existingUser.passwordHash && existingUser.password === password;
-          if (!matchesHash && !matchesLegacy) {
-            custAuthMsg.textContent = "পাসওয়ার্ড সঠিক নয়!";
-            return;
-          }
-          if (matchesLegacy && !existingUser.passwordHash) {
-            existingUser.passwordHash = passwordHash;
-            delete existingUser.password;
-            await saveCloudState(state);
-          }
-          customerAuthForm.reset();
-          setSession({ role: "customer", email });
-        }
-      } catch (err) {
-        custAuthMsg.textContent = err.message;
-      }
-    });
-
-    adminAuthForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const inputEmail = normalizeEmail(document.getElementById("adminEmail").value);
-      const inputPass = document.getElementById("adminPassword").value;
-      const newBkash = document.getElementById("newBkashNum").value.trim();
-      const newRocket = document.getElementById("newRocketNum").value.trim();
-
-      if (inputEmail !== normalizeEmail(ADMIN_EMAIL) || inputPass !== ADMIN_PASSWORD) {
-        adminAuthMsg.textContent = "অ্যাডমিন জিমেইল বা পাসওয়ার্ড সঠিক নয়!";
-        return;
-      }
-
-      if (newBkash && newRocket) savePaymentConfig(newBkash, newRocket);
-      adminAuthForm.reset();
-      adminAuthMsg.textContent = "";
-      setSession({ role: "admin", email: ADMIN_EMAIL });
-    });
-
-    paymentNumbersForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const session = getSession();
-      if (!session || session.role !== "admin") return;
-
-      const bkash = document.getElementById("panelBkashNum").value.trim();
-      const rocket = document.getElementById("panelRocketNum").value.trim();
-      if (!bkash || !rocket) {
-        paymentSaveMsg.textContent = "উভয় নম্বর দিন।";
-        return;
-      }
-      savePaymentConfig(bkash, rocket);
-      try {
-        const latest = await fetchCloudState();
-        latest.paymentConfig = { bkashNum: bkash, rocketNum: rocket };
-        await saveCloudState(latest);
-        paymentSaveMsg.textContent = "নম্বর আপডেট ও সিঙ্ক হয়েছে!";
-      } catch {
-        paymentSaveMsg.textContent = "লোকালি নম্বর আপডেট হয়েছে!";
-      }
-    });
-
-    logoutBtn.addEventListener("click", clearSession);
-
-    window.updateOrderStatus = async function (orderId, newStatus) {
+    window.updateOrderStatus = async function(orderId, newStatus) {
       const session = getSession();
       if (!session || session.role !== "admin") return;
       try {
@@ -1906,12 +1353,10 @@
         state.orders = state.orders.map((item) => item.id === orderId ? { ...item, status: newStatus } : item);
         await saveCloudState(state);
         renderAll(state);
-      } catch (err) {
-        alert(err.message);
-      }
+      } catch (err) { alert(err.message); }
     };
 
-    window.resolveTicket = async function (ticketId) {
+    window.resolveTicket = async function(ticketId) {
       const session = getSession();
       if (!session || session.role !== "admin") return;
       try {
@@ -1919,32 +1364,81 @@
         state.tickets = state.tickets.map((t) => t.id === ticketId ? { ...t, status: "Resolved" } : t);
         await saveCloudState(state);
         renderAll(state);
-      } catch (err) {
-        alert(err.message);
-      }
+      } catch (err) { alert(err.message); }
     };
 
-    window.closeModal = function () {
+    window.closeModal = function() {
       if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
       if (processingTimeout) { clearTimeout(processingTimeout); processingTimeout = null; }
       modalContainer.classList.add("hidden");
       modalContainer.innerHTML = "";
     };
 
+    function resetPackageSelections() {
+      const visiblePkgs = document.querySelectorAll("#packageGrid .pkg-card:not(.hidden):not(.soldout)");
+      if (visiblePkgs.length > 0) {
+        document.querySelectorAll("#packageGrid .pkg-card").forEach((b) => b.classList.remove("active"));
+        visiblePkgs[0].classList.add("active");
+        packageNameInput.value = visiblePkgs[0].dataset.value;
+        packageNameInput.dataset.price = visiblePkgs[0].dataset.price;
+      }
+    }
+
+    document.querySelectorAll("#serviceGrid .srv-card").forEach((box) => {
+      box.addEventListener("click", () => {
+        document.querySelectorAll("#serviceGrid .srv-card").forEach((b) => b.classList.remove("active"));
+        box.classList.add("active");
+        const selectedService = box.dataset.service;
+        serviceTypeInput.value = selectedService;
+        const uidPkgs = document.querySelectorAll(".pkg-card.uid-pkg");
+        const likesPkgs = document.querySelectorAll(".pkg-card.likes-pkg");
+        if (selectedService === "Free Fire Auto Likes") {
+          uidPkgs.forEach((p) => p.classList.add("hidden"));
+          likesPkgs.forEach((p) => p.classList.remove("hidden"));
+        } else {
+          likesPkgs.forEach((p) => p.classList.add("hidden"));
+          uidPkgs.forEach((p) => p.classList.remove("hidden"));
+        }
+        resetPackageSelections();
+      });
+    });
+
+    document.querySelectorAll("#packageGrid .pkg-card").forEach((box) => {
+      box.addEventListener("click", () => {
+        if (box.classList.contains("soldout") || box.classList.contains("hidden")) return;
+        document.querySelectorAll("#packageGrid .pkg-card").forEach((b) => b.classList.remove("active"));
+        box.classList.add("active");
+        packageNameInput.value = box.dataset.value;
+        packageNameInput.dataset.price = box.dataset.price;
+      });
+    });
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      custAuthMsg.textContent = "";
+      if (mode === "register") {
+        modeRegisterBtn.classList.add("active"); modeLoginBtn.classList.remove("active");
+        authHeading.textContent = "অ্যাকাউন্ট তৈরি করুন"; authSubmitBtn.textContent = "অ্যাকাউন্ট তৈরি করুন";
+      } else {
+        modeLoginBtn.classList.add("active"); modeRegisterBtn.classList.remove("active");
+        authHeading.textContent = "সাইন ইন করুন"; authSubmitBtn.textContent = "সাইন ইন করুন";
+      }
+    }
+
+    modeRegisterBtn.addEventListener("click", () => setAuthMode("register"));
+    modeLoginBtn.addEventListener("click", () => setAuthMode("login"));
+    openAdminBoxBtn.addEventListener("click", () => { showAdminBox = true; applySessionUI(); });
+    closeAdminBoxBtn.addEventListener("click", () => { showAdminBox = false; applySessionUI(); });
+
     async function saveOrderImmediately(service, pkg, price, uid, senderPhone, trxId) {
       const session = getSession();
       const normalizedTrx = String(trxId || "").trim().toUpperCase();
       const state = await fetchCloudState();
-
-      const duplicateTrx = state.orders.some(
-        (o) => String(o.trxId || "").trim().toUpperCase() === normalizedTrx && o.status !== "Cancelled"
-      );
-      if (duplicateTrx) {
-        throw new Error("এই Transaction ID (TrxID) দিয়ে আগেই অর্ডার জমা দেওয়া হয়েছে!");
-      }
+      const duplicateTrx = state.orders.some((o) => String(o.trxId || "").trim().toUpperCase() === normalizedTrx && o.status !== "Cancelled");
+      if (duplicateTrx) throw new Error("এই Transaction ID (TrxID) দিয়ে আগেই অর্ডার জমা দেওয়া হয়েছে!");
 
       const newOrder = {
-        id: "ORD" + Date.now(),
+        id: (service === "Add Money" ? "ADD" : "ORD") + Date.now(),
         customerEmail: session.email,
         service,
         package: pkg,
@@ -1959,30 +1453,17 @@
       state.orders.push(newOrder);
       await saveCloudState(state);
 
-      const safeOrderId = escapeHtml(newOrder.id);
-      const safeEmail = escapeHtml(newOrder.customerEmail);
-      const safeService = escapeHtml(newOrder.service);
-      const safePackage = escapeHtml(newOrder.package);
-      const safeUid = escapeHtml(newOrder.uid);
-      const safeSender = escapeHtml(newOrder.senderPhone);
-      const safeTrxId = escapeHtml(newOrder.trxId);
-      const safeStatus = escapeHtml(newOrder.status);
-
       await sendTelegramMessage(
-        `🛒 <b>নতুন অর্ডার এসেছে!</b>\n\n` +
-        `🆔 <b>Order ID:</b> <code>${safeOrderId}</code>\n` +
-        `📧 <b>Gmail:</b> ${safeEmail}\n` +
-        `🎮 <b>Service:</b> ${safeService}\n` +
-        `💎 <b>Package:</b> ${safePackage}\n` +
-        `👤 <b>UID:</b> <code>${safeUid}</code>\n` +
-        `📱 <b>Sender:</b> <code>${safeSender}</code>\n` +
-        `💳 <b>TrxID:</b> <code>${safeTrxId}</code>\n` +
-        `⏳ <b>Status:</b> ${safeStatus}`,
-        true,
+        `🛒 <b>নতুন ট্রানজেকশন!</b>\n` +
+        `🆔 <b>ID:</b> <code>${escapeHtml(newOrder.id)}</code>\n` +
+        `📧 <b>Gmail:</b> ${escapeHtml(newOrder.customerEmail)}\n` +
+        `🎮 <b>Type:</b> ${escapeHtml(newOrder.service)}\n` +
+        `💎 <b>Package/Amount:</b> ${escapeHtml(newOrder.package)}\n` +
+        `💳 <b>TrxID:</b> ${escapeHtml(newOrder.trxId)}`,
         true
       );
 
-      formStatus.textContent = `অর্ডার জমা হয়েছে (${newOrder.id})`;
+      formStatus.textContent = `সফলভাবে জমা হয়েছে! (${newOrder.id})`;
       orderForm.reset();
       resetPackageSelections();
       renderAll(state);
@@ -1991,43 +1472,73 @@
 
     function showProcessingScreen(newOrder) {
       let remainingSec = Math.floor(PROCESSING_DURATION_MS / 1000);
-
       modalContainer.innerHTML = `
         <div class="modal-sheet" style="text-align:center;">
           <div class="ring"></div>
-          <h2 style="margin:0;">অর্ডার প্রসেসিং হচ্ছে</h2>
-          <p class="panel-sub">Order ID: <strong>${escapeHtml(newOrder.id)}</strong></p>
-          <p class="panel-sub">মাত্র ৫ সেকেন্ড অপেক্ষা করুন...</p>
+          <h2 style="margin:0;">প্রসেসিং হচ্ছে</h2>
           <div id="countdownDisplay" class="timer-pill">${formatTime(remainingSec)}</div>
         </div>
       `;
-
       if (countdownInterval) clearInterval(countdownInterval);
       if (processingTimeout) clearTimeout(processingTimeout);
-
       countdownInterval = setInterval(() => {
         remainingSec -= 1;
         const el = document.getElementById("countdownDisplay");
         if (el && remainingSec >= 0) el.textContent = formatTime(remainingSec);
-        if (remainingSec <= 0) {
-          clearInterval(countdownInterval);
-          countdownInterval = null;
-        }
+        if (remainingSec <= 0) clearInterval(countdownInterval);
       }, 1000);
-
       processingTimeout = setTimeout(() => {
-        if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
+        if (countdownInterval) clearInterval(countdownInterval);
         modalContainer.innerHTML = `
           <div class="modal-sheet" style="text-align:center;">
             <div style="font-size:44px; color:var(--success); font-weight:800;">✓</div>
-            <h2 style="margin:6px 0;">অর্ডার জমা হয়েছে</h2>
-            <p class="panel-sub">Order ID: <strong>${escapeHtml(newOrder.id)}</strong></p>
-            <p class="panel-sub">অ্যাডমিন ৩ মিনিটের মধ্যে অর্ডারটি কমপ্লিট করবেন।</p>
-            <button type="button" class="btn-ok" onclick="closeModalAfterSuccess()">অর্ডার দেখুন</button>
+            <h2 style="margin:6px 0;">অনুরোধ গৃহীত হয়েছে</h2>
+            <p class="panel-sub">৩ মিনিটের মধ্যে প্রসেস করা হবে।</p>
+            <button type="button" class="btn-ok" onclick="closeModalAfterSuccess()">ঠিক আছে</button>
           </div>
         `;
       }, PROCESSING_DURATION_MS);
     }
+
+    /* Add Money Professional Modal */
+    window.showAddMoneyModal = function() {
+      modalContainer.classList.remove("hidden");
+      modalContainer.innerHTML = `
+        <div class="modal-sheet">
+          <h2 style="margin:0 0 6px;">Add Money (ওয়ালেট রিচার্জ)</h2>
+          <p class="panel-sub">টাকা অ্যাড করে ওয়ালেট ব্যালেন্স বাড়ান।</p>
+          <div class="pay-box">
+            <div><strong>বিকাশ পার্সোনাল (Send Money)</strong></div>
+            <div class="pay-line"><span class="num-pill">${escapeHtml(paymentConfig.bkashNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(paymentConfig.bkashNum)}', this)">কপি</button></div>
+            <div style="margin-top:12px;"><strong>রকেট পার্সোনাল (Send Money)</strong></div>
+            <div class="pay-line"><span class="num-pill">${escapeHtml(paymentConfig.rocketNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(paymentConfig.rocketNum)}', this)">কপি</button></div>
+          </div>
+          <form id="addMoneyConfirmForm">
+            <label class="field-label">অ্যাড করার পরিমাণ (টাকা)</label>
+            <input type="number" id="addMoneyAmount" placeholder="যেমন: 100" min="10" required />
+            <label class="field-label">যে নম্বর থেকে পাঠিয়েছেন</label>
+            <input type="text" id="amSenderPhone" placeholder="01xxxxxxxxx" required />
+            <label class="field-label">Transaction ID (TrxID)</label>
+            <input type="text" id="amTrxId" placeholder="TrxID" required />
+            <div class="action-pair" style="margin-top:16px;">
+              <button type="button" class="btn-ghost" onclick="closeModal()">বাতিল</button>
+              <button type="submit" id="confAmBtn" class="btn-ok">সাবমিট</button>
+            </div>
+          </form>
+        </div>
+      `;
+      document.getElementById("addMoneyConfirmForm").addEventListener("submit", async(e) => {
+        e.preventDefault();
+        const amt = document.getElementById("addMoneyAmount").value.trim();
+        const ph = document.getElementById("amSenderPhone").value.trim();
+        const trx = document.getElementById("amTrxId").value.trim();
+        document.getElementById("confAmBtn").disabled = true;
+        try {
+          const ord = await saveOrderImmediately("Add Money", `${amt} TK`, amt, "N/A", ph, trx);
+          showProcessingScreen(ord);
+        } catch(err) { alert(err.message); closeModal(); }
+      });
+    };
 
     function showPaymentStepModal() {
       const pkgVal = packageNameInput.value;
@@ -2040,28 +1551,15 @@
         <div class="modal-sheet">
           <h2 style="margin:0 0 6px;">পেমেন্ট করুন — ${escapeHtml(priceVal)} TK</h2>
           <p class="panel-sub">${escapeHtml(serviceVal)} • ${escapeHtml(pkgVal)}</p>
-
           <div class="pay-box">
-            <div><strong>বিকাশ পার্সোনাল (Send Money)</strong></div>
-            <div class="pay-line">
-              <span class="num-pill">${escapeHtml(paymentConfig.bkashNum)}</span>
-              <button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(paymentConfig.bkashNum)}', this)">কপি</button>
-            </div>
-
-            <div style="margin-top:12px;"><strong>রকেট পার্সোনাল (Send Money)</strong></div>
-            <div class="pay-line">
-              <span class="num-pill">${escapeHtml(paymentConfig.rocketNum)}</span>
-              <button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(paymentConfig.rocketNum)}', this)">কপি</button>
-            </div>
+            <div><strong>বিকাশ পার্সোনাল</strong></div>
+            <div class="pay-line"><span class="num-pill">${escapeHtml(paymentConfig.bkashNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(paymentConfig.bkashNum)}', this)">কপি</button></div>
           </div>
-
           <form id="paymentConfirmForm">
-            <label for="senderPhone" class="field-label">যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
+            <label class="field-label">যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
             <input type="text" id="senderPhone" placeholder="01xxxxxxxxx" required />
-
-            <label for="modalTrxId" class="field-label">Transaction ID (TrxID)</label>
-            <input type="text" id="modalTrxId" placeholder="TrxID লিখুন" required />
-
+            <label class="field-label">Transaction ID (TrxID)</label>
+            <input type="text" id="modalTrxId" placeholder="TrxID" required />
             <div class="action-pair" style="margin-top:16px;">
               <button type="button" class="btn-ghost" onclick="closeModal()">বাতিল</button>
               <button type="submit" id="confirmOrderBtn" class="btn-ok">সাবমিট করুন</button>
@@ -2070,23 +1568,21 @@
         </div>
       `;
 
-      document.getElementById("paymentConfirmForm").addEventListener("submit", async (subEvt) => {
+      document.getElementById("paymentConfirmForm").addEventListener("submit", async(subEvt) => {
         subEvt.preventDefault();
         const btn = document.getElementById("confirmOrderBtn");
         btn.disabled = true;
-        btn.textContent = "অর্ডার পাঠানো হচ্ছে...";
-
+        btn.textContent = "প্রসেসিং...";
         const senderPhone = document.getElementById("senderPhone").value.trim();
         const trxId = document.getElementById("modalTrxId").value.trim();
-
         try {
           const newOrder = await saveOrderImmediately(serviceVal, pkgVal, priceVal, uidVal, senderPhone, trxId);
           showProcessingScreen(newOrder);
-        } catch (err) {
+        } catch(err) {
           modalContainer.innerHTML = `
             <div class="modal-sheet" style="text-align:center;">
               <div style="font-size:44px; color:var(--danger); font-weight:800;">✕</div>
-              <h2 style="margin:6px 0;">সমস্যা হয়েছে</h2>
+              <h2 style="margin:6px 0;">ত্রুটি</h2>
               <p class="panel-sub">${escapeHtml(err.message)}</p>
               <button type="button" onclick="closeModal()">বন্ধ করুন</button>
             </div>
@@ -2098,75 +1594,77 @@
     orderForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const session = getSession();
-      if (!session || session.role !== "customer") {
-        formStatus.textContent = "আগে Gmail দিয়ে সাইন ইন করুন।";
-        return;
-      }
+      if (!session || session.role !== "customer") { formStatus.textContent = "আগে লগইন করুন।"; return; }
       const uidVal = document.getElementById("playerUid").value.trim();
-      if (!uidVal) {
-        formStatus.textContent = "UID কোড দিন।";
-        return;
-      }
+      if (!uidVal) { formStatus.textContent = "UID দিন।"; return; }
       formStatus.textContent = "";
       showPaymentStepModal();
     });
 
-    window.closeModalAfterSuccess = function () {
-      closeModal();
-      activeTab = "orders";
-      syncNavActive();
-      applySessionUI();
-      loadAndRender();
-    };
+    window.closeModalAfterSuccess = function() { closeModal(); activeTab = "orders"; syncNavActive(); applySessionUI(); loadAndRender(); };
 
-    supportForm.addEventListener("submit", async (e) => {
+    supportForm.addEventListener("submit", async(e) => {
       e.preventDefault();
       const session = getSession();
       if (!session || session.role !== "customer") return;
       supportStatus.textContent = "পাঠানো হচ্ছে...";
-      const newTicket = {
-        id: "SUP" + Date.now(),
-        customerEmail: session.email,
-        orderId: document.getElementById("supportOrderId").value.trim(),
-        message: document.getElementById("supportMessage").value.trim(),
-        status: "Open",
-        createdAt: new Date().toISOString()
-      };
+      const newTicket = { id: "SUP" + Date.now(), customerEmail: session.email, orderId: document.getElementById("supportOrderId").value.trim(), message: document.getElementById("supportMessage").value.trim(), status: "Open", createdAt: new Date().toISOString() };
       try {
         const state = await fetchCloudState();
         state.tickets.push(newTicket);
         await saveCloudState(state);
-        await sendTelegramMessage(
-          `নতুন সাপোর্ট টিকিট!\n` +
-          `Ticket ID: ${newTicket.id}\n` +
-          `Gmail: ${newTicket.customerEmail}\n` +
-          `Order ID: ${newTicket.orderId || "N/A"}\n` +
-          `Message: ${newTicket.message}`,
-          false,
-          false
-        );
-        supportStatus.textContent = `পাঠানো হয়েছে (${newTicket.id})`;
-        supportForm.reset();
-        renderAll(state);
-      } catch (err) {
-        supportStatus.textContent = err.message;
-      }
+        supportStatus.textContent = `টিকিট তৈরি হয়েছে (${newTicket.id})`; supportForm.reset(); renderAll(state);
+      } catch (err) { supportStatus.textContent = err.message; }
     });
 
-    refreshBtn.addEventListener("click", loadAndRender);
+    function renderAll(state) {
+      const session = getSession();
+      if (!session) return;
+      if (session.role === "customer") {
+        const wallet = computeUserWallet(state.orders, session.email);
+        miniWalletDisplay.textContent = `ওয়ালেট: ${wallet} TK`;
+        walletBalanceDisplay.textContent = `${wallet} TK`;
+        updateCustomerStats(state.orders, session.email);
+      }
+      renderOrders(state.orders); renderTickets(state.tickets);
+    }
 
-    loadPaymentConfig();
-    checkUrlAdminParam();
-    setAuthMode("register");
-    resetPackageSelections();
-    syncNavActive();
-    applySessionUI();
-    if (!getSession() && !showAdminBox) {
-      showWelcomeModal(false);
+    async function loadAndRender() {
+      const session = getSession();
+      if (!session) return;
+      try {
+        ordersList.innerHTML = "<p class='panel-sub'>লোড হচ্ছে...</p>";
+        ticketsList.innerHTML = "<p class='panel-sub'>লোড হচ্ছে...</p>";
+        const state = await fetchCloudState(); cachedState = state; renderAll(state);
+      } catch (err) {
+        ordersList.innerHTML = `<p class='msg-line'>${escapeHtml(err.message)}</p>`;
+        ticketsList.innerHTML = `<p class='msg-line'>${escapeHtml(err.message)}</p>`;
+      }
     }
-    if (getSession()) {
-      loadAndRender();
-    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab; showAdminBox = false; syncNavActive(); applySessionUI();
+        if (getSession()) renderAll(cachedState);
+      });
+    });
+
+    customerAuthForm.addEventListener("submit", async(e) => {
+      e.preventDefault();
+      const email = normalizeEmail(document.getElementById("custGmail").value);
+      const password = document.getElementById("custPassword").value;
+      if (!email.includes("@") || password.length < 6) { custAuthMsg.textContent = "ভ্যালিড তথ্য দিন।"; return; }
+      custAuthMsg.textContent = "প্রসেস হচ্ছে...";
+      try {
+        setSession({ role: "customer", email });
+      } catch (err) { custAuthMsg.textContent = err.message; }
+    });
+
+    logoutBtn.addEventListener("click", clearSession);
+    checkUrlAdminParam(); setAuthMode("register"); resetPackageSelections(); syncNavActive(); applySessionUI();
+    if (getSession()) loadAndRender();
+    else showWelcomeModalOnce();
+
   </script>
 </body>
 </html>
