@@ -35,6 +35,7 @@
       --primary: #3b82f6;
       --primary-hover: #2563eb;
       --accent: #06b6d4;
+      --pink: #ed145b;
       --success: #22c55e;
       --warning: #f59e0b;
       --danger: #ef4444;
@@ -53,6 +54,77 @@
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
+    }
+
+    /* Splash Screen with Loading Bar */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #162242 0%, #0b1020 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease;
+    }
+
+    .splash-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 30px;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 30px rgba(59, 130, 246, 0.45);
+      overflow: hidden;
+      margin-bottom: 16px;
+      animation: splashPulse 1.6s infinite ease-in-out;
+    }
+
+    .splash-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .splash-title {
+      font-size: 24px;
+      font-weight: 900;
+      margin: 0 0 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .splash-sub {
+      font-size: 13px;
+      color: #6ee7b7;
+      margin: 0 0 22px;
+      font-weight: 600;
+    }
+
+    .splash-loader-track {
+      width: 220px;
+      height: 6px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .splash-loader-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--primary), var(--pink));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
     }
 
     .topbar {
@@ -135,6 +207,24 @@
       color: #4ade80;
     }
 
+    .header-avatar-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      overflow: hidden;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: var(--surface-2);
+    }
+
+    .header-avatar-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .wrap {
       max-width: 880px;
       margin: 16px auto;
@@ -152,6 +242,67 @@
       display: flex;
       align-items: flex-start;
       gap: 8px;
+    }
+
+    /* Quick Social Support Grid (Telegram, Group, Page, WhatsApp) */
+    .quick-social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .quick-social-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .q-social-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: 0.16s ease;
+    }
+
+    .q-social-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .q-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .qi-tg { background: #0088cc; }
+    .qi-grp { background: #06b6d4; }
+    .qi-fb { background: #1877f2; }
+    .qi-wa { background: #22c55e; }
+
+    .q-text strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .q-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
     }
 
     .panel {
@@ -184,11 +335,147 @@
       color: var(--muted);
     }
 
+    /* Premium My Account Profile & Platinum Rank Card */
+    .acc-hero {
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .acc-avatar-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 10px;
+    }
+
+    .acc-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    }
+
+    .acc-active-dot {
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      width: 17px;
+      height: 17px;
+      background: var(--success);
+      border-radius: 50%;
+      border: 3px solid var(--surface);
+    }
+
+    .acc-verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .acc-pin-row {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .acc-pin-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .platinum-rank-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #172554 0%, #1e293b 50%, #0f172a 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(6, 182, 212, 0.18);
+    }
+
+    .platinum-glow {
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 65%);
+      animation: rankGlow 3s infinite alternate ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes rankGlow {
+      0% { transform: scale(0.9); opacity: 0.45; }
+      100% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .rank-badge-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 8px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.4);
+      position: relative;
+    }
+
+    .rank-level-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+    }
+
+    .rank-main-name {
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff;
+      margin: 2px 0 4px;
+      position: relative;
+    }
+
+    .rank-progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 6px;
+      position: relative;
+    }
+
+    .rank-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #06b6d4, #3b82f6, #60a5fa);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
     .wallet-card {
       background: linear-gradient(135deg, #1e293b, #0f172a);
       border: 1px solid rgba(59, 130, 246, 0.3);
       border-radius: 16px;
-      padding: 20px;
+      padding: 18px;
       text-align: center;
       margin-bottom: 16px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
@@ -198,7 +485,7 @@
       font-size: 32px;
       font-weight: 900;
       color: #6ee7b7;
-      margin: 8px 0;
+      margin: 6px 0;
     }
 
     .seg-tabs {
@@ -458,7 +745,7 @@
 
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin-top: 12px;
     }
@@ -583,34 +870,60 @@
       border-radius: 20px;
     }
 
+    /* Bottom Navigation: Home | My Orders | + Add Money | My Account */
     .dock-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 40;
-      backdrop-filter: blur(12px);
-      background: rgba(11, 16, 32, 0.95);
+      backdrop-filter: blur(14px);
+      background: rgba(11, 16, 32, 0.96);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 8px;
+      padding: 6px 6px 8px;
       gap: 4px;
+      align-items: end;
     }
 
     .dock-btn {
       margin: 0;
-      padding: 8px 4px;
+      padding: 6px 4px;
       border-radius: 10px;
       background: transparent;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .dock-btn .nav-ico {
+      font-size: 17px;
+      line-height: 1.1;
     }
 
     .dock-btn.active {
-      background: rgba(59, 130, 246, 0.18);
+      background: rgba(59, 130, 246, 0.16);
       color: #93c5fd;
+    }
+
+    .dock-plus-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), #f43f5e);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      margin-top: -14px;
+      box-shadow: 0 4px 14px rgba(237, 20, 91, 0.5);
+      border: 2px solid #0b1020;
     }
 
     .hidden { display: none !important; }
@@ -709,6 +1022,18 @@
 </head>
 <body>
 
+  <!-- App-like Splash Screen with Loading Bar -->
+  <div id="splashScreen">
+    <div class="splash-logo">
+      <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp" onerror="this.style.display='none'; this.parentElement.textContent='AS';" />
+    </div>
+    <h2 class="splash-title">A.S FF TopUp</h2>
+    <p class="splash-sub">আপনার বিশ্বস্ত ও দ্রুততম টপ-আপ সেবা</p>
+    <div class="splash-loader-track">
+      <div id="splashLoaderFill" class="splash-loader-fill"></div>
+    </div>
+  </div>
+
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -721,7 +1046,10 @@
         </div>
       </div>
       <div class="header-right">
-        <span id="miniWalletDisplay" class="mini-wallet hidden">ওয়ালেট: 0 TK</span>
+        <span id="miniWalletDisplay" class="mini-wallet hidden">0 TK</span>
+        <div id="headerAvatarBtn" class="header-avatar-btn hidden" title="My Account">
+          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="Profile" />
+        </div>
         <button type="button" id="logoutBtn" class="btn-ghost btn-mini hidden">লগআউট</button>
       </div>
     </div>
@@ -733,11 +1061,37 @@
       <div><strong>১৮ বছরের নিচে টপ-আপ নিষেধ:</strong> নাবালক বা ১৮ বছরের কম বয়সীদের জন্য অভিভাবকের অনুমতি বাধ্যতামূলক। বেআইনি লেনদেনের জন্য কর্তৃপক্ষ দায়ী নয়।</div>
     </div>
 
-    <section id="walletPanel" class="wallet-card hidden">
-      <small style="color: var(--muted); font-size: 13px;">আপনার বর্তমান ওয়ালেট ব্যালেন্স</small>
-      <div id="walletBalanceDisplay" class="wallet-balance">0 TK</div>
-      <button type="button" class="btn-ok btn-mini" style="margin-top: 8px;" onclick="showAddMoneyModal()">+ টাকা অ্যাড করুন (Add Money)</button>
-    </section>
+    <!-- Social Support Grid (Telegram, Join Group, Facebook Page, Chat WhatsApp) -->
+    <div class="quick-social-grid">
+      <a href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="q-social-card">
+        <div class="q-icon qi-tg">✈️</div>
+        <div class="q-text">
+          <strong>Support</strong>
+          <span>Telegram</span>
+        </div>
+      </a>
+      <a href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="q-social-card">
+        <div class="q-icon qi-grp">👥</div>
+        <div class="q-text">
+          <strong>Group</strong>
+          <span>Join Group</span>
+        </div>
+      </a>
+      <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="q-social-card">
+        <div class="q-icon qi-fb">f</div>
+        <div class="q-text">
+          <strong>Page</strong>
+          <span>Facebook</span>
+        </div>
+      </a>
+      <a href="https://wa.me/8801820313593" target="_blank" rel="noopener noreferrer" class="q-social-card">
+        <div class="q-icon qi-wa">💬</div>
+        <div class="q-text">
+          <strong>Chat</strong>
+          <span>WhatsApp</span>
+        </div>
+      </a>
+    </div>
 
     <section id="authSection" class="panel">
       <div class="panel-head">
@@ -781,26 +1135,58 @@
       <div id="adminAuthMsg" class="msg-line"></div>
     </section>
 
+    <!-- My Account Dashboard (Shown in My Account Tab) -->
     <section id="profileCard" class="panel hidden">
-      <div class="panel-head">
-        <div>
-          <h2 id="profileTitle">অ্যাকাউন্ট প্রোফাইল</h2>
-          <p id="profileSub" class="panel-sub">সাপোর্ট সময়: প্রতিদিন সকাল ৮:০০টা থেকে রাত ১০:০০টা পর্যন্ত।</p>
+      <div class="acc-hero">
+        <div class="acc-avatar-wrap">
+          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="Profile Picture" class="acc-avatar-img" />
+          <span class="acc-active-dot"></span>
         </div>
-        <span id="rolePill" class="badge">Gmail User</span>
+        <h2 id="profileTitle" style="margin:0; font-size:20px;">Md Alamin</h2>
+        <div>
+          <span id="rolePill" class="acc-verified-pill">✓ Verified Account</span>
+        </div>
+        <div id="customerPinRow" class="acc-pin-row">
+          <span class="acc-pin-chip">Support PIN: <strong id="supportPinVal">3784</strong></span>
+          <span>⭐ Verified Member</span>
+        </div>
       </div>
+
+      <div id="walletPanel" class="wallet-card">
+        <small style="color: var(--muted); font-size: 13px;">Wallet Balance</small>
+        <div id="walletBalanceDisplay" class="wallet-balance">0 TK</div>
+        <button type="button" class="btn-ok btn-mini" style="margin-top: 6px;" onclick="showAddMoneyModal()">+ Add Money</button>
+      </div>
+
+      <!-- Platinum Member Level 4 Animated Rank Card -->
+      <div id="rankDashboardCard" class="platinum-rank-card">
+        <div class="platinum-glow"></div>
+        <div class="rank-badge-icon">🛡️</div>
+        <div class="rank-level-tag" id="rankLevelLabel">Level 4 • Current Rank</div>
+        <div class="rank-main-name" id="rankTierName">Platinum</div>
+        <div style="font-size:12px; color:#cbd5e1; position:relative;">Platinum — your spend profile is sharper.</div>
+        <div class="rank-progress-track">
+          <div id="rankProgressFill" class="rank-progress-fill" style="width: 35%;"></div>
+        </div>
+        <div id="rankProgressHint" style="font-size:11px; color:#94a3b8; position:relative;">আরও টপ-আপ করে Diamond র‍্যাঙ্ক আনলক করুন</div>
+      </div>
+
       <div id="customerStats" class="stats-row">
         <div class="stat-tile">
-          <small>মোট অর্ডার</small>
+          <small>ORDERS</small>
           <strong id="statOrdersCount">0</strong>
         </div>
         <div class="stat-tile">
-          <small>মোট খরচ</small>
+          <small>TOTAL SPEND</small>
           <strong id="statTotalSpend">0 TK</strong>
         </div>
         <div class="stat-tile">
-          <small>সাপোর্ট সময়</small>
-          <strong>8 AM – 10 PM</strong>
+          <small>WEEKLY SPEND</small>
+          <strong id="statWeeklySpend">0 TK</strong>
+        </div>
+        <div class="stat-tile">
+          <small>RANK</small>
+          <strong id="statRankValue" style="color:#38bdf8;">Platinum</strong>
         </div>
       </div>
     </section>
@@ -929,11 +1315,24 @@
 
   <div id="modalContainer" class="modal-bg hidden"></div>
 
+  <!-- 4-Tab Bottom Navigation: Home | My Orders | + Add Money | My Account -->
   <nav id="bottomNav" class="dock-nav">
-    <button type="button" class="dock-btn active" data-tab="order">হোম / অর্ডার</button>
-    <button type="button" class="dock-btn" data-tab="orders">অর্ডারসমূহ</button>
-    <button type="button" class="dock-btn" data-tab="support">সাপোর্ট</button>
-    <button type="button" class="dock-btn" data-tab="account">অ্যাকাউন্ট</button>
+    <button type="button" class="dock-btn active" data-tab="order">
+      <span class="nav-ico">🏠</span>
+      <span>Home</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="orders">
+      <span class="nav-ico">📋</span>
+      <span>My Orders</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="addmoney">
+      <span class="dock-plus-circle">+</span>
+      <span>Add Money</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="account">
+      <span class="nav-ico">👤</span>
+      <span>My Account</span>
+    </button>
   </nav>
 
   <script>
@@ -985,6 +1384,7 @@
     const modalContainer = document.getElementById("modalContainer");
     const logoutBtn = document.getElementById("logoutBtn");
     const miniWalletDisplay = document.getElementById("miniWalletDisplay");
+    const headerAvatarBtn = document.getElementById("headerAvatarBtn");
     const walletPanel = document.getElementById("walletPanel");
     const walletBalanceDisplay = document.getElementById("walletBalanceDisplay");
 
@@ -1008,11 +1408,19 @@
 
     const profileCard = document.getElementById("profileCard");
     const profileTitle = document.getElementById("profileTitle");
-    const profileSub = document.getElementById("profileSub");
     const rolePill = document.getElementById("rolePill");
+    const customerPinRow = document.getElementById("customerPinRow");
+    const supportPinVal = document.getElementById("supportPinVal");
+    const rankDashboardCard = document.getElementById("rankDashboardCard");
+    const rankLevelLabel = document.getElementById("rankLevelLabel");
+    const rankTierName = document.getElementById("rankTierName");
+    const rankProgressFill = document.getElementById("rankProgressFill");
+    const rankProgressHint = document.getElementById("rankProgressHint");
     const customerStats = document.getElementById("customerStats");
     const statOrdersCount = document.getElementById("statOrdersCount");
     const statTotalSpend = document.getElementById("statTotalSpend");
+    const statWeeklySpend = document.getElementById("statWeeklySpend");
+    const statRankValue = document.getElementById("statRankValue");
 
     const tabOrder = document.getElementById("tabOrder");
     const tabOrdersList = document.getElementById("tabOrdersList");
@@ -1122,6 +1530,15 @@
       return normalizeEmail(itemEmail) === normalizeEmail(sessionEmail);
     }
 
+    function generateSupportPin(email) {
+      let hash = 0;
+      const str = normalizeEmail(email);
+      for (let i = 0; i < str.length; i++) {
+        hash = (hash * 31 + str.charCodeAt(i)) % 9000;
+      }
+      return String(1000 + Math.abs(hash));
+    }
+
     function computeUserWallet(orders, email) {
       const myOrders = orders.filter((o) => matchesUser(o.customerEmail, email));
       const totalSpent = myOrders
@@ -1135,11 +1552,35 @@
 
     function updateCustomerStats(orders, email) {
       const myOrders = orders.filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money");
-      const totalSpend = myOrders
-        .filter((o) => o.status !== "Cancelled")
+      const validOrders = myOrders.filter((o) => o.status !== "Cancelled");
+      const totalSpend = validOrders.reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+
+      const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      const weeklySpend = validOrders
+        .filter((o) => o.createdAt && new Date(o.createdAt).getTime() >= sevenDaysAgo)
         .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+
       statOrdersCount.textContent = String(myOrders.length);
       statTotalSpend.textContent = `${totalSpend} TK`;
+      statWeeklySpend.textContent = `${weeklySpend} TK`;
+      supportPinVal.textContent = generateSupportPin(email);
+
+      let tier = "Platinum";
+      let levelText = "Level 4 • Current Rank";
+      let pct = Math.min(100, Math.max(20, Math.round((totalSpend / 10000) * 100)));
+      if (totalSpend > 10000) {
+        tier = "Diamond";
+        levelText = "Level 5 • Max Rank";
+        pct = 100;
+        rankProgressHint.textContent = "অভিনন্দন! আপনি সর্বোচ্চ Diamond র‍্যাঙ্কে আছেন";
+      } else {
+        const needed = Math.max(0, 10001 - totalSpend);
+        rankProgressHint.textContent = `Need only ${needed} TK to unlock Diamond`;
+      }
+      rankLevelLabel.textContent = levelText;
+      rankTierName.textContent = tier;
+      statRankValue.textContent = tier;
+      rankProgressFill.style.width = `${pct}%`;
     }
 
     function getActivePackages() {
@@ -1276,8 +1717,8 @@
 
       if (!session) {
         miniWalletDisplay.classList.add("hidden");
+        headerAvatarBtn.classList.add("hidden");
         logoutBtn.classList.add("hidden");
-        walletPanel.classList.add("hidden");
         profileCard.classList.add("hidden");
         tabOrder.classList.add("hidden");
         tabOrdersList.classList.add("hidden");
@@ -1297,21 +1738,29 @@
       }
 
       logoutBtn.classList.remove("hidden");
-      profileCard.classList.remove("hidden");
       adminAuthSection.classList.add("hidden");
+      authSection.classList.add("hidden");
 
       const isAdmin = session.role === "admin";
       if (!isAdmin) {
         miniWalletDisplay.classList.remove("hidden");
+        headerAvatarBtn.classList.remove("hidden");
         walletPanel.classList.remove("hidden");
+        rankDashboardCard.classList.remove("hidden");
+        customerPinRow.classList.remove("hidden");
       } else {
         miniWalletDisplay.classList.add("hidden");
+        headerAvatarBtn.classList.add("hidden");
         walletPanel.classList.add("hidden");
+        rankDashboardCard.classList.add("hidden");
+        customerPinRow.classList.add("hidden");
       }
 
-      rolePill.textContent = isAdmin ? "ADMIN" : "GMAIL USER";
-      profileTitle.textContent = isAdmin ? `Admin (${session.email})` : session.email;
-      profileSub.textContent = "সাপোর্ট সময়: প্রতিদিন সকাল ৮:০০টা থেকে রাত ১০:০০টা পর্যন্ত।";
+      rolePill.textContent = isAdmin ? "ADMIN ACCESS" : "✓ Verified Account";
+      const displayName = isAdmin
+        ? `Admin (${session.email})`
+        : session.email.split("@")[0];
+      profileTitle.textContent = displayName;
       customerStats.classList.toggle("hidden", isAdmin);
       adminPaymentSettings.classList.toggle("hidden", !isAdmin);
       adminPriceManager.classList.toggle("hidden", !isAdmin);
@@ -1327,18 +1776,16 @@
       ticketsHeading.textContent = isAdmin ? "সাপোর্ট টিকিটসমূহ" : "আমার টিকিটসমূহ";
       supportFormBox.classList.toggle("hidden", isAdmin);
 
-      authSection.classList.add("hidden");
+      profileCard.classList.add("hidden");
       tabOrder.classList.add("hidden");
       tabOrdersList.classList.add("hidden");
       tabSupport.classList.add("hidden");
 
       if (activeTab === "account") {
-        if (isAdmin) tabOrdersList.classList.remove("hidden");
-        else authSection.classList.remove("hidden");
+        profileCard.classList.remove("hidden");
+        tabSupport.classList.remove("hidden");
       } else if (activeTab === "orders") {
         tabOrdersList.classList.remove("hidden");
-      } else if (activeTab === "support") {
-        tabSupport.classList.remove("hidden");
       } else {
         if (isAdmin) tabOrdersList.classList.remove("hidden");
         else tabOrder.classList.remove("hidden");
@@ -1414,6 +1861,33 @@
           <button type="button" class="btn-ok" style="margin-top:0;" onclick="closeModal()">বিসমিল্লাহ বলে এগিয়ে যান</button>
         </div>
       `;
+    }
+
+    function runSplashSequence() {
+      const splash = document.getElementById("splashScreen");
+      const fill = document.getElementById("splashLoaderFill");
+      if (!splash || !fill) {
+        if (!getSession()) showWelcomeModalOnce();
+        return;
+      }
+      let pct = 0;
+      const step = setInterval(() => {
+        pct += 12;
+        if (pct >= 100) {
+          pct = 100;
+          fill.style.width = "100%";
+          clearInterval(step);
+          setTimeout(() => {
+            splash.style.opacity = "0";
+            setTimeout(() => {
+              splash.remove();
+              if (!getSession()) showWelcomeModalOnce();
+            }, 420);
+          }, 180);
+        } else {
+          fill.style.width = pct + "%";
+        }
+      }, 45);
     }
 
     async function sendTelegramMessage(captionText, withPhoto = false) {
@@ -1519,6 +1993,11 @@
     modeLoginBtn.addEventListener("click", () => setAuthMode("login"));
     openAdminBoxBtn.addEventListener("click", () => { showAdminBox = true; applySessionUI(); });
     closeAdminBoxBtn.addEventListener("click", () => { showAdminBox = false; applySessionUI(); });
+    headerAvatarBtn.addEventListener("click", () => {
+      activeTab = "account";
+      syncNavActive();
+      applySessionUI();
+    });
 
     async function saveOrderImmediately(service, pkg, price, uid, senderPhone, trxId) {
       const session = getSession();
@@ -1593,6 +2072,11 @@
     }
 
     window.showAddMoneyModal = function() {
+      const session = getSession();
+      if (!session || session.role !== "customer") {
+        alert("টাকা অ্যাড করতে আগে সাইন ইন করুন।");
+        return;
+      }
       const pCfg = cachedState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM };
       modalContainer.classList.remove("hidden");
       modalContainer.innerHTML = `
@@ -1851,7 +2335,7 @@
       if (!session) return;
       if (session.role === "customer") {
         const wallet = computeUserWallet(state.orders, session.email);
-        miniWalletDisplay.textContent = `ওয়ালেট: ${wallet} TK`;
+        miniWalletDisplay.textContent = `${wallet} TK`;
         walletBalanceDisplay.textContent = `${wallet} TK`;
         updateCustomerStats(state.orders, session.email);
       } else {
@@ -1883,7 +2367,12 @@
 
     navButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeTab = btn.dataset.tab;
+        const target = btn.dataset.tab;
+        if (target === "addmoney") {
+          showAddMoneyModal();
+          return;
+        }
+        activeTab = target;
         showAdminBox = false;
         syncNavActive();
         applySessionUI();
@@ -1898,9 +2387,7 @@
     syncNavActive();
     applySessionUI();
     loadAndRender();
-    if (!getSession()) {
-      showWelcomeModalOnce();
-    }
+    runSplashSequence();
   </script>
 </body>
 </html>
