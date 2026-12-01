@@ -56,7 +56,6 @@
       line-height: 1.5;
     }
 
-    /* Splash Screen with Loading Bar */
     #splashScreen {
       position: fixed;
       inset: 0;
@@ -236,7 +235,7 @@
       border: 1px solid rgba(245, 158, 11, 0.3);
       border-radius: 12px;
       padding: 10px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-size: 12px;
       color: #fcd34d;
       display: flex;
@@ -244,7 +243,39 @@
       gap: 8px;
     }
 
-    /* Quick Social Support Grid (Telegram, Group, Page, WhatsApp) */
+    .live-notice-banner {
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.18), rgba(6, 182, 212, 0.18));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #e0f2fe;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .special-offer-box {
+      background: linear-gradient(135deg, rgba(237, 20, 91, 0.16), rgba(59, 130, 246, 0.16));
+      border: 1px solid rgba(237, 20, 91, 0.4);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .special-offer-badge {
+      display: inline-block;
+      background: var(--pink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
     .quick-social-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -303,6 +334,7 @@
       display: block;
       font-size: 11px;
       color: var(--muted);
+      word-break: break-all;
     }
 
     .panel {
@@ -335,7 +367,6 @@
       color: var(--muted);
     }
 
-    /* Premium My Account Profile & Platinum Rank Card */
     .acc-hero {
       text-align: center;
       padding-bottom: 16px;
@@ -840,20 +871,24 @@
       border-radius: 10px;
       padding: 10px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .price-edit-row {
+      display: flex;
       gap: 8px;
+      align-items: center;
     }
 
-    .price-edit-item label {
-      font-size: 12px;
-      font-weight: 700;
-      margin: 0;
+    .price-edit-row input[type="text"] {
       flex: 1;
+      padding: 7px 9px;
+      font-size: 12px;
     }
 
-    .price-edit-item input {
-      width: 90px;
+    .price-edit-row input[type="number"] {
+      width: 84px;
       padding: 7px 9px;
       font-size: 13px;
     }
@@ -870,7 +905,6 @@
       border-radius: 20px;
     }
 
-    /* Bottom Navigation: Home | My Orders | + Add Money | My Account */
     .dock-nav {
       position: fixed;
       bottom: 0;
@@ -1022,7 +1056,6 @@
 </head>
 <body>
 
-  <!-- App-like Splash Screen with Loading Bar -->
   <div id="splashScreen">
     <div class="splash-logo">
       <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp" onerror="this.style.display='none'; this.parentElement.textContent='AS';" />
@@ -1061,34 +1094,45 @@
       <div><strong>১৮ বছরের নিচে টপ-আপ নিষেধ:</strong> নাবালক বা ১৮ বছরের কম বয়সীদের জন্য অভিভাবকের অনুমতি বাধ্যতামূলক। বেআইনি লেনদেনের জন্য কর্তৃপক্ষ দায়ী নয়।</div>
     </div>
 
-    <!-- Social Support Grid (Telegram, Join Group, Facebook Page, Chat WhatsApp) -->
+    <div id="liveNoticeBanner" class="live-notice-banner">
+      <span>📢</span>
+      <span id="liveNoticeText">হালাল ও সৎ ব্যবসাই আমাদের অঙ্গীকার। দ্রুততম সময়ে ডায়মন্ড ও লাইক সার্ভিস চালু আছে।</span>
+    </div>
+
+    <div id="specialOfferBox" class="special-offer-box">
+      <span class="special-offer-badge">🔥 SPECIAL PACKAGE</span>
+      <div id="specialOfferTitle" style="font-size:15px; font-weight:800; color:#fff;">মেগা ডায়মন্ড ও মেম্বারশিপ স্পেশাল অফার</div>
+      <div id="specialOfferDesc" style="font-size:12px; color:#e2e8f0; margin-top:3px;">নিয়মিত আপডেট ও বিশেষ ছাড়ের প্যাকেজ দেখতে নিচের প্যাকেজ বক্স চেক করুন।</div>
+    </div>
+
+    <!-- Live Customizable Social Support Grid -->
     <div class="quick-social-grid">
-      <a href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="q-social-card">
+      <a id="linkTgSupport" href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="q-social-card">
         <div class="q-icon qi-tg">✈️</div>
         <div class="q-text">
           <strong>Support</strong>
-          <span>Telegram</span>
+          <span id="labelTgSupport">Telegram</span>
         </div>
       </a>
-      <a href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="q-social-card">
+      <a id="linkTgGroup" href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="q-social-card">
         <div class="q-icon qi-grp">👥</div>
         <div class="q-text">
           <strong>Group</strong>
-          <span>Join Group</span>
+          <span id="labelTgGroup">Join Group</span>
         </div>
       </a>
-      <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="q-social-card">
+      <a id="linkFbPage" href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="q-social-card">
         <div class="q-icon qi-fb">f</div>
         <div class="q-text">
           <strong>Page</strong>
-          <span>Facebook</span>
+          <span id="labelFbPage">Facebook</span>
         </div>
       </a>
-      <a href="https://wa.me/8801820313593" target="_blank" rel="noopener noreferrer" class="q-social-card">
+      <a id="linkWaChat" href="https://wa.me/8801820313593" target="_blank" rel="noopener noreferrer" class="q-social-card">
         <div class="q-icon qi-wa">💬</div>
         <div class="q-text">
           <strong>Chat</strong>
-          <span>WhatsApp</span>
+          <span id="labelWaChat">WhatsApp</span>
         </div>
       </a>
     </div>
@@ -1135,7 +1179,6 @@
       <div id="adminAuthMsg" class="msg-line"></div>
     </section>
 
-    <!-- My Account Dashboard (Shown in My Account Tab) -->
     <section id="profileCard" class="panel hidden">
       <div class="acc-hero">
         <div class="acc-avatar-wrap">
@@ -1158,7 +1201,6 @@
         <button type="button" class="btn-ok btn-mini" style="margin-top: 6px;" onclick="showAddMoneyModal()">+ Add Money</button>
       </div>
 
-      <!-- Platinum Member Level 4 Animated Rank Card -->
       <div id="rankDashboardCard" class="platinum-rank-card">
         <div class="platinum-glow"></div>
         <div class="rank-badge-icon">🛡️</div>
@@ -1226,14 +1268,44 @@
     </section>
 
     <section id="tabOrdersList" class="panel hidden">
+      <!-- Admin Full Live Customization Controls -->
       <div id="adminPriceManager" class="admin-box hidden">
-        <h3>প্যাকেজের দাম পরিবর্তন করুন (কম-বেশি)</h3>
-        <p class="panel-sub">যেকোনো প্যাকেজের টাকা বদলে সেভ করলে সাথে সাথে সাইটে আপডেট হবে।</p>
+        <h3>স্পেশাল প্যাকেজ ও সব প্যাকেজের নাম-দাম কাস্টমাইজ করুন</h3>
+        <p class="panel-sub">যেকোনো প্যাকেজের নাম বা টাকা বদলে সেভ করলে সব গ্রাহক সাথে সাথে দেখতে ও অর্ডার করতে পারবে।</p>
         <form id="priceManagerForm">
           <div id="priceEditorGrid" class="price-edit-grid"></div>
-          <button type="submit" class="btn-ok">দাম আপডেট করুন</button>
+          <button type="submit" class="btn-ok">প্যাকেজ ও দাম আপডেট করুন</button>
         </form>
         <div id="priceSaveMsg" class="msg-line"></div>
+      </div>
+
+      <div id="adminStoreCustomizer" class="admin-box hidden">
+        <h3>স্পেশাল অফার, নোটিশ ও সোশ্যাল অ্যাকাউন্ট লিঙ্ক কাস্টমাইজ করুন</h3>
+        <form id="storeCustomizeForm">
+          <label for="adminSpecialTitle" class="field-label">স্পেশাল প্যাকেজ হেডিং</label>
+          <input type="text" id="adminSpecialTitle" placeholder="যেমন: বিশেষ ফ্ল্যাশ ডায়মন্ড অফার" required />
+
+          <label for="adminSpecialDesc" class="field-label">স্পেশাল প্যাকেজ বিস্তারিত লেখা</label>
+          <input type="text" id="adminSpecialDesc" placeholder="যেমন: আজকের বিশেষ প্যাকেজ ও অফারগুলো নিচে দেওয়া হলো" required />
+
+          <label for="adminLiveNotice" class="field-label">লাইভ নোটিশ বার্তা</label>
+          <input type="text" id="adminLiveNotice" placeholder="সব গ্রাহকের জন্য নোটিশ লিখুন..." required />
+
+          <label for="adminTgSupportUrl" class="field-label">Telegram Support লিঙ্ক</label>
+          <input type="text" id="adminTgSupportUrl" placeholder="https://t.me/..." required />
+
+          <label for="adminTgGroupUrl" class="field-label">Telegram Join Group লিঙ্ক</label>
+          <input type="text" id="adminTgGroupUrl" placeholder="https://t.me/..." required />
+
+          <label for="adminFbPageUrl" class="field-label">Facebook Page লিঙ্ক</label>
+          <input type="text" id="adminFbPageUrl" placeholder="https://facebook.com/..." required />
+
+          <label for="adminWaChatUrl" class="field-label">WhatsApp Chat লিঙ্ক (https://wa.me/880...)</label>
+          <input type="text" id="adminWaChatUrl" placeholder="https://wa.me/8801820313593" required />
+
+          <button type="submit" class="btn-ok">সব কাস্টমাইজেশন লাইভ সেভ করুন</button>
+        </form>
+        <div id="storeCustomizeMsg" class="msg-line"></div>
       </div>
 
       <div id="adminPaymentSettings" class="admin-box hidden">
@@ -1266,18 +1338,18 @@
       </div>
 
       <div class="contact-grid">
-        <a href="https://wa.me/8801820313593" target="_blank" rel="noopener noreferrer" class="contact-card">
+        <a id="supCardWa" href="https://wa.me/8801820313593" target="_blank" rel="noopener noreferrer" class="contact-card">
           <div>
             <strong>WhatsApp সাপোর্ট</strong>
-            <span>01820313593</span>
+            <span id="supTextWa">01820313593</span>
           </div>
           <span class="contact-badge cb-wa">মেসেজ করুন</span>
         </a>
 
-        <a href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="contact-card">
+        <a id="supCardTg" href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="contact-card">
           <div>
             <strong>Telegram বট / সাপোর্ট</strong>
-            <span>@A_S_FPTopUp_bot</span>
+            <span id="supTextTg">@A_S_FPTopUp_bot</span>
           </div>
           <span class="contact-badge cb-tg">টেলিগ্রামে যান</span>
         </a>
@@ -1315,7 +1387,6 @@
 
   <div id="modalContainer" class="modal-bg hidden"></div>
 
-  <!-- 4-Tab Bottom Navigation: Home | My Orders | + Add Money | My Account -->
   <nav id="bottomNav" class="dock-nav">
     <button type="button" class="dock-btn active" data-tab="order">
       <span class="nav-ico">🏠</span>
@@ -1352,6 +1423,16 @@
     const DEFAULT_BKASH_NUM = "01820313593";
     const DEFAULT_ROCKET_NUM = "01820313593";
 
+    const DEFAULT_STORE_CONFIG = {
+      specialTitle: "মেগা ডায়মন্ড ও মেম্বারশিপ স্পেশাল অফার",
+      specialDesc: "নিয়মিত আপডেট ও বিশেষ ছাড়ের প্যাকেজ দেখতে নিচের প্যাকেজ বক্স চেক করুন।",
+      liveNotice: "হালাল ও সৎ ব্যবসাই আমাদের অঙ্গীকার। দ্রুততম সময়ে ডায়মন্ড ও লাইক সার্ভিস চালু আছে।",
+      tgSupportUrl: "https://t.me/A_S_FPTopUp_bot",
+      tgGroupUrl: "https://t.me/A_S_FPTopUp_bot",
+      fbPageUrl: "https://facebook.com/",
+      waChatUrl: "https://wa.me/8801820313593"
+    };
+
     const DEFAULT_PACKAGES = [
       { id: "p25", type: "uid", label: "💎 25 ডায়মন্ড", price: 22, soldout: false },
       { id: "p50", type: "uid", label: "💎 50 ডায়মন্ড", price: 37, soldout: false },
@@ -1375,6 +1456,7 @@
       users: [],
       tickets: [],
       paymentConfig: { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
+      storeConfig: { ...DEFAULT_STORE_CONFIG },
       packages: DEFAULT_PACKAGES
     };
     let countdownInterval = null;
@@ -1385,8 +1467,6 @@
     const logoutBtn = document.getElementById("logoutBtn");
     const miniWalletDisplay = document.getElementById("miniWalletDisplay");
     const headerAvatarBtn = document.getElementById("headerAvatarBtn");
-    const walletPanel = document.getElementById("walletPanel");
-    const walletBalanceDisplay = document.getElementById("walletBalanceDisplay");
 
     const authSection = document.getElementById("authSection");
     const adminAuthSection = document.getElementById("adminAuthSection");
@@ -1396,6 +1476,10 @@
     const priceManagerForm = document.getElementById("priceManagerForm");
     const priceEditorGrid = document.getElementById("priceEditorGrid");
     const priceSaveMsg = document.getElementById("priceSaveMsg");
+
+    const adminStoreCustomizer = document.getElementById("adminStoreCustomizer");
+    const storeCustomizeForm = document.getElementById("storeCustomizeForm");
+    const storeCustomizeMsg = document.getElementById("storeCustomizeMsg");
 
     const adminPaymentSettings = document.getElementById("adminPaymentSettings");
     const paymentNumbersForm = document.getElementById("paymentNumbersForm");
@@ -1411,6 +1495,8 @@
     const rolePill = document.getElementById("rolePill");
     const customerPinRow = document.getElementById("customerPinRow");
     const supportPinVal = document.getElementById("supportPinVal");
+    const walletPanel = document.getElementById("walletPanel");
+    const walletBalanceDisplay = document.getElementById("walletBalanceDisplay");
     const rankDashboardCard = document.getElementById("rankDashboardCard");
     const rankLevelLabel = document.getElementById("rankLevelLabel");
     const rankTierName = document.getElementById("rankTierName");
@@ -1458,6 +1544,13 @@
 
     function normalizeEmail(val) {
       return String(val || "").trim().toLowerCase();
+    }
+
+    function safeUrl(val, fallback) {
+      const cleaned = String(val || "").trim();
+      if (!cleaned) return fallback;
+      if (/^https?:\/\//i.test(cleaned)) return cleaned;
+      return "https://" + cleaned;
     }
 
     function getSession() {
@@ -1583,6 +1676,48 @@
       rankProgressFill.style.width = `${pct}%`;
     }
 
+    function getActiveStoreConfig() {
+      return { ...DEFAULT_STORE_CONFIG, ...(cachedState.storeConfig || {}) };
+    }
+
+    function applyStoreCustomizationUI() {
+      const cfg = getActiveStoreConfig();
+      document.getElementById("liveNoticeText").textContent = cfg.liveNotice;
+      document.getElementById("specialOfferTitle").textContent = cfg.specialTitle;
+      document.getElementById("specialOfferDesc").textContent = cfg.specialDesc;
+
+      const tgSup = safeUrl(cfg.tgSupportUrl, DEFAULT_STORE_CONFIG.tgSupportUrl);
+      const tgGrp = safeUrl(cfg.tgGroupUrl, DEFAULT_STORE_CONFIG.tgGroupUrl);
+      const fbPg = safeUrl(cfg.fbPageUrl, DEFAULT_STORE_CONFIG.fbPageUrl);
+      const waCh = safeUrl(cfg.waChatUrl, DEFAULT_STORE_CONFIG.waChatUrl);
+
+      document.getElementById("linkTgSupport").href = tgSup;
+      document.getElementById("linkTgGroup").href = tgGrp;
+      document.getElementById("linkFbPage").href = fbPg;
+      document.getElementById("linkWaChat").href = waCh;
+
+      document.getElementById("labelTgSupport").textContent = tgSup.replace(/^https?:\/\//i, "");
+      document.getElementById("labelTgGroup").textContent = tgGrp.replace(/^https?:\/\//i, "");
+      document.getElementById("labelFbPage").textContent = fbPg.replace(/^https?:\/\//i, "");
+      document.getElementById("labelWaChat").textContent = waCh.replace(/^https?:\/\//i, "");
+
+      document.getElementById("supCardWa").href = waCh;
+      document.getElementById("supTextWa").textContent = waCh.replace(/^https?:\/\//i, "");
+      document.getElementById("supCardTg").href = tgSup;
+      document.getElementById("supTextTg").textContent = tgSup.replace(/^https?:\/\//i, "");
+    }
+
+    function fillAdminStoreForm() {
+      const cfg = getActiveStoreConfig();
+      document.getElementById("adminSpecialTitle").value = cfg.specialTitle;
+      document.getElementById("adminSpecialDesc").value = cfg.specialDesc;
+      document.getElementById("adminLiveNotice").value = cfg.liveNotice;
+      document.getElementById("adminTgSupportUrl").value = cfg.tgSupportUrl;
+      document.getElementById("adminTgGroupUrl").value = cfg.tgGroupUrl;
+      document.getElementById("adminFbPageUrl").value = cfg.fbPageUrl;
+      document.getElementById("adminWaChatUrl").value = cfg.waChatUrl;
+    }
+
     function getActivePackages() {
       return Array.isArray(cachedState.packages) && cachedState.packages.length
         ? cachedState.packages
@@ -1633,8 +1768,11 @@
       const pkgs = getActivePackages();
       priceEditorGrid.innerHTML = pkgs.map((pkg) => `
         <div class="price-edit-item">
-          <label for="price_${escapeHtml(pkg.id)}">${escapeHtml(pkg.label)} (${pkg.type.toUpperCase()})</label>
-          <input type="number" id="price_${escapeHtml(pkg.id)}" data-pkg-id="${escapeHtml(pkg.id)}" value="${Number(pkg.price) || 0}" min="1" required />
+          <small style="color:var(--muted); font-size:11px;">${pkg.type.toUpperCase()} প্যাকেজ</small>
+          <div class="price-edit-row">
+            <input type="text" data-pkg-label-id="${escapeHtml(pkg.id)}" value="${escapeHtml(pkg.label)}" required />
+            <input type="number" data-pkg-id="${escapeHtml(pkg.id)}" value="${Number(pkg.price) || 0}" min="1" required />
+          </div>
         </div>
       `).join("");
     }
@@ -1725,6 +1863,7 @@
         tabSupport.classList.add("hidden");
         adminPaymentSettings.classList.add("hidden");
         adminPriceManager.classList.add("hidden");
+        adminStoreCustomizer.classList.add("hidden");
 
         if (showAdminBox) {
           authSection.classList.add("hidden");
@@ -1757,19 +1896,18 @@
       }
 
       rolePill.textContent = isAdmin ? "ADMIN ACCESS" : "✓ Verified Account";
-      const displayName = isAdmin
-        ? `Admin (${session.email})`
-        : session.email.split("@")[0];
-      profileTitle.textContent = displayName;
+      profileTitle.textContent = isAdmin ? `Admin (${session.email})` : session.email.split("@")[0];
       customerStats.classList.toggle("hidden", isAdmin);
       adminPaymentSettings.classList.toggle("hidden", !isAdmin);
       adminPriceManager.classList.toggle("hidden", !isAdmin);
+      adminStoreCustomizer.classList.toggle("hidden", !isAdmin);
 
       if (isAdmin) {
         const pCfg = cachedState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM };
         document.getElementById("panelBkashNum").value = pCfg.bkashNum || DEFAULT_BKASH_NUM;
         document.getElementById("panelRocketNum").value = pCfg.rocketNum || DEFAULT_ROCKET_NUM;
         renderPriceEditor();
+        fillAdminStoreForm();
       }
 
       ordersHeading.textContent = isAdmin ? "সকল অর্ডার" : "আমার অর্ডারসমূহ";
@@ -1808,6 +1946,7 @@
         users: Array.isArray(record.users) ? record.users : [],
         tickets: Array.isArray(record.tickets) ? record.tickets : [],
         paymentConfig: record.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
+        storeConfig: { ...DEFAULT_STORE_CONFIG, ...(record.storeConfig || {}) },
         packages: Array.isArray(record.packages) && record.packages.length ? record.packages : DEFAULT_PACKAGES
       };
     }
@@ -1821,6 +1960,7 @@
         users: nextState.users || [],
         tickets: nextState.tickets || [],
         paymentConfig: nextState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
+        storeConfig: { ...DEFAULT_STORE_CONFIG, ...(nextState.storeConfig || {}) },
         packages: nextState.packages || DEFAULT_PACKAGES
       };
       const res = await fetch(endpoint, {
@@ -2226,25 +2366,58 @@
       e.preventDefault();
       const session = getSession();
       if (!session || session.role !== "admin") return;
-      priceSaveMsg.textContent = "দাম আপডেট হচ্ছে...";
+      priceSaveMsg.textContent = "প্যাকেজ ও দাম লাইভ আপডেট হচ্ছে...";
       try {
         const state = await fetchCloudState();
         const currentPkgs = Array.isArray(state.packages) && state.packages.length ? state.packages : DEFAULT_PACKAGES;
-        const inputs = priceEditorGrid.querySelectorAll("input[data-pkg-id]");
+        const priceInputs = priceEditorGrid.querySelectorAll("input[data-pkg-id]");
+        const labelInputs = priceEditorGrid.querySelectorAll("input[data-pkg-label-id]");
+
         const priceMap = {};
-        inputs.forEach((inp) => {
+        priceInputs.forEach((inp) => {
           priceMap[inp.dataset.pkgId] = Math.max(1, Number(inp.value) || 1);
         });
+
+        const labelMap = {};
+        labelInputs.forEach((inp) => {
+          const val = String(inp.value || "").trim();
+          if (val) labelMap[inp.dataset.pkgLabelId] = val;
+        });
+
         state.packages = currentPkgs.map((p) => ({
           ...p,
+          label: labelMap[p.id] !== undefined ? labelMap[p.id] : p.label,
           price: priceMap[p.id] !== undefined ? priceMap[p.id] : p.price
         }));
         await saveCloudState(state);
-        renderPackageCards();
-        renderPriceEditor();
-        priceSaveMsg.textContent = "সব প্যাকেজের দাম সফলভাবে আপডেট হয়েছে!";
+        renderAll(state);
+        priceSaveMsg.textContent = "সব প্যাকেজের নাম ও দাম লাইভ আপডেট হয়েছে!";
       } catch (err) {
         priceSaveMsg.textContent = err.message;
+      }
+    });
+
+    storeCustomizeForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const session = getSession();
+      if (!session || session.role !== "admin") return;
+      storeCustomizeMsg.textContent = "সব কাস্টমাইজেশন লাইভ সেভ হচ্ছে...";
+      try {
+        const state = await fetchCloudState();
+        state.storeConfig = {
+          specialTitle: document.getElementById("adminSpecialTitle").value.trim() || DEFAULT_STORE_CONFIG.specialTitle,
+          specialDesc: document.getElementById("adminSpecialDesc").value.trim() || DEFAULT_STORE_CONFIG.specialDesc,
+          liveNotice: document.getElementById("adminLiveNotice").value.trim() || DEFAULT_STORE_CONFIG.liveNotice,
+          tgSupportUrl: document.getElementById("adminTgSupportUrl").value.trim() || DEFAULT_STORE_CONFIG.tgSupportUrl,
+          tgGroupUrl: document.getElementById("adminTgGroupUrl").value.trim() || DEFAULT_STORE_CONFIG.tgGroupUrl,
+          fbPageUrl: document.getElementById("adminFbPageUrl").value.trim() || DEFAULT_STORE_CONFIG.fbPageUrl,
+          waChatUrl: document.getElementById("adminWaChatUrl").value.trim() || DEFAULT_STORE_CONFIG.waChatUrl
+        };
+        await saveCloudState(state);
+        renderAll(state);
+        storeCustomizeMsg.textContent = "সফলভাবে সেভ হয়েছে! এখন সবাই এটি দেখতে পারবে।";
+      } catch (err) {
+        storeCustomizeMsg.textContent = err.message;
       }
     });
 
@@ -2330,6 +2503,7 @@
 
     function renderAll(state) {
       cachedState = state;
+      applyStoreCustomizationUI();
       renderPackageCards();
       const session = getSession();
       if (!session) return;
@@ -2340,6 +2514,7 @@
         updateCustomerStats(state.orders, session.email);
       } else {
         renderPriceEditor();
+        fillAdminStoreForm();
       }
       renderOrders(state.orders);
       renderTickets(state.tickets);
@@ -2355,6 +2530,7 @@
         const state = await fetchCloudState();
         renderAll(state);
       } catch (err) {
+        applyStoreCustomizationUI();
         renderPackageCards();
         if (session) {
           ordersList.innerHTML = `<p class='msg-line'>${escapeHtml(err.message)}</p>`;
@@ -2383,6 +2559,7 @@
     logoutBtn.addEventListener("click", clearSession);
 
     setAuthMode("register");
+    applyStoreCustomizationUI();
     renderPackageCards();
     syncNavActive();
     applySessionUI();
