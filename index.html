@@ -717,6 +717,30 @@
       background: var(--danger);
     }
 
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .filter-chip {
+      width: auto;
+      margin: 0;
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -839,7 +863,7 @@
     .tag-done { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
     .tag-cancel { background: rgba(239, 68, 68, 0.18); color: #f87171; }
 
-    .action-pair { display: flex; gap: 8px; margin-top: 10px; }
+    .action-pair { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
     .action-pair button { margin: 0; padding: 8px 10px; font-size: 13px; }
 
     .admin-box {
@@ -851,6 +875,38 @@
     }
 
     .admin-box h3 { margin: 0 0 6px; font-size: 15px; }
+
+    .member-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .member-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .member-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .member-meta {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
 
     .price-edit-grid {
       display: grid;
@@ -1042,15 +1098,6 @@
       font-weight: 800;
     }
 
-    .badge {
-      background: rgba(59, 130, 246, 0.18);
-      color: #93c5fd;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
@@ -1202,14 +1249,14 @@
 
       <div id="rankDashboardCard" class="platinum-rank-card">
         <div class="platinum-glow"></div>
-        <div class="rank-badge-icon">🛡️</div>
-        <div class="rank-level-tag" id="rankLevelLabel">Level 4 • Current Rank</div>
-        <div class="rank-main-name" id="rankTierName">Platinum</div>
-        <div style="font-size:12px; color:#cbd5e1; position:relative;">Platinum — your spend profile is sharper.</div>
+        <div class="rank-badge-icon" id="rankBadgeIcon">🥉</div>
+        <div class="rank-level-tag" id="rankLevelLabel">Level 1 • Bronze I</div>
+        <div class="rank-main-name" id="rankTierName">Bronze I</div>
+        <div id="rankSubTagline" style="font-size:12px; color:#cbd5e1; position:relative;">Bronze I — আপনার টপ-আপ যাত্রা শুরু হলো।</div>
         <div class="rank-progress-track">
-          <div id="rankProgressFill" class="rank-progress-fill" style="width: 35%;"></div>
+          <div id="rankProgressFill" class="rank-progress-fill" style="width: 0%;"></div>
         </div>
-        <div id="rankProgressHint" style="font-size:11px; color:#94a3b8; position:relative;">আরও টপ-আপ করে Diamond র‍্যাঙ্ক আনলক করুন</div>
+        <div id="rankProgressHint" style="font-size:11px; color:#94a3b8; position:relative;">পরবর্তী লেভেলে যেতে আরও খরচ করুন</div>
       </div>
 
       <div id="customerStats" class="stats-row">
@@ -1227,7 +1274,7 @@
         </div>
         <div class="stat-tile">
           <small>RANK</small>
-          <strong id="statRankValue" style="color:#38bdf8;">Platinum</strong>
+          <strong id="statRankValue" style="color:#38bdf8;">Bronze I</strong>
         </div>
       </div>
     </section>
@@ -1268,11 +1315,24 @@
 
     <section id="tabOrdersList" class="panel hidden">
       <div id="adminPriceManager" class="admin-box hidden">
-        <h3>স্পেশাল প্যাকেজ ও সব প্যাকেজের নাম-দাম কাস্টমাইজ করুন</h3>
-        <p class="panel-sub">যেকোনো প্যাকেজের নাম বা টাকা বদলে সেভ করলে সব গ্রাহক সাথে সাথে দেখতে ও অর্ডার করতে পারবে।</p>
+        <h3>নতুন প্যাকেজ যোগ, স্টক ও দাম ম্যানেজ করুন</h3>
+        <p class="panel-sub">প্যাকেজ যুক্ত করুন, স্টক আউট (`Sold Out`) করুন বা নাম-দাম বদলে লাইভ সেভ করুন।</p>
+
+        <form id="addPackageForm" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+          <div class="price-edit-row" style="flex-wrap:wrap;">
+            <select id="newPkgType" style="width:auto; min-width:120px; padding:8px 10px; font-size:12px;">
+              <option value="uid">UID TopUp</option>
+              <option value="likes">Auto Likes</option>
+            </select>
+            <input type="text" id="newPkgLabel" placeholder="প্যাকেজের নাম (যেমন: 💎 500 ডায়মন্ড)" required />
+            <input type="number" id="newPkgPrice" placeholder="টাকা" min="1" required />
+            <button type="submit" class="btn-mini btn-ok">+ যোগ করুন</button>
+          </div>
+        </form>
+
         <form id="priceManagerForm">
           <div id="priceEditorGrid" class="price-edit-grid"></div>
-          <button type="submit" class="btn-ok">প্যাকেজ ও দাম আপডেট করুন</button>
+          <button type="submit" class="btn-ok">সব প্যাকেজ ও দাম আপডেট করুন</button>
         </form>
         <div id="priceSaveMsg" class="msg-line"></div>
       </div>
@@ -1323,10 +1383,27 @@
         <div id="paymentSaveMsg" class="msg-line"></div>
       </div>
 
+      <div id="adminMemberMonitor" class="admin-box hidden">
+        <h3>👥 সদস্য মনিটরিং ও পাসওয়ার্ড রিসেট</h3>
+        <p class="panel-sub">সব সদস্যের খরচ, র‍্যাঙ্ক, ওয়ালেট ব্যালেন্স ও অর্ডার মনিটর করুন এবং পাসওয়ার্ড ঠিক করুন।</p>
+        <input type="text" id="memberSearchInput" placeholder="সদস্যের Gmail দিয়ে খুঁজুন..." style="padding:9px 12px; font-size:13px; margin-top:10px;" />
+        <div id="memberMonitorMsg" class="msg-line"></div>
+        <div id="memberMonitorList"></div>
+      </div>
+
       <div class="panel-head">
         <h2 id="ordersHeading">অর্ডারসমূহ</h2>
         <button type="button" id="refreshBtn" class="btn-ghost btn-mini">রিফ্রেশ</button>
       </div>
+
+      <div class="filter-bar" id="orderFilterBar">
+        <button type="button" class="filter-chip active" data-filter="All">সব</button>
+        <button type="button" class="filter-chip" data-filter="Pending">Pending</button>
+        <button type="button" class="filter-chip" data-filter="Completed">Completed</button>
+        <button type="button" class="filter-chip" data-filter="Cancelled">Cancelled</button>
+      </div>
+      <input type="text" id="orderSearchInput" placeholder="Order ID, UID বা TrxID দিয়ে খুঁজুন..." style="padding:9px 12px; font-size:13px; margin-bottom:6px;" />
+
       <div id="ordersList"></div>
     </section>
 
@@ -1423,6 +1500,20 @@
     const DEFAULT_BKASH_NUM = "01820313593";
     const DEFAULT_ROCKET_NUM = "01820313593";
 
+    const RANK_TIERS = [
+      { level: 1, name: "Bronze I", icon: "🥉", minSpend: 0, maxSpend: 500 },
+      { level: 2, name: "Bronze II", icon: "🥉", minSpend: 500, maxSpend: 1200 },
+      { level: 3, name: "Silver I", icon: "🥈", minSpend: 1200, maxSpend: 2500 },
+      { level: 4, name: "Silver II", icon: "🥈", minSpend: 2500, maxSpend: 4500 },
+      { level: 5, name: "Gold I", icon: "🥇", minSpend: 4500, maxSpend: 7500 },
+      { level: 6, name: "Gold II", icon: "🥇", minSpend: 7500, maxSpend: 11000 },
+      { level: 7, name: "Platinum I", icon: "🛡️", minSpend: 11000, maxSpend: 15500 },
+      { level: 8, name: "Platinum II", icon: "🛡️", minSpend: 15500, maxSpend: 21000 },
+      { level: 9, name: "Diamond", icon: "💎", minSpend: 21000, maxSpend: 30000 },
+      { level: 10, name: "Heroic", icon: "🔥", minSpend: 30000, maxSpend: 45000 },
+      { level: 11, name: "Legend", icon: "👑", minSpend: 45000, maxSpend: null }
+    ];
+
     const DEFAULT_STORE_CONFIG = {
       popupWarning: "১৮ বছরের নিচে টপ-আপ নিষেধ। নাবালক বা অপ্রাপ্তবয়স্কদের নিজ দায়িত্বে লেনদেন করা অনুচিত; কোনো ভুল তথ্য, প্রতারণা বা বেআইনি লেনদেনের জন্য কর্তৃপক্ষ দায়ী নয়। হালাল ও সৎ ব্যবসাই আমাদের মূল অঙ্গীকার।",
       specialTitle: "মেগা ডায়মন্ড ও মেম্বারশিপ স্পেশাল অফার",
@@ -1453,6 +1544,9 @@
     let authMode = "register";
     let showAdminBox = false;
     let popupShownInSession = false;
+    let activeOrderFilter = "All";
+    let orderSearchQuery = "";
+    let memberSearchQuery = "";
     let cachedState = {
       orders: [],
       users: [],
@@ -1475,6 +1569,7 @@
     const openAdminBoxBtn = document.getElementById("openAdminBoxBtn");
     const closeAdminBoxBtn = document.getElementById("closeAdminBoxBtn");
     const adminPriceManager = document.getElementById("adminPriceManager");
+    const addPackageForm = document.getElementById("addPackageForm");
     const priceManagerForm = document.getElementById("priceManagerForm");
     const priceEditorGrid = document.getElementById("priceEditorGrid");
     const priceSaveMsg = document.getElementById("priceSaveMsg");
@@ -1486,6 +1581,11 @@
     const adminPaymentSettings = document.getElementById("adminPaymentSettings");
     const paymentNumbersForm = document.getElementById("paymentNumbersForm");
     const paymentSaveMsg = document.getElementById("paymentSaveMsg");
+
+    const adminMemberMonitor = document.getElementById("adminMemberMonitor");
+    const memberSearchInput = document.getElementById("memberSearchInput");
+    const memberMonitorMsg = document.getElementById("memberMonitorMsg");
+    const memberMonitorList = document.getElementById("memberMonitorList");
 
     const modeRegisterBtn = document.getElementById("modeRegisterBtn");
     const modeLoginBtn = document.getElementById("modeLoginBtn");
@@ -1500,8 +1600,10 @@
     const walletPanel = document.getElementById("walletPanel");
     const walletBalanceDisplay = document.getElementById("walletBalanceDisplay");
     const rankDashboardCard = document.getElementById("rankDashboardCard");
+    const rankBadgeIcon = document.getElementById("rankBadgeIcon");
     const rankLevelLabel = document.getElementById("rankLevelLabel");
     const rankTierName = document.getElementById("rankTierName");
+    const rankSubTagline = document.getElementById("rankSubTagline");
     const rankProgressFill = document.getElementById("rankProgressFill");
     const rankProgressHint = document.getElementById("rankProgressHint");
     const customerStats = document.getElementById("customerStats");
@@ -1533,6 +1635,7 @@
     const ordersList = document.getElementById("ordersList");
     const ticketsList = document.getElementById("ticketsList");
     const refreshBtn = document.getElementById("refreshBtn");
+    const orderSearchInput = document.getElementById("orderSearchInput");
     const navButtons = document.querySelectorAll(".dock-btn");
 
     function escapeHtml(str) {
@@ -1634,13 +1737,47 @@
       return String(1000 + Math.abs(hash));
     }
 
-    function computeUserWallet(orders, email) {
-      const myOrders = orders.filter((o) => matchesUser(o.customerEmail, email));
-      const totalSpent = myOrders
-        .filter((o) => o.service !== "Add Money" && o.status !== "Cancelled")
+    function getUserTotalSpend(orders, email) {
+      return orders
+        .filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money" && o.status !== "Cancelled")
         .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
-      const addMoneyRecords = myOrders
-        .filter((o) => o.service === "Add Money" && o.status === "Completed")
+    }
+
+    function getRankDetailsBySpend(totalSpend) {
+      const spend = Math.max(0, Number(totalSpend) || 0);
+      let currentTier = RANK_TIERS[0];
+      for (let i = 0; i < RANK_TIERS.length; i++) {
+        const tier = RANK_TIERS[i];
+        if (tier.maxSpend === null || spend >= tier.minSpend) {
+          currentTier = tier;
+        }
+      }
+
+      if (currentTier.maxSpend === null) {
+        return {
+          tier: currentTier,
+          pct: 100,
+          hint: "অভিনন্দন! আপনি সর্বোচ্চ Legend র‍্যাঙ্কে আছেন"
+        };
+      }
+
+      const span = Math.max(1, currentTier.maxSpend - currentTier.minSpend);
+      const pct = Math.min(100, Math.max(5, Math.round(((spend - currentTier.minSpend) / span) * 100)));
+      const needed = Math.max(0, currentTier.maxSpend - spend);
+      const nextTier = RANK_TIERS[currentTier.level] || null;
+      const nextName = nextTier ? nextTier.name : "পরবর্তী ধাপ";
+
+      return {
+        tier: currentTier,
+        pct,
+        hint: `${nextName} লেভেলে যেতে আরও ${needed} TK খরচ করুন`
+      };
+    }
+
+    function computeUserWallet(orders, email) {
+      const totalSpent = getUserTotalSpend(orders, email);
+      const addMoneyRecords = orders
+        .filter((o) => matchesUser(o.customerEmail, email) && o.service === "Add Money" && o.status === "Completed")
         .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
       return Math.max(0, addMoneyRecords - totalSpent);
     }
@@ -1648,7 +1785,7 @@
     function updateCustomerStats(orders, email) {
       const myOrders = orders.filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money");
       const validOrders = myOrders.filter((o) => o.status !== "Cancelled");
-      const totalSpend = validOrders.reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+      const totalSpend = getUserTotalSpend(orders, email);
 
       const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
       const weeklySpend = validOrders
@@ -1660,23 +1797,97 @@
       statWeeklySpend.textContent = `${weeklySpend} TK`;
       supportPinVal.textContent = generateSupportPin(email);
 
-      let tier = "Platinum";
-      let levelText = "Level 4 • Current Rank";
-      let pct = Math.min(100, Math.max(20, Math.round((totalSpend / 10000) * 100)));
-      if (totalSpend > 10000) {
-        tier = "Diamond";
-        levelText = "Level 5 • Max Rank";
-        pct = 100;
-        rankProgressHint.textContent = "অভিনন্দন! আপনি সর্বোচ্চ Diamond র‍্যাঙ্কে আছেন";
-      } else {
-        const needed = Math.max(0, 10001 - totalSpend);
-        rankProgressHint.textContent = `Need only ${needed} TK to unlock Diamond`;
-      }
-      rankLevelLabel.textContent = levelText;
-      rankTierName.textContent = tier;
-      statRankValue.textContent = tier;
-      rankProgressFill.style.width = `${pct}%`;
+      const rankInfo = getRankDetailsBySpend(totalSpend);
+      rankBadgeIcon.textContent = rankInfo.tier.icon;
+      rankLevelLabel.textContent = `Level ${rankInfo.tier.level} • ${rankInfo.tier.name}`;
+      rankTierName.textContent = rankInfo.tier.name;
+      rankSubTagline.textContent = `${rankInfo.tier.name} — আপনার মোট খরচ ${totalSpend} TK।`;
+      statRankValue.textContent = rankInfo.tier.name;
+      rankProgressFill.style.width = `${rankInfo.pct}%`;
+      rankProgressHint.textContent = rankInfo.hint;
     }
+
+    function renderMemberMonitor(state) {
+      const session = getSession();
+      if (!session || session.role !== "admin") {
+        memberMonitorList.innerHTML = "";
+        return;
+      }
+
+      const users = Array.isArray(state.users) ? state.users : [];
+      const orders = Array.isArray(state.orders) ? state.orders : [];
+      const q = String(memberSearchQuery || "").trim().toLowerCase();
+
+      const filteredUsers = users.filter((u) => !q || normalizeEmail(u.email).includes(q));
+      if (!filteredUsers.length) {
+        memberMonitorList.innerHTML = "<p class='panel-sub'>কোনো সদস্য পাওয়া যায়নি।</p>";
+        return;
+      }
+
+      memberMonitorList.innerHTML = filteredUsers.map((u, idx) => {
+        const email = normalizeEmail(u.email);
+        const totalSpend = getUserTotalSpend(orders, email);
+        const walletBal = computeUserWallet(orders, email);
+        const userOrdersCount = orders.filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money").length;
+        const rankInfo = getRankDetailsBySpend(totalSpend);
+
+        return `
+          <div class="member-card">
+            <div class="member-head">
+              <div>
+                <strong>${escapeHtml(email)}</strong>
+                <div style="font-size:11px; color:var(--muted);">বর্তমান পাসওয়ার্ড: <code style="color:#93c5fd;">${escapeHtml(u.password || "")}</code></div>
+              </div>
+              <span class="tag tag-done">${escapeHtml(rankInfo.tier.icon)} ${escapeHtml(rankInfo.tier.name)} (Lv.${rankInfo.tier.level})</span>
+            </div>
+
+            <div class="member-meta">
+              <div><strong>মোট খরচ:</strong> ${totalSpend} TK</div>
+              <div><strong>ওয়ালেট:</strong> ${walletBal} TK</div>
+              <div><strong>মোট অর্ডার:</strong> ${userOrdersCount}</div>
+              <div><strong>PIN:</strong> ${generateSupportPin(email)}</div>
+            </div>
+
+            <div class="action-pair" style="margin-top:10px;">
+              <input type="text" id="resetPassInput_${idx}" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" style="flex:1; min-width:160px; padding:7px 10px; font-size:12px;" />
+              <button type="button" class="btn-ok btn-mini" onclick="adminResetMemberPassword(${JSON.stringify(email)}, 'resetPassInput_${idx}')">পাসওয়ার্ড ঠিক করুন</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.adminResetMemberPassword = async function(targetEmail, inputId) {
+      const session = getSession();
+      if (!session || session.role !== "admin") return;
+      const inp = document.getElementById(inputId);
+      const newPass = inp ? String(inp.value || "").trim() : "";
+      if (newPass.length < 6) {
+        memberMonitorMsg.textContent = "নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";
+        return;
+      }
+
+      memberMonitorMsg.textContent = "পাসওয়ার্ড আপডেট হচ্ছে...";
+      try {
+        const state = await fetchCloudState();
+        let found = false;
+        state.users = (state.users || []).map((u) => {
+          if (normalizeEmail(u.email) === normalizeEmail(targetEmail)) {
+            found = true;
+            return { ...u, password: newPass, updatedAt: new Date().toISOString() };
+          }
+          return u;
+        });
+        if (!found) {
+          state.users.push({ email: normalizeEmail(targetEmail), password: newPass, createdAt: new Date().toISOString() });
+        }
+        await saveCloudState(state);
+        renderAll(state);
+        memberMonitorMsg.textContent = `${targetEmail} এর পাসওয়ার্ড সফলভাবে আপডেট হয়েছে!`;
+      } catch (err) {
+        memberMonitorMsg.textContent = err.message;
+      }
+    };
 
     function getActiveStoreConfig() {
       return { ...DEFAULT_STORE_CONFIG, ...(cachedState.storeConfig || {}) };
@@ -1743,7 +1954,7 @@
                data-price="${Number(pkg.price) || 0}"
                data-soldout="${isSoldout ? "true" : "false"}">
             <div class="pkg-title">${escapeHtml(pkg.label)}</div>
-            <div class="pkg-cost">${isSoldout ? `Out of stock — ${Number(pkg.price) || 0} TK` : `${Number(pkg.price) || 0} TK`}</div>
+            <div class="pkg-cost">${isSoldout ? `Sold Out — ${Number(pkg.price) || 0} TK` : `${Number(pkg.price) || 0} TK`}</div>
           </div>
         `;
       }).join("");
@@ -1771,7 +1982,15 @@
       const pkgs = getActivePackages();
       priceEditorGrid.innerHTML = pkgs.map((pkg) => `
         <div class="price-edit-item">
-          <small style="color:var(--muted); font-size:11px;">${pkg.type.toUpperCase()} প্যাকেজ</small>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <small style="color:var(--muted); font-size:11px;">${pkg.type.toUpperCase()} প্যাকেজ</small>
+            <div style="display:flex; gap:4px;">
+              <button type="button" class="btn-mini ${pkg.soldout ? "btn-ok" : "btn-ghost"}" onclick="togglePackageStock('${escapeHtml(pkg.id)}')">
+                ${pkg.soldout ? "In Stock" : "Sold Out"}
+              </button>
+              <button type="button" class="btn-mini btn-no" onclick="deletePackageItem('${escapeHtml(pkg.id)}')">✕</button>
+            </div>
+          </div>
           <div class="price-edit-row">
             <input type="text" data-pkg-label-id="${escapeHtml(pkg.id)}" value="${escapeHtml(pkg.label)}" required />
             <input type="number" data-pkg-id="${escapeHtml(pkg.id)}" value="${Number(pkg.price) || 0}" min="1" required />
@@ -1780,15 +1999,85 @@
       `).join("");
     }
 
+    window.togglePackageStock = async function(pkgId) {
+      const session = getSession();
+      if (!session || session.role !== "admin") return;
+      try {
+        const state = await fetchCloudState();
+        state.packages = getActivePackages().map((p) => p.id === pkgId ? { ...p, soldout: !p.soldout } : p);
+        await saveCloudState(state);
+        renderAll(state);
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    window.deletePackageItem = async function(pkgId) {
+      const session = getSession();
+      if (!session || session.role !== "admin") return;
+      try {
+        const state = await fetchCloudState();
+        state.packages = getActivePackages().filter((p) => p.id !== pkgId);
+        await saveCloudState(state);
+        renderAll(state);
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    window.viewOrderReceipt = function(orderId) {
+      const order = (cachedState.orders || []).find((o) => o.id === orderId);
+      if (!order) return;
+      const summaryText =
+        `Order ID: ${order.id}\n` +
+        `Status: ${order.status}\n` +
+        `Service: ${order.service}\n` +
+        `Package: ${order.package}\n` +
+        `UID: ${order.uid || "N/A"}\n` +
+        `Method/Sender: ${order.senderPhone || "N/A"}\n` +
+        `TrxID: ${order.trxId || "N/A"}\n` +
+        `Date: ${order.createdAt ? new Date(order.createdAt).toLocaleString("bn-BD") : "N/A"}`;
+
+      modalContainer.classList.remove("hidden");
+      modalContainer.innerHTML = `
+        <div class="modal-sheet">
+          <h2 style="margin:0 0 6px;">🧾 অর্ডার রিসিট / সামারি</h2>
+          <p class="panel-sub">ID: <strong>${escapeHtml(order.id)}</strong></p>
+          <div class="pay-box" style="line-height:1.75;">
+            <div><strong>স্ট্যাটাস:</strong> <span class="tag ${statusClass(order.status)}">${escapeHtml(order.status)}</span></div>
+            <div><strong>সার্ভিস:</strong> ${escapeHtml(order.service)}</div>
+            <div><strong>প্যাকেজ:</strong> ${escapeHtml(order.package)}</div>
+            <div><strong>UID:</strong> ${escapeHtml(order.uid || "N/A")}</div>
+            <div><strong>পেমেন্ট তথ্য:</strong> ${escapeHtml(order.senderPhone || "N/A")}</div>
+            <div><strong>TrxID:</strong> ${escapeHtml(order.trxId || "N/A")}</div>
+            <div><strong>সময়:</strong> ${order.createdAt ? escapeHtml(new Date(order.createdAt).toLocaleString("bn-BD")) : "N/A"}</div>
+          </div>
+          <div class="action-pair">
+            <button type="button" class="btn-ghost" onclick="closeModal()">বন্ধ করুন</button>
+            <button type="button" class="btn-ok" onclick="copyToClipboard(${JSON.stringify(summaryText)}, this)">সামারি কপি</button>
+          </div>
+        </div>
+      `;
+    };
+
     function renderOrders(orders) {
       const session = getSession();
       if (!session) return;
-      const filtered = session.role === "admin"
-        ? orders
-        : orders.filter((o) => matchesUser(o.customerEmail, session.email));
+      const q = String(orderSearchQuery || "").trim().toLowerCase();
+
+      const filtered = orders.filter((o) => {
+        const userOk = session.role === "admin" || matchesUser(o.customerEmail, session.email);
+        const statusOk = activeOrderFilter === "All" || String(o.status) === activeOrderFilter;
+        const searchOk = !q ||
+          String(o.id || "").toLowerCase().includes(q) ||
+          String(o.uid || "").toLowerCase().includes(q) ||
+          String(o.trxId || "").toLowerCase().includes(q) ||
+          String(o.customerEmail || "").toLowerCase().includes(q);
+        return userOk && statusOk && searchOk;
+      });
 
       if (!filtered.length) {
-        ordersList.innerHTML = "<p class='panel-sub'>কোনো অর্ডার ইতিহাস নেই।</p>";
+        ordersList.innerHTML = "<p class='panel-sub'>কোনো অর্ডার পাওয়া যায়নি।</p>";
         return;
       }
 
@@ -1810,13 +2099,15 @@
             ${session.role === "admin" ? `<div>Customer: <strong>${escapeHtml(order.customerEmail)}</strong></div>` : ""}
             ${order.service !== "Add Money" ? `<div>UID: <strong>${escapeHtml(order.uid)}</strong></div>` : ""}
             <div>Sender: ${escapeHtml(order.senderPhone || "N/A")} | TrxID: ${escapeHtml(order.trxId)}</div>
+            ${order.status === "Cancelled" && order.service !== "Add Money" ? `<div style="margin-top:6px; font-size:12px; color:#4ade80; font-weight:700;">♻️ অর্ডার ক্যানসেল হওয়ায় ওয়ালেটে ব্যালেন্স অটো রিফান্ড হয়েছে</div>` : ""}
             ${isAdminPending ? `<div class="admin-order-timer" data-created="${escapeHtml(order.createdAt || "")}" style="margin-top:8px; font-weight:700; font-size:12px; color:${timerColor};">${timerText}</div>` : ""}
-            ${session.role === "admin"
-              ? `<div class="action-pair">
-                  <button type="button" class="btn-ok" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'Completed')">Completed</button>
-                  <button type="button" class="btn-no" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'Cancelled')">Cancelled</button>
-                </div>`
-              : ""}
+            <div class="action-pair">
+              <button type="button" class="btn-ghost btn-mini" onclick="viewOrderReceipt('${escapeHtml(order.id)}')">🧾 রিসিট</button>
+              ${session.role === "admin"
+                ? `<button type="button" class="btn-ok btn-mini" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'Completed')">Completed</button>
+                   <button type="button" class="btn-no btn-mini" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'Cancelled')">Cancelled</button>`
+                : ""}
+            </div>
           </div>
         `;
       }).join("");
@@ -1867,6 +2158,7 @@
         adminPaymentSettings.classList.add("hidden");
         adminPriceManager.classList.add("hidden");
         adminStoreCustomizer.classList.add("hidden");
+        adminMemberMonitor.classList.add("hidden");
 
         if (showAdminBox) {
           authSection.classList.add("hidden");
@@ -1904,6 +2196,7 @@
       adminPaymentSettings.classList.toggle("hidden", !isAdmin);
       adminPriceManager.classList.toggle("hidden", !isAdmin);
       adminStoreCustomizer.classList.toggle("hidden", !isAdmin);
+      adminMemberMonitor.classList.toggle("hidden", !isAdmin);
 
       if (isAdmin) {
         const pCfg = cachedState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM };
@@ -1911,6 +2204,7 @@
         document.getElementById("panelRocketNum").value = pCfg.rocketNum || DEFAULT_ROCKET_NUM;
         renderPriceEditor();
         fillAdminStoreForm();
+        renderMemberMonitor(cachedState);
       }
 
       ordersHeading.textContent = isAdmin ? "সকল অর্ডার" : "আমার অর্ডারসমূহ";
@@ -2077,7 +2371,11 @@
       if (!session || session.role !== "admin") return;
       try {
         const state = await fetchCloudState();
-        state.orders = state.orders.map((item) => item.id === orderId ? { ...item, status: newStatus } : item);
+        state.orders = state.orders.map((item) => {
+          if (item.id !== orderId) return item;
+          const refundedNow = newStatus === "Cancelled" && item.service !== "Add Money";
+          return { ...item, status: newStatus, autoRefunded: refundedNow };
+        });
         await saveCloudState(state);
         renderAll(state);
       } catch (err) {
@@ -2140,14 +2438,17 @@
       applySessionUI();
     });
 
-    async function saveOrderImmediately(service, pkg, price, uid, senderPhone, trxId) {
+    async function saveOrderImmediately(service, pkg, price, uid, senderPhone, trxId, skipDuplicateCheck = false) {
       const session = getSession();
       const normalizedTrx = String(trxId || "").trim().toUpperCase();
       const state = await fetchCloudState();
-      const duplicateTrx = state.orders.some(
-        (o) => String(o.trxId || "").trim().toUpperCase() === normalizedTrx && o.status !== "Cancelled"
-      );
-      if (duplicateTrx) throw new Error("এই Transaction ID (TrxID) দিয়ে আগেই অর্ডার জমা দেওয়া হয়েছে!");
+
+      if (!skipDuplicateCheck) {
+        const duplicateTrx = state.orders.some(
+          (o) => String(o.trxId || "").trim().toUpperCase() === normalizedTrx && o.status !== "Cancelled"
+        );
+        if (duplicateTrx) throw new Error("এই Transaction ID (TrxID) দিয়ে আগেই অর্ডার জমা দেওয়া হয়েছে!");
+      }
 
       const newOrder = {
         id: (service === "Add Money" ? "ADD" : "ORD") + Date.now(),
@@ -2261,23 +2562,41 @@
     };
 
     function showPaymentStepModal() {
+      const session = getSession();
       const pkgVal = packageNameInput.value;
-      const priceVal = packageNameInput.dataset.price;
+      const priceVal = Number(packageNameInput.dataset.price) || 0;
       const serviceVal = serviceTypeInput.value;
       const uidVal = document.getElementById("playerUid").value.trim();
       const pCfg = cachedState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM };
+      const userWallet = session && session.role === "customer"
+        ? computeUserWallet(cachedState.orders, session.email)
+        : 0;
+      const canUseWallet = userWallet >= priceVal && priceVal > 0;
 
       modalContainer.classList.remove("hidden");
       modalContainer.innerHTML = `
         <div class="modal-sheet">
           <h2 style="margin:0 0 6px;">পেমেন্ট করুন — ${escapeHtml(priceVal)} TK</h2>
           <p class="panel-sub">${escapeHtml(serviceVal)} • ${escapeHtml(pkgVal)}</p>
-          <div class="pay-box">
-            <div><strong>বিকাশ পার্সোনাল</strong></div>
-            <div class="pay-line"><span class="num-pill">${escapeHtml(pCfg.bkashNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(pCfg.bkashNum)}', this)">কপি</button></div>
-            <div style="margin-top:10px;"><strong>রকেট পার্সোনাল</strong></div>
-            <div class="pay-line"><span class="num-pill">${escapeHtml(pCfg.rocketNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(pCfg.rocketNum)}', this)">কপি</button></div>
+
+          ${canUseWallet ? `
+            <div class="pay-box" style="border-color:rgba(34,197,94,0.45); background:rgba(34,197,94,0.08);">
+              <div><strong>💰 আপনার ওয়ালেট ব্যালেন্স: ${escapeHtml(userWallet)} TK</strong></div>
+              <p class="panel-sub" style="margin:4px 0 8px;">বিকাশ/রকেট ছাড়াই সরাসরি ওয়ালেট থেকে অর্ডার করতে পারেন।</p>
+              <button type="button" id="payWithWalletBtn" class="btn-ok" style="margin-top:0;">ওয়ালেট ব্যালেন্স দিয়ে অর্ডার করুন</button>
+            </div>
+          ` : ""}
+
+          <div class="seg-tabs" style="margin-top:10px; margin-bottom:8px;">
+            <button type="button" id="methodBkashBtn" class="seg-btn active">বিকাশ পার্সোনাল</button>
+            <button type="button" id="methodRocketBtn" class="seg-btn">রকেট পার্সোনাল</button>
           </div>
+
+          <div class="pay-box" id="selectedMethodBox">
+            <div><strong>বিকাশ পার্সোনাল (Send Money)</strong></div>
+            <div class="pay-line"><span class="num-pill">${escapeHtml(pCfg.bkashNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(pCfg.bkashNum)}', this)">কপি</button></div>
+          </div>
+
           <form id="paymentConfirmForm">
             <label class="field-label">যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
             <input type="text" id="senderPhone" placeholder="01xxxxxxxxx" required />
@@ -2291,12 +2610,53 @@
         </div>
       `;
 
+      let selectedMethod = "bKash";
+      const methodBox = document.getElementById("selectedMethodBox");
+      const bkBtn = document.getElementById("methodBkashBtn");
+      const rkBtn = document.getElementById("methodRocketBtn");
+
+      bkBtn.addEventListener("click", () => {
+        selectedMethod = "bKash";
+        bkBtn.classList.add("active");
+        rkBtn.classList.remove("active");
+        methodBox.innerHTML = `
+          <div><strong>বিকাশ পার্সোনাল (Send Money)</strong></div>
+          <div class="pay-line"><span class="num-pill">${escapeHtml(pCfg.bkashNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(pCfg.bkashNum)}', this)">কপি</button></div>
+        `;
+      });
+
+      rkBtn.addEventListener("click", () => {
+        selectedMethod = "Rocket";
+        rkBtn.classList.add("active");
+        bkBtn.classList.remove("active");
+        methodBox.innerHTML = `
+          <div><strong>রকেট পার্সোনাল (Send Money)</strong></div>
+          <div class="pay-line"><span class="num-pill">${escapeHtml(pCfg.rocketNum)}</span><button type="button" class="copy-chip" onclick="copyToClipboard('${escapeHtml(pCfg.rocketNum)}', this)">কপি</button></div>
+        `;
+      });
+
+      const walletBtn = document.getElementById("payWithWalletBtn");
+      if (walletBtn) {
+        walletBtn.addEventListener("click", async () => {
+          walletBtn.disabled = true;
+          walletBtn.textContent = "ওয়ালেট থেকে প্রসেসিং...";
+          try {
+            const walletTrx = "WALLET-" + Date.now().toString().slice(-6);
+            await saveOrderImmediately(serviceVal, pkgVal, priceVal, uidVal, "Wallet Balance", walletTrx, true);
+            showProcessingScreen();
+          } catch (err) {
+            alert(err.message);
+            closeModal();
+          }
+        });
+      }
+
       document.getElementById("paymentConfirmForm").addEventListener("submit", async (subEvt) => {
         subEvt.preventDefault();
         const btn = document.getElementById("confirmOrderBtn");
         btn.disabled = true;
         btn.textContent = "প্রসেসিং...";
-        const senderPhone = document.getElementById("senderPhone").value.trim();
+        const senderPhone = `${selectedMethod}: ${document.getElementById("senderPhone").value.trim()}`;
         const trxId = document.getElementById("modalTrxId").value.trim();
         try {
           await saveOrderImmediately(serviceVal, pkgVal, priceVal, uidVal, senderPhone, trxId);
@@ -2360,6 +2720,36 @@
         renderAll(state);
       } catch (err) {
         supportStatus.textContent = err.message;
+      }
+    });
+
+    addPackageForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const session = getSession();
+      if (!session || session.role !== "admin") return;
+      const typeVal = document.getElementById("newPkgType").value;
+      const labelVal = document.getElementById("newPkgLabel").value.trim();
+      const priceVal = Math.max(1, Number(document.getElementById("newPkgPrice").value) || 1);
+      if (!labelVal) return;
+
+      priceSaveMsg.textContent = "নতুন প্যাকেজ যুক্ত হচ্ছে...";
+      try {
+        const state = await fetchCloudState();
+        const currentPkgs = getActivePackages();
+        currentPkgs.push({
+          id: "pkg_" + Date.now(),
+          type: typeVal,
+          label: labelVal,
+          price: priceVal,
+          soldout: false
+        });
+        state.packages = currentPkgs;
+        await saveCloudState(state);
+        addPackageForm.reset();
+        renderAll(state);
+        priceSaveMsg.textContent = "নতুন প্যাকেজ সফলভাবে যুক্ত হয়েছে!";
+      } catch (err) {
+        priceSaveMsg.textContent = err.message;
       }
     });
 
@@ -2488,7 +2878,7 @@
             state.users.push({ email, password, createdAt: new Date().toISOString() });
             await saveCloudState(state);
           } else if (existingUser.password && existingUser.password !== password) {
-            custAuthMsg.textContent = "পাসওয়ার্ড মেলেনি!";
+            custAuthMsg.textContent = "পাসওয়ার্ড মেলেনি! ভুলে গেলে অ্যাডমিনের সাথে যোগাযোগ করুন।";
             return;
           }
         }
@@ -2501,6 +2891,25 @@
       } catch (err) {
         custAuthMsg.textContent = err.message;
       }
+    });
+
+    document.querySelectorAll("#orderFilterBar .filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#orderFilterBar .filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeOrderFilter = chip.dataset.filter;
+        renderOrders(cachedState.orders || []);
+      });
+    });
+
+    orderSearchInput.addEventListener("input", (e) => {
+      orderSearchQuery = e.target.value;
+      renderOrders(cachedState.orders || []);
+    });
+
+    memberSearchInput.addEventListener("input", (e) => {
+      memberSearchQuery = e.target.value;
+      renderMemberMonitor(cachedState);
     });
 
     function renderAll(state) {
@@ -2517,6 +2926,7 @@
       } else {
         renderPriceEditor();
         fillAdminStoreForm();
+        renderMemberMonitor(state);
       }
       renderOrders(state.orders);
       renderTickets(state.tickets);
