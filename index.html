@@ -1256,7 +1256,7 @@
         <div class="rank-progress-track">
           <div id="rankProgressFill" class="rank-progress-fill" style="width: 0%;"></div>
         </div>
-        <div id="rankProgressHint" style="font-size:11px; color:#94a3b8; position:relative;">পরবর্তী লেভেলে যেতে আরও খরচ করুন</div>
+        <div id="rankProgressHint" style="font-size:11px; color:#94a3b8; position:relative;">Bronze II লেভেলে যেতে আরও 500 TK খরচ করুন</div>
       </div>
 
       <div id="customerStats" class="stats-row">
@@ -1746,10 +1746,16 @@
     function getRankDetailsBySpend(totalSpend) {
       const spend = Math.max(0, Number(totalSpend) || 0);
       let currentTier = RANK_TIERS[0];
+
       for (let i = 0; i < RANK_TIERS.length; i++) {
         const tier = RANK_TIERS[i];
-        if (tier.maxSpend === null || spend >= tier.minSpend) {
+        if (tier.maxSpend === null) {
+          if (spend >= tier.minSpend) {
+            currentTier = tier;
+          }
+        } else if (spend >= tier.minSpend && spend < tier.maxSpend) {
           currentTier = tier;
+          break;
         }
       }
 
@@ -1762,7 +1768,8 @@
       }
 
       const span = Math.max(1, currentTier.maxSpend - currentTier.minSpend);
-      const pct = Math.min(100, Math.max(5, Math.round(((spend - currentTier.minSpend) / span) * 100)));
+      const rawPct = Math.round(((spend - currentTier.minSpend) / span) * 100);
+      const pct = spend === 0 ? 0 : Math.min(100, Math.max(5, rawPct));
       const needed = Math.max(0, currentTier.maxSpend - spend);
       const nextTier = RANK_TIERS[currentTier.level] || null;
       const nextName = nextTier ? nextTier.name : "পরবর্তী ধাপ";
