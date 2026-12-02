@@ -545,6 +545,39 @@
       color: #fff;
     }
 
+    .admin-sub-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px;
+      margin-bottom: 16px;
+      background: var(--surface-2);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 14px;
+      scrollbar-width: thin;
+    }
+
+    .admin-tab-btn {
+      width: auto;
+      margin: 0;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+    }
+
     .field-label {
       display: block;
       margin: 14px 0 7px;
@@ -870,11 +903,11 @@
       background: var(--surface-2);
       border: 1px solid rgba(59, 130, 246, 0.35);
       border-radius: 13px;
-      padding: 14px;
+      padding: 16px;
       margin-bottom: 16px;
     }
 
-    .admin-box h3 { margin: 0 0 6px; font-size: 15px; }
+    .admin-box h3 { margin: 0 0 6px; font-size: 16px; }
 
     .member-card {
       background: var(--surface);
@@ -1314,8 +1347,16 @@
     </section>
 
     <section id="tabOrdersList" class="panel hidden">
+      <div id="adminSubTabsBar" class="admin-sub-tabs hidden" role="tablist" aria-label="Admin Sections">
+        <button type="button" class="admin-tab-btn active" data-admintab="orders">📋 অর্ডারসমূহ</button>
+        <button type="button" class="admin-tab-btn" data-admintab="packages">💎 প্যাকেজ ও দাম</button>
+        <button type="button" class="admin-tab-btn" data-admintab="store">🎨 স্টোর কাস্টমাইজ</button>
+        <button type="button" class="admin-tab-btn" data-admintab="payment">💳 পেমেন্ট নম্বর</button>
+        <button type="button" class="admin-tab-btn" data-admintab="members">👥 সদস্য মনিটর</button>
+      </div>
+
       <div id="adminPriceManager" class="admin-box hidden">
-        <h3>নতুন প্যাকেজ যোগ, স্টক ও দাম ম্যানেজ করুন</h3>
+        <h3>💎 নতুন প্যাকেজ যোগ, স্টক ও দাম ম্যানেজ করুন</h3>
         <p class="panel-sub">প্যাকেজ যুক্ত করুন, স্টক আউট (`Sold Out`) করুন বা নাম-দাম বদলে লাইভ সেভ করুন।</p>
 
         <form id="addPackageForm" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
@@ -1338,7 +1379,7 @@
       </div>
 
       <div id="adminStoreCustomizer" class="admin-box hidden">
-        <h3>পপআপ সতর্কতা, স্পেশাল অফার, নোটিশ ও সোশ্যাল লিঙ্ক কাস্টমাইজ করুন</h3>
+        <h3>🎨 পপআপ সতর্কতা, স্পেশাল অফার, নোটিশ ও সোশ্যাল লিঙ্ক কাস্টমাইজ করুন</h3>
         <form id="storeCustomizeForm">
           <label for="adminPopupWarning" class="field-label">পপআপ সতর্কতা / নীতিবাচক নোটিশ বার্তা</label>
           <textarea id="adminPopupWarning" placeholder="১৮ বছরের নিচে টপ-আপ নিষেধ, বেআইনি লেনদেন বা নীতিগত সতর্কতা লিখুন..." required></textarea>
@@ -1370,7 +1411,7 @@
       </div>
 
       <div id="adminPaymentSettings" class="admin-box hidden">
-        <h3>পেমেন্ট নম্বর আপডেট (পার্সোনাল)</h3>
+        <h3>💳 পেমেন্ট নম্বর আপডেট (পার্সোনাল)</h3>
         <form id="paymentNumbersForm">
           <label for="panelBkashNum" class="field-label">বিকাশ নম্বর</label>
           <input type="text" id="panelBkashNum" placeholder="01820313593" required />
@@ -1391,20 +1432,22 @@
         <div id="memberMonitorList"></div>
       </div>
 
-      <div class="panel-head">
-        <h2 id="ordersHeading">অর্ডারসমূহ</h2>
-        <button type="button" id="refreshBtn" class="btn-ghost btn-mini">রিফ্রেশ</button>
-      </div>
+      <div id="adminOrdersSection">
+        <div class="panel-head">
+          <h2 id="ordersHeading">অর্ডারসমূহ</h2>
+          <button type="button" id="refreshBtn" class="btn-ghost btn-mini">রিফ্রেশ</button>
+        </div>
 
-      <div class="filter-bar" id="orderFilterBar">
-        <button type="button" class="filter-chip active" data-filter="All">সব</button>
-        <button type="button" class="filter-chip" data-filter="Pending">Pending</button>
-        <button type="button" class="filter-chip" data-filter="Completed">Completed</button>
-        <button type="button" class="filter-chip" data-filter="Cancelled">Cancelled</button>
-      </div>
-      <input type="text" id="orderSearchInput" placeholder="Order ID, UID বা TrxID দিয়ে খুঁজুন..." style="padding:9px 12px; font-size:13px; margin-bottom:6px;" />
+        <div class="filter-bar" id="orderFilterBar">
+          <button type="button" class="filter-chip active" data-filter="All">সব</button>
+          <button type="button" class="filter-chip" data-filter="Pending">Pending</button>
+          <button type="button" class="filter-chip" data-filter="Completed">Completed</button>
+          <button type="button" class="filter-chip" data-filter="Cancelled">Cancelled</button>
+        </div>
+        <input type="text" id="orderSearchInput" placeholder="Order ID, UID বা TrxID দিয়ে খুঁজুন..." style="padding:9px 12px; font-size:13px; margin-bottom:6px;" />
 
-      <div id="ordersList"></div>
+        <div id="ordersList"></div>
+      </div>
     </section>
 
     <section id="tabSupport" class="panel hidden">
@@ -1541,6 +1584,7 @@
     ];
 
     let activeTab = "order";
+    let activeAdminTab = "orders";
     let authMode = "register";
     let showAdminBox = false;
     let popupShownInSession = false;
@@ -1568,6 +1612,9 @@
     const adminAuthSection = document.getElementById("adminAuthSection");
     const openAdminBoxBtn = document.getElementById("openAdminBoxBtn");
     const closeAdminBoxBtn = document.getElementById("closeAdminBoxBtn");
+
+    const adminSubTabsBar = document.getElementById("adminSubTabsBar");
+    const adminOrdersSection = document.getElementById("adminOrdersSection");
     const adminPriceManager = document.getElementById("adminPriceManager");
     const addPackageForm = document.getElementById("addPackageForm");
     const priceManagerForm = document.getElementById("priceManagerForm");
@@ -1678,6 +1725,7 @@
       }
       showAdminBox = false;
       activeTab = "order";
+      activeAdminTab = "orders";
       syncNavActive();
       applySessionUI();
     }
@@ -1685,6 +1733,43 @@
     function syncNavActive() {
       navButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === activeTab));
     }
+
+    function applyAdminSubTabUI(shouldScroll = false) {
+      const session = getSession();
+      if (!session || session.role !== "admin") return;
+
+      adminSubTabsBar.classList.remove("hidden");
+      document.querySelectorAll("#adminSubTabsBar .admin-tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.admintab === activeAdminTab);
+      });
+
+      adminOrdersSection.classList.toggle("hidden", activeAdminTab !== "orders");
+      adminPriceManager.classList.toggle("hidden", activeAdminTab !== "packages");
+      adminStoreCustomizer.classList.toggle("hidden", activeAdminTab !== "store");
+      adminPaymentSettings.classList.toggle("hidden", activeAdminTab !== "payment");
+      adminMemberMonitor.classList.toggle("hidden", activeAdminTab !== "members");
+
+      if (shouldScroll) {
+        const targetMap = {
+          orders: adminOrdersSection,
+          packages: adminPriceManager,
+          store: adminStoreCustomizer,
+          payment: adminPaymentSettings,
+          members: adminMemberMonitor
+        };
+        const targetEl = targetMap[activeAdminTab];
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+
+    document.querySelectorAll("#adminSubTabsBar .admin-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeAdminTab = btn.dataset.admintab;
+        applyAdminSubTabUI(true);
+      });
+    });
 
     function formatTime(totalSeconds) {
       const mins = Math.floor(totalSeconds / 60);
@@ -1782,11 +1867,19 @@
     }
 
     function computeUserWallet(orders, email) {
-      const totalSpent = getUserTotalSpend(orders, email);
-      const addMoneyRecords = orders
+      const addedMoney = orders
         .filter((o) => matchesUser(o.customerEmail, email) && o.service === "Add Money" && o.status === "Completed")
         .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
-      return Math.max(0, addMoneyRecords - totalSpent);
+
+      const refundedFromCancelled = orders
+        .filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money" && o.status === "Cancelled")
+        .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+
+      const spentOnWalletOrders = orders
+        .filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money" && o.status !== "Cancelled" && String(o.senderPhone || "").startsWith("Wallet"))
+        .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+
+      return Math.max(0, addedMoney + refundedFromCancelled - spentOnWalletOrders);
     }
 
     function updateCustomerStats(orders, email) {
@@ -1821,7 +1914,7 @@
         return;
       }
 
-      const users = Array.isArray(state.users) ? state.users : [];
+      const users = (Array.isArray(state.users) ? state.users : []).filter((u) => normalizeEmail(u && u.email).includes("@"));
       const orders = Array.isArray(state.orders) ? state.orders : [];
       const q = String(memberSearchQuery || "").trim().toLowerCase();
 
@@ -1837,13 +1930,16 @@
         const walletBal = computeUserWallet(orders, email);
         const userOrdersCount = orders.filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money").length;
         const rankInfo = getRankDetailsBySpend(totalSpend);
+        const passDisplay = u.password && String(u.password).trim()
+          ? `<code style="color:#93c5fd;">${escapeHtml(u.password)}</code>`
+          : `<span style="color:#fbbf24;">পাসওয়ার্ড সেট করা নেই (নিচে সেট করুন)</span>`;
 
         return `
           <div class="member-card">
             <div class="member-head">
               <div>
                 <strong>${escapeHtml(email)}</strong>
-                <div style="font-size:11px; color:var(--muted);">বর্তমান পাসওয়ার্ড: <code style="color:#93c5fd;">${escapeHtml(u.password || "")}</code></div>
+                <div style="font-size:11px; color:var(--muted);">বর্তমান পাসওয়ার্ড: ${passDisplay}</div>
               </div>
               <span class="tag tag-done">${escapeHtml(rankInfo.tier.icon)} ${escapeHtml(rankInfo.tier.name)} (Lv.${rankInfo.tier.level})</span>
             </div>
@@ -1878,13 +1974,15 @@
       try {
         const state = await fetchCloudState();
         let found = false;
-        state.users = (state.users || []).map((u) => {
-          if (normalizeEmail(u.email) === normalizeEmail(targetEmail)) {
-            found = true;
-            return { ...u, password: newPass, updatedAt: new Date().toISOString() };
-          }
-          return u;
-        });
+        state.users = (state.users || [])
+          .filter((u) => normalizeEmail(u && u.email).includes("@"))
+          .map((u) => {
+            if (normalizeEmail(u.email) === normalizeEmail(targetEmail)) {
+              found = true;
+              return { ...u, email: normalizeEmail(u.email), password: newPass, updatedAt: new Date().toISOString() };
+            }
+            return u;
+          });
         if (!found) {
           state.users.push({ email: normalizeEmail(targetEmail), password: newPass, createdAt: new Date().toISOString() });
         }
@@ -2106,7 +2204,7 @@
             ${session.role === "admin" ? `<div>Customer: <strong>${escapeHtml(order.customerEmail)}</strong></div>` : ""}
             ${order.service !== "Add Money" ? `<div>UID: <strong>${escapeHtml(order.uid)}</strong></div>` : ""}
             <div>Sender: ${escapeHtml(order.senderPhone || "N/A")} | TrxID: ${escapeHtml(order.trxId)}</div>
-            ${order.status === "Cancelled" && order.service !== "Add Money" ? `<div style="margin-top:6px; font-size:12px; color:#4ade80; font-weight:700;">♻️ অর্ডার ক্যানসেল হওয়ায় ওয়ালেটে ব্যালেন্স অটো রিফান্ড হয়েছে</div>` : ""}
+            ${order.status === "Cancelled" && order.service !== "Add Money" ? `<div style="margin-top:6px; font-size:12px; color:#4ade80; font-weight:700;">♻️ অর্ডার ক্যানসেল হওয়ায় ওয়ালেটে ${escapeHtml(Number(order.price) || 0)} TK রিফান্ড যোগ হয়েছে</div>` : ""}
             ${isAdminPending ? `<div class="admin-order-timer" data-created="${escapeHtml(order.createdAt || "")}" style="margin-top:8px; font-weight:700; font-size:12px; color:${timerColor};">${timerText}</div>` : ""}
             <div class="action-pair">
               <button type="button" class="btn-ghost btn-mini" onclick="viewOrderReceipt('${escapeHtml(order.id)}')">🧾 রিসিট</button>
@@ -2162,6 +2260,8 @@
         tabOrder.classList.add("hidden");
         tabOrdersList.classList.add("hidden");
         tabSupport.classList.add("hidden");
+        adminSubTabsBar.classList.add("hidden");
+        adminOrdersSection.classList.remove("hidden");
         adminPaymentSettings.classList.add("hidden");
         adminPriceManager.classList.add("hidden");
         adminStoreCustomizer.classList.add("hidden");
@@ -2189,6 +2289,12 @@
         walletPanel.classList.remove("hidden");
         rankDashboardCard.classList.remove("hidden");
         customerPinRow.classList.remove("hidden");
+        adminSubTabsBar.classList.add("hidden");
+        adminOrdersSection.classList.remove("hidden");
+        adminPaymentSettings.classList.add("hidden");
+        adminPriceManager.classList.add("hidden");
+        adminStoreCustomizer.classList.add("hidden");
+        adminMemberMonitor.classList.add("hidden");
       } else {
         miniWalletDisplay.classList.add("hidden");
         headerAvatarBtn.classList.add("hidden");
@@ -2200,10 +2306,6 @@
       rolePill.textContent = isAdmin ? "ADMIN ACCESS" : "✓ Verified Account";
       profileTitle.textContent = isAdmin ? `Admin (${session.email})` : session.email.split("@")[0];
       customerStats.classList.toggle("hidden", isAdmin);
-      adminPaymentSettings.classList.toggle("hidden", !isAdmin);
-      adminPriceManager.classList.toggle("hidden", !isAdmin);
-      adminStoreCustomizer.classList.toggle("hidden", !isAdmin);
-      adminMemberMonitor.classList.toggle("hidden", !isAdmin);
 
       if (isAdmin) {
         const pCfg = cachedState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM };
@@ -2228,9 +2330,14 @@
         tabSupport.classList.remove("hidden");
       } else if (activeTab === "orders") {
         tabOrdersList.classList.remove("hidden");
+        if (isAdmin) applyAdminSubTabUI(false);
       } else {
-        if (isAdmin) tabOrdersList.classList.remove("hidden");
-        else tabOrder.classList.remove("hidden");
+        if (isAdmin) {
+          tabOrdersList.classList.remove("hidden");
+          applyAdminSubTabUI(false);
+        } else {
+          tabOrder.classList.remove("hidden");
+        }
       }
     }
 
@@ -2245,9 +2352,17 @@
       if (!res.ok) throw new Error(`Server Error HTTP ${res.status}`);
       const data = await res.json();
       const record = data && data.record ? data.record : data;
+      const cleanUsers = (Array.isArray(record.users) ? record.users : [])
+        .filter((u) => u && normalizeEmail(u.email).includes("@"))
+        .map((u) => ({
+          ...u,
+          email: normalizeEmail(u.email),
+          password: u.password ? String(u.password) : ""
+        }));
+
       return {
         orders: Array.isArray(record.orders) ? record.orders : [],
-        users: Array.isArray(record.users) ? record.users : [],
+        users: cleanUsers,
         tickets: Array.isArray(record.tickets) ? record.tickets : [],
         paymentConfig: record.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
         storeConfig: { ...DEFAULT_STORE_CONFIG, ...(record.storeConfig || {}) },
@@ -2259,9 +2374,17 @@
       const cleanBinId = String(JSONBIN_BIN_ID || "").trim();
       const cleanApiKey = String(JSONBIN_API_KEY || "").trim();
       const endpoint = `https://api.jsonbin.io/v3/b/${cleanBinId}`;
+      const cleanUsers = (nextState.users || [])
+        .filter((u) => u && normalizeEmail(u.email).includes("@"))
+        .map((u) => ({
+          ...u,
+          email: normalizeEmail(u.email),
+          password: u.password ? String(u.password) : ""
+        }));
+
       const payloadData = {
         orders: nextState.orders || [],
-        users: nextState.users || [],
+        users: cleanUsers,
         tickets: nextState.tickets || [],
         paymentConfig: nextState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
         storeConfig: { ...DEFAULT_STORE_CONFIG, ...(nextState.storeConfig || {}) },
@@ -2846,6 +2969,7 @@
         saveSession({ role: "admin", email });
         showAdminBox = false;
         activeTab = "orders";
+        activeAdminTab = "orders";
         syncNavActive();
         applySessionUI();
         await loadAndRender();
@@ -2884,7 +3008,12 @@
           if (!existingUser) {
             state.users.push({ email, password, createdAt: new Date().toISOString() });
             await saveCloudState(state);
-          } else if (existingUser.password && existingUser.password !== password) {
+          } else if (!existingUser.password) {
+            state.users = state.users.map((u) =>
+              normalizeEmail(u.email) === email ? { ...u, password, updatedAt: new Date().toISOString() } : u
+            );
+            await saveCloudState(state);
+          } else if (existingUser.password !== password) {
             custAuthMsg.textContent = "পাসওয়ার্ড মেলেনি! ভুলে গেলে অ্যাডমিনের সাথে যোগাযোগ করুন।";
             return;
           }
