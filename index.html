@@ -276,6 +276,43 @@
       margin-bottom: 6px;
     }
 
+    .flash-sale-bar {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(239, 68, 68, 0.16));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .flash-sale-meta strong {
+      display: block;
+      font-size: 14px;
+      color: #fde68a;
+    }
+
+    .flash-sale-meta span {
+      display: block;
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+
+    .flash-countdown-pill {
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     .quick-social-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -896,6 +933,18 @@
       line-height: 1.55;
     }
 
+    .completed-success-notice {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.13);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
     .tag {
       padding: 3px 10px;
       border-radius: 999px;
@@ -1331,6 +1380,17 @@
         </div>
       </div>
 
+      <div class="flash-sale-bar">
+        <div class="flash-sale-meta">
+          <strong>⚡ ফ্ল্যাশ সেল ও স্টক কাউন্টডাউন</strong>
+          <span id="flashStockInfo">সীমিত স্টকে দ্রুত ডেলিভারি চালু আছে — এক ক্লিকেই কুইক সিলেক্ট করুন।</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="flashSaleTimer" class="flash-countdown-pill">⏳ 14:59</span>
+          <button type="button" id="quickFlashSelectBtn" class="btn-ok btn-mini" onclick="quickSelectFlashPackage()">⚡ কুইক সিলেক্ট</button>
+        </div>
+      </div>
+
       <form id="orderForm">
         <span class="field-label">সার্ভিস নির্বাচন করুন</span>
         <div id="serviceGrid" class="service-boxes">
@@ -1436,8 +1496,8 @@
       </div>
 
       <div id="adminMemberMonitor" class="admin-box hidden">
-        <h3>👥 সদস্য মনিটরিং ও পাসওয়ার্ড রিসেট</h3>
-        <p class="panel-sub">সব সদস্যের খরচ, র‍্যাঙ্ক, ওয়ালেট ব্যালেন্স ও অর্ডার মনিটর করুন এবং পাসওয়ার্ড ঠিক করুন।</p>
+        <h3>👥 সদস্য মনিটরিং, ওয়ালেট ব্যালেন্স ও পাসওয়ার্ড রিসেট</h3>
+        <p class="panel-sub">সব সদস্যের খরচ, র‍্যাঙ্ক, ওয়ালেট ব্যালেন্স ও অর্ডার মনিটর করুন; ওয়ালেটে টাকা যোগ/বিয়োগ বা পাসওয়ার্ড ঠিক করুন।</p>
         <input type="text" id="memberSearchInput" placeholder="সদস্যের Gmail দিয়ে খুঁজুন..." style="padding:9px 12px; font-size:13px; margin-top:10px;" />
         <div id="memberMonitorMsg" class="msg-line"></div>
         <div id="memberMonitorList"></div>
@@ -1551,6 +1611,7 @@
 
     const PROCESSING_DURATION_MS = 5000;
     const ORDER_TIMEOUT_DURATION_MS = 180000; // নির্ধারিত টাইমার: ৩ মিনিট (১৮০ সেকেন্ড)
+    const FLASH_SALE_CYCLE_SECONDS = 900; // ১৫ মিনিটের ফ্ল্যাশ সেল কাউন্টডাউন
     const AUTO_CANCEL_NOTICE_TEXT =
       "যান্ত্রিক ত্রুটি বা আমাদের ওয়েবসাইটের বটের সংযোগ সমস্যার কারণে নির্ধারিত সময়ে অর্ডারটি সম্পন্ন করা যায়নি, তাই আপনার অর্ডারটি অটোমেটিক ক্যানসেল করে ওয়ালেটে রিফান্ড দেওয়া হয়েছে। অনুগ্রহ করে এটি ম্যানুয়ালি অ্যাডমিনকে জানান, অ্যাডমিন নিজে আপনাকে অর্ডার কমপ্লিট করে দেবেন।";
 
@@ -1788,6 +1849,42 @@
       return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
     }
 
+    function getFlashRemainingSeconds() {
+      const nowSec = Math.floor(Date.now() / 1000);
+      const rem = FLASH_SALE_CYCLE_SECONDS - (nowSec % FLASH_SALE_CYCLE_SECONDS);
+      return rem > 0 ? rem : FLASH_SALE_CYCLE_SECONDS;
+    }
+
+    function updateFlashSaleBar() {
+      const timerEl = document.getElementById("flashSaleTimer");
+      const stockEl = document.getElementById("flashStockInfo");
+      if (timerEl) {
+        timerEl.textContent = `⏳ ${formatTime(getFlashRemainingSeconds())}`;
+      }
+      if (stockEl) {
+        const pkgs = getActivePackages();
+        const availableCount = pkgs.filter((p) => !p.soldout).length;
+        const leftStock = Math.max(3, (availableCount * 2) - ((Math.floor(Date.now() / 60000)) % 4));
+        stockEl.textContent = `ফ্ল্যাশ স্টক বাকি: ~${leftStock}টি • ${availableCount}টি প্যাকেজ স্টকে আছে।`;
+      }
+    }
+
+    window.quickSelectFlashPackage = function() {
+      const availableCards = Array.from(packageGrid.querySelectorAll(".pkg-card:not(.soldout)"));
+      if (!availableCards.length) return;
+      const targetCard = availableCards[Math.min(2, availableCards.length - 1)] || availableCards[0];
+      packageGrid.querySelectorAll(".pkg-card").forEach((b) => b.classList.remove("active"));
+      targetCard.classList.add("active");
+      packageNameInput.value = targetCard.dataset.value;
+      packageNameInput.dataset.price = targetCard.dataset.price;
+      const uidInput = document.getElementById("playerUid");
+      if (uidInput) {
+        uidInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => uidInput.focus(), 250);
+      }
+      formStatus.textContent = `⚡ ফ্ল্যাশ সিলেক্ট: ${targetCard.dataset.value} — এখন UID বসিয়ে অর্ডার করুন!`;
+    };
+
     function getRemainingOrderSeconds(createdAt) {
       if (!createdAt) return Math.floor(ORDER_TIMEOUT_DURATION_MS / 1000);
       const elapsedSec = Math.floor((Date.now() - new Date(createdAt).getTime()) / 1000);
@@ -1852,7 +1949,10 @@
 
     function startOrderWatchLoop() {
       if (orderWatchInterval) clearInterval(orderWatchInterval);
+      updateFlashSaleBar();
       orderWatchInterval = setInterval(async () => {
+        updateFlashSaleBar();
+
         const timerEls = document.querySelectorAll(".order-countdown-timer[data-created]");
         timerEls.forEach((el) => {
           const created = el.getAttribute("data-created");
@@ -1939,19 +2039,40 @@
         .filter((o) => matchesUser(o.customerEmail, email) && o.service === "Add Money" && o.status === "Completed")
         .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
 
+      const adminAddedMoney = orders
+        .filter((o) => matchesUser(o.customerEmail, email) && o.service === "Admin Wallet Adjust" && Number(o.price) > 0)
+        .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+
+      const adminDeductedMoney = orders
+        .filter((o) => matchesUser(o.customerEmail, email) && o.service === "Admin Wallet Adjust" && Number(o.price) < 0)
+        .reduce((sum, o) => sum + Math.abs(Number(o.price) || 0), 0);
+
+      // যেসব অর্ডার Completed হয়নি (অথবা আগের কোনো ভুল Completed থেকে Cancelled হয়েও accidentalRefunded নয়), সেগুলোর ক্যানসেল রিফান্ড যোগ হবে
       const refundedFromCancelled = orders
-        .filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money" && o.status === "Cancelled")
+        .filter((o) =>
+          matchesUser(o.customerEmail, email) &&
+          o.service !== "Add Money" &&
+          o.service !== "Admin Wallet Adjust" &&
+          o.status === "Cancelled" &&
+          !o.preventWalletRefund
+        )
         .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
 
       const spentOnWalletOrders = orders
-        .filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money" && o.status !== "Cancelled" && String(o.senderPhone || "").startsWith("Wallet"))
+        .filter((o) =>
+          matchesUser(o.customerEmail, email) &&
+          o.service !== "Add Money" &&
+          o.service !== "Admin Wallet Adjust" &&
+          o.status !== "Cancelled" &&
+          String(o.senderPhone || "").startsWith("Wallet")
+        )
         .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
 
-      return Math.max(0, addedMoney + refundedFromCancelled - spentOnWalletOrders);
+      return Math.max(0, addedMoney + adminAddedMoney + refundedFromCancelled - spentOnWalletOrders - adminDeductedMoney);
     }
 
     function updateCustomerStats(orders, email) {
-      const myOrders = orders.filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money");
+      const myOrders = orders.filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money" && o.service !== "Admin Wallet Adjust");
       const validOrders = myOrders.filter((o) => o.status !== "Cancelled");
       const totalSpend = getUserTotalSpend(orders, email);
 
@@ -1996,7 +2117,7 @@
         const email = normalizeEmail(u.email);
         const totalSpend = getUserTotalSpend(orders, email);
         const walletBal = computeUserWallet(orders, email);
-        const userOrdersCount = orders.filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money").length;
+        const userOrdersCount = orders.filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money" && o.service !== "Admin Wallet Adjust").length;
         const rankInfo = getRankDetailsBySpend(totalSpend);
         const passDisplay = u.password && String(u.password).trim()
           ? `<code style="color:#93c5fd;">${escapeHtml(u.password)}</code>`
@@ -2014,19 +2135,72 @@
 
             <div class="member-meta">
               <div><strong>মোট খরচ:</strong> ${totalSpend} TK</div>
-              <div><strong>ওয়ালেট:</strong> ${walletBal} TK</div>
+              <div><strong>ওয়ালেট:</strong> <span style="color:#4ade80; font-weight:800;">${walletBal} TK</span></div>
               <div><strong>মোট অর্ডার:</strong> ${userOrdersCount}</div>
               <div><strong>PIN:</strong> ${generateSupportPin(email)}</div>
             </div>
 
             <div class="action-pair" style="margin-top:10px;">
+              <input type="number" id="walletAdjAmt_${idx}" placeholder="টাকার পরিমাণ (যেমন: 50)" min="1" style="width:140px; padding:7px 10px; font-size:12px;" />
+              <button type="button" class="btn-ok btn-mini" onclick="adminAdjustUserWallet(${JSON.stringify(email)}, 'walletAdjAmt_${idx}', 'add')">+ যোগ করুন</button>
+              <button type="button" class="btn-no btn-mini" onclick="adminAdjustUserWallet(${JSON.stringify(email)}, 'walletAdjAmt_${idx}', 'deduct')">- বিয়োগ করুন</button>
+            </div>
+
+            <div class="action-pair" style="margin-top:8px;">
               <input type="text" id="resetPassInput_${idx}" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" style="flex:1; min-width:160px; padding:7px 10px; font-size:12px;" />
-              <button type="button" class="btn-ok btn-mini" onclick="adminResetMemberPassword(${JSON.stringify(email)}, 'resetPassInput_${idx}')">পাসওয়ার্ড ঠিক করুন</button>
+              <button type="button" class="btn-ghost btn-mini" onclick="adminResetMemberPassword(${JSON.stringify(email)}, 'resetPassInput_${idx}')">পাসওয়ার্ড ঠিক করুন</button>
             </div>
           </div>
         `;
       }).join("");
     }
+
+    window.adminAdjustUserWallet = async function(targetEmail, inputId, direction) {
+      const session = getSession();
+      if (!session || session.role !== "admin") return;
+      const inp = document.getElementById(inputId);
+      const amount = Math.floor(Number(inp ? inp.value : 0));
+      if (!amount || amount <= 0) {
+        memberMonitorMsg.textContent = "সঠিক টাকার পরিমাণ (১ বা তার বেশি) লিখুন।";
+        return;
+      }
+
+      memberMonitorMsg.textContent = "ওয়ালেট ব্যালেন্স আপডেট হচ্ছে...";
+      try {
+        const state = await fetchCloudState();
+        const isAdd = direction === "add";
+        const signedPrice = isAdd ? amount : -amount;
+        const adjOrder = {
+          id: "WLT" + Date.now(),
+          customerEmail: normalizeEmail(targetEmail),
+          service: "Admin Wallet Adjust",
+          package: isAdd ? `+${amount} TK Admin Bonus/Add` : `-${amount} TK Admin Deduct`,
+          price: signedPrice,
+          uid: "N/A",
+          senderPhone: "Admin Panel",
+          trxId: "ADMIN-" + Date.now().toString().slice(-6),
+          status: "Completed",
+          createdAt: new Date().toISOString()
+        };
+
+        state.orders.push(adjOrder);
+        await saveCloudState(state);
+        renderAll(state);
+
+        const newWallet = computeUserWallet(state.orders, targetEmail);
+        memberMonitorMsg.textContent = `${targetEmail} এর ওয়ালেটে ${isAdd ? "+" : "-"}${amount} TK আপডেট হয়েছে! বর্তমান ব্যালেন্স: ${newWallet} TK।`;
+
+        await sendTelegramMessage(
+          `💰 <b>অ্যাডমিন ওয়ালেট আপডেট!</b>\n` +
+          `📧 <b>Gmail:</b> ${escapeHtml(targetEmail)}\n` +
+          `💵 <b>পরিবর্তন:</b> ${isAdd ? "+" : "-"}${amount} TK\n` +
+          `👛 <b>নতুন ব্যালেন্স:</b> ${newWallet} TK`,
+          false
+        );
+      } catch (err) {
+        memberMonitorMsg.textContent = err.message;
+      }
+    };
 
     window.adminResetMemberPassword = async function(targetEmail, inputId) {
       const session = getSession();
@@ -2149,6 +2323,8 @@
           packageNameInput.dataset.price = box.dataset.price;
         });
       });
+
+      updateFlashSaleBar();
     }
 
     function renderPriceEditor() {
@@ -2239,6 +2415,7 @@
       const q = String(orderSearchQuery || "").trim().toLowerCase();
 
       const filtered = orders.filter((o) => {
+        if (o.service === "Admin Wallet Adjust" && session.role !== "admin") return false;
         const userOk = session.role === "admin" || matchesUser(o.customerEmail, session.email);
         const statusOk = activeOrderFilter === "All" || String(o.status) === activeOrderFilter;
         const searchOk = !q ||
@@ -2255,14 +2432,19 @@
       }
 
       ordersList.innerHTML = filtered.slice().reverse().map((order) => {
-        const isTimedPending = order.status === "Pending" && order.service !== "Add Money";
+        const isPendingOrder = String(order.status) === "Pending";
+        const isTimedPending = isPendingOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust";
         const remSec = isTimedPending ? getRemainingOrderSeconds(order.createdAt) : 0;
         const timerText = isTimedPending
           ? (remSec > 0 ? `⏳ অটো-ক্যানসেল টাইমার বাকি: ${formatTime(remSec)}` : "⏱️ সময় শেষ! অটো ক্যানসেল ও রিফান্ড প্রসেস হচ্ছে...")
           : "";
         const timerColor = remSec > 0 ? "#fbbf24" : "#f87171";
-        const isAutoTimedOut = order.status === "Cancelled" && order.service !== "Add Money" && Boolean(order.autoTimeoutRefunded);
+        const isAutoTimedOut = order.status === "Cancelled" && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && Boolean(order.autoTimeoutRefunded);
+        const isCompletedOrder = order.status === "Completed" && order.service !== "Admin Wallet Adjust";
+        const isRefundedCancel = order.status === "Cancelled" && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && !order.preventWalletRefund;
         const noticeText = order.cancelReason || AUTO_CANCEL_NOTICE_TEXT;
+
+        const showAdminDecisionButtons = session.role === "admin" && isPendingOrder;
 
         return `
           <div class="order-box">
@@ -2272,20 +2454,25 @@
             </div>
             <div>${escapeHtml(order.service)} — <strong>${escapeHtml(order.package)}</strong></div>
             ${session.role === "admin" ? `<div>Customer: <strong>${escapeHtml(order.customerEmail)}</strong></div>` : ""}
-            ${order.service !== "Add Money" ? `<div>UID: <strong>${escapeHtml(order.uid)}</strong></div>` : ""}
+            ${order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" ? `<div>UID: <strong>${escapeHtml(order.uid)}</strong></div>` : ""}
             <div>Sender: ${escapeHtml(order.senderPhone || "N/A")} | TrxID: ${escapeHtml(order.trxId)}</div>
+            ${isCompletedOrder
+              ? `<div class="completed-success-notice">
+                   ✅ <strong>অর্ডার সফলভাবে কমপ্লিট হয়েছে!</strong> আপনার ${escapeHtml(order.service === "Add Money" ? "ওয়ালেট ব্যালেন্স" : order.package)} সফলভাবে ডেলিভারি/আপডেট করা হয়েছে। ধন্যবাদ!
+                 </div>`
+              : ""}
             ${isAutoTimedOut
               ? `<div class="auto-cancel-notice">
                    <strong>⚠️ অটো ক্যানসেল ও রিফান্ড (${escapeHtml(Number(order.price) || 0)} TK ওয়ালেটে যুক্ত):</strong><br/>
                    ${escapeHtml(noticeText)}
                  </div>`
-              : (order.status === "Cancelled" && order.service !== "Add Money"
+              : (isRefundedCancel
                   ? `<div style="margin-top:6px; font-size:12px; color:#4ade80; font-weight:700;">♻️ অর্ডার ক্যানসেল হওয়ায় ওয়ালেটে ${escapeHtml(Number(order.price) || 0)} TK রিফান্ড যোগ হয়েছে</div>`
                   : "")}
             ${isTimedPending ? `<div class="order-countdown-timer" data-created="${escapeHtml(order.createdAt || "")}" style="margin-top:8px; font-weight:700; font-size:12px; color:${timerColor};">${timerText}</div>` : ""}
             <div class="action-pair">
               <button type="button" class="btn-ghost btn-mini" onclick="viewOrderReceipt('${escapeHtml(order.id)}')">🧾 রিসিট</button>
-              ${session.role === "admin"
+              ${showAdminDecisionButtons
                 ? `<button type="button" class="btn-ok btn-mini" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'Completed')">Completed</button>
                    <button type="button" class="btn-no btn-mini" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'Cancelled')">Cancelled</button>`
                 : ""}
@@ -2617,21 +2804,52 @@
     window.updateOrderStatus = async function(orderId, newStatus) {
       const session = getSession();
       if (!session || session.role !== "admin") return;
+
+      const actionLabelBn = newStatus === "Completed" ? "Completed (সম্পন্ন)" : "Cancelled (বাতিল)";
+      const confirmMsg = newStatus === "Cancelled"
+        ? `অর্ডার ${orderId} কি সত্যিই Cancelled করবেন? (ওয়ালেটে রিফান্ড যুক্ত হবে)`
+        : `অর্ডার ${orderId} কি সত্যিই ${actionLabelBn} করবেন?`;
+
+      if (!window.confirm(confirmMsg)) return;
+
       try {
         const state = await fetchCloudState();
+        let targetOrder = null;
         state.orders = state.orders.map((item) => {
           if (item.id !== orderId) return item;
+          if (item.status === "Completed" || item.status === "Cancelled") {
+            targetOrder = item;
+            return item;
+          }
           const refundedNow = newStatus === "Cancelled" && item.service !== "Add Money";
-          return {
+          const updated = {
             ...item,
             status: newStatus,
             autoRefunded: refundedNow,
             autoTimeoutRefunded: false,
-            cancelReason: ""
+            preventWalletRefund: false,
+            cancelReason: "",
+            updatedAt: new Date().toISOString()
           };
+          targetOrder = updated;
+          return updated;
         });
         await saveCloudState(state);
         renderAll(state);
+
+        if (targetOrder) {
+          const isDone = newStatus === "Completed";
+          const refundLine = !isDone && targetOrder.service !== "Add Money"
+            ? `\n♻️ <b>Wallet Refund:</b> ${Number(targetOrder.price) || 0} TK`
+            : "";
+          await sendTelegramMessage(
+            `${isDone ? "✅" : "❌"} <b>অর্ডার স্ট্যাটাস আপডেট: ${escapeHtml(newStatus)}!</b>\n` +
+            `🆔 <b>ID:</b> <code>${escapeHtml(targetOrder.id)}</code>\n` +
+            `📧 <b>Gmail:</b> ${escapeHtml(targetOrder.customerEmail)}\n` +
+            `💎 <b>Package:</b> ${escapeHtml(targetOrder.package)}${refundLine}`,
+            false
+          );
+        }
       } catch (err) {
         alert(err.message);
       }
@@ -3238,6 +3456,7 @@
     setAuthMode("register");
     applyStoreCustomizationUI();
     renderPackageCards();
+    updateFlashSaleBar();
     syncNavActive();
     applySessionUI();
     loadAndRender();
