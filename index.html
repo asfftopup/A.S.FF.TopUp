@@ -2269,7 +2269,13 @@
 
       memberMonitorMsg.textContent = "লাইভ ওয়ালেট ব্যালেন্স আপডেট হচ্ছে...";
       try {
-        const state = await fetchCloudState();
+        let state = cachedState;
+        try {
+          state = await fetchCloudState();
+        } catch {
+          state = readLocalBackup() || { ...cachedState };
+        }
+
         const normEmail = normalizeEmail(targetEmail);
         const nowIso = new Date().toISOString();
         const currentWallet = computeUserWallet(state.orders, normEmail);
@@ -2339,8 +2345,13 @@
           };
         }
 
-        state.orders.push(adjRecord);
-        await saveCloudState(state);
+        state.orders = [...(state.orders || []), adjRecord];
+        try {
+          await saveCloudState(state);
+        } catch {
+          saveLocalBackup(state);
+          cachedState = { ...state };
+        }
         renderAll(state);
 
         if (inp) inp.value = "";
@@ -2355,7 +2366,13 @@
       const session = getSession();
       if (!session || session.role !== "admin") return;
       try {
-        const state = await fetchCloudState();
+        let state = cachedState;
+        try {
+          state = await fetchCloudState();
+        } catch {
+          state = readLocalBackup() || { ...cachedState };
+        }
+
         state.orders = (state.orders || []).map((item) => {
           if (item.id !== orderId) return item;
           return {
@@ -2364,7 +2381,12 @@
             updatedAt: new Date().toISOString()
           };
         });
-        await saveCloudState(state);
+        try {
+          await saveCloudState(state);
+        } catch {
+          saveLocalBackup(state);
+          cachedState = { ...state };
+        }
         renderAll(state);
       } catch (err) {
         alert(err.message);
@@ -2383,7 +2405,13 @@
 
       memberMonitorMsg.textContent = "পাসওয়ার্ড আপডেট হচ্ছে...";
       try {
-        const state = await fetchCloudState();
+        let state = cachedState;
+        try {
+          state = await fetchCloudState();
+        } catch {
+          state = readLocalBackup() || { ...cachedState };
+        }
+
         let found = false;
         state.users = (state.users || [])
           .filter((u) => normalizeEmail(u && u.email).includes("@"))
@@ -2397,7 +2425,12 @@
         if (!found) {
           state.users.push({ email: normalizeEmail(targetEmail), password: newPass, createdAt: new Date().toISOString() });
         }
-        await saveCloudState(state);
+        try {
+          await saveCloudState(state);
+        } catch {
+          saveLocalBackup(state);
+          cachedState = { ...state };
+        }
         renderAll(state);
         memberMonitorMsg.textContent = `${targetEmail} এর পাসওয়ার্ড সফলভাবে আপডেট হয়েছে!`;
       } catch (err) {
@@ -3716,4 +3749,3 @@
   </script>
 </body>
 </html>
-
