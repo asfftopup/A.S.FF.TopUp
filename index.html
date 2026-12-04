@@ -885,6 +885,17 @@
       flex-wrap: wrap;
     }
 
+    .auto-cancel-notice {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
     .tag {
       padding: 3px 10px;
       border-radius: 999px;
@@ -1539,7 +1550,10 @@
     const SESSION_KEY = "as_ff_topup_session_v9";
 
     const PROCESSING_DURATION_MS = 5000;
-    const ADMIN_COMPLETE_DURATION_MS = 180000;
+    const ORDER_TIMEOUT_DURATION_MS = 180000; // নির্ধারিত টাইমার: ৩ মিনিট (১৮০ সেকেন্ড)
+    const AUTO_CANCEL_NOTICE_TEXT =
+      "যান্ত্রিক ত্রুটি বা আমাদের ওয়েবসাইটের বটের সংযোগ সমস্যার কারণে নির্ধারিত সময়ে অর্ডারটি সম্পন্ন করা যায়নি, তাই আপনার অর্ডারটি অটোমেটিক ক্যানসেল করে ওয়ালেটে রিফান্ড দেওয়া হয়েছে। অনুগ্রহ করে এটি ম্যানুয়ালি অ্যাডমিনকে জানান, অ্যাডমিন নিজে আপনাকে অর্ডার কমপ্লিট করে দেবেন।";
+
     const DEFAULT_BKASH_NUM = "01820313593";
     const DEFAULT_ROCKET_NUM = "01820313593";
 
@@ -1601,7 +1615,8 @@
     };
     let countdownInterval = null;
     let processingTimeout = null;
-    let adminTimerInterval = null;
+    let orderWatchInterval = null;
+    let isAutoCancelling = false;
 
     const modalContainer = document.getElementById("modalContainer");
     const logoutBtn = document.getElementById("logoutBtn");
@@ -1719,10 +1734,6 @@
 
     function clearSession() {
       localStorage.removeItem(SESSION_KEY);
-      if (adminTimerInterval) {
-        clearInterval(adminTimerInterval);
-        adminTimerInterval = null;
-      }
       showAdminBox = false;
       activeTab = "order";
       activeAdminTab = "orders";
@@ -1777,28 +1788,85 @@
       return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
     }
 
-    function getRemainingAdminSeconds(createdAt) {
-      if (!createdAt) return Math.floor(ADMIN_COMPLETE_DURATION_MS / 1000);
+    function getRemainingOrderSeconds(createdAt) {
+      if (!createdAt) return Math.floor(ORDER_TIMEOUT_DURATION_MS / 1000);
       const elapsedSec = Math.floor((Date.now() - new Date(createdAt).getTime()) / 1000);
-      return Math.max(0, Math.floor(ADMIN_COMPLETE_DURATION_MS / 1000) - elapsedSec);
+      return Math.max(0, Math.floor(ORDER_TIMEOUT_DURATION_MS / 1000) - elapsedSec);
     }
 
-    function startAdminOrderTimers() {
-      if (adminTimerInterval) clearInterval(adminTimerInterval);
-      adminTimerInterval = setInterval(() => {
-        const timerEls = document.querySelectorAll(".admin-order-timer[data-created]");
-        if (!timerEls.length) return;
+    function isOrderExpired(order) {
+      if (!order || order.status !== "Pending" || order.service === "Add Money") return false;
+      return getRemainingOrderSeconds(order.createdAt) <= 0;
+    }
+
+    async function processExpiredOrdersIfNeeded() {
+      if (isAutoCancelling) return false;
+      const hasExpired = (cachedState.orders || []).some((o) => isOrderExpired(o));
+      if (!hasExpired) return false;
+
+      isAutoCancelling = true;
+      try {
+        const state = await fetchCloudState();
+        let changed = false;
+        const cancelledList = [];
+
+        state.orders = (state.orders || []).map((item) => {
+          if (isOrderExpired(item)) {
+            changed = true;
+            const updatedItem = {
+              ...item,
+              status: "Cancelled",
+              autoRefunded: true,
+              autoTimeoutRefunded: true,
+              cancelReason: AUTO_CANCEL_NOTICE_TEXT,
+              cancelledAt: new Date().toISOString()
+            };
+            cancelledList.push(updatedItem);
+            return updatedItem;
+          }
+          return item;
+        });
+
+        if (changed) {
+          await saveCloudState(state);
+          renderAll(state);
+          for (const cOrd of cancelledList) {
+            await sendTelegramMessage(
+              `⏱️ <b>অর্ডার অটো ক্যানসেল ও রিফান্ড!</b>\n` +
+              `🆔 <b>ID:</b> <code>${escapeHtml(cOrd.id)}</code>\n` +
+              `📧 <b>Gmail:</b> ${escapeHtml(cOrd.customerEmail)}\n` +
+              `💎 <b>Package:</b> ${escapeHtml(cOrd.package)}\n` +
+              `♻️ <b>Refund:</b> ${Number(cOrd.price) || 0} TK`,
+              false
+            );
+          }
+        }
+        return changed;
+      } catch (err) {
+        console.error(err);
+        return false;
+      } finally {
+        isAutoCancelling = false;
+      }
+    }
+
+    function startOrderWatchLoop() {
+      if (orderWatchInterval) clearInterval(orderWatchInterval);
+      orderWatchInterval = setInterval(async () => {
+        const timerEls = document.querySelectorAll(".order-countdown-timer[data-created]");
         timerEls.forEach((el) => {
           const created = el.getAttribute("data-created");
-          const rem = getRemainingAdminSeconds(created);
+          const rem = getRemainingOrderSeconds(created);
           if (rem > 0) {
-            el.textContent = `⏳ কমপ্লিট করার সময় বাকি: ${formatTime(rem)}`;
+            el.textContent = `⏳ অটো-ক্যানসেল টাইমার বাকি: ${formatTime(rem)}`;
             el.style.color = "#fbbf24";
           } else {
-            el.textContent = "⚠️ ৩ মিনিট সময় শেষ! দ্রুত কমপ্লিট করুন";
+            el.textContent = "⏱️ সময় শেষ! অটো ক্যানসেল ও রিফান্ড প্রসেস হচ্ছে...";
             el.style.color = "#f87171";
           }
         });
+
+        await processExpiredOrdersIfNeeded();
       }, 1000);
     }
 
@@ -2187,12 +2255,14 @@
       }
 
       ordersList.innerHTML = filtered.slice().reverse().map((order) => {
-        const isAdminPending = session.role === "admin" && order.status === "Pending";
-        const remSec = isAdminPending ? getRemainingAdminSeconds(order.createdAt) : 0;
-        const timerText = isAdminPending
-          ? (remSec > 0 ? `⏳ সময় বাকি: ${formatTime(remSec)}` : "⚠️ সময় শেষ! দ্রুত কমপ্লিট করুন")
+        const isTimedPending = order.status === "Pending" && order.service !== "Add Money";
+        const remSec = isTimedPending ? getRemainingOrderSeconds(order.createdAt) : 0;
+        const timerText = isTimedPending
+          ? (remSec > 0 ? `⏳ অটো-ক্যানসেল টাইমার বাকি: ${formatTime(remSec)}` : "⏱️ সময় শেষ! অটো ক্যানসেল ও রিফান্ড প্রসেস হচ্ছে...")
           : "";
         const timerColor = remSec > 0 ? "#fbbf24" : "#f87171";
+        const isAutoTimedOut = order.status === "Cancelled" && order.service !== "Add Money" && Boolean(order.autoTimeoutRefunded);
+        const noticeText = order.cancelReason || AUTO_CANCEL_NOTICE_TEXT;
 
         return `
           <div class="order-box">
@@ -2204,8 +2274,15 @@
             ${session.role === "admin" ? `<div>Customer: <strong>${escapeHtml(order.customerEmail)}</strong></div>` : ""}
             ${order.service !== "Add Money" ? `<div>UID: <strong>${escapeHtml(order.uid)}</strong></div>` : ""}
             <div>Sender: ${escapeHtml(order.senderPhone || "N/A")} | TrxID: ${escapeHtml(order.trxId)}</div>
-            ${order.status === "Cancelled" && order.service !== "Add Money" ? `<div style="margin-top:6px; font-size:12px; color:#4ade80; font-weight:700;">♻️ অর্ডার ক্যানসেল হওয়ায় ওয়ালেটে ${escapeHtml(Number(order.price) || 0)} TK রিফান্ড যোগ হয়েছে</div>` : ""}
-            ${isAdminPending ? `<div class="admin-order-timer" data-created="${escapeHtml(order.createdAt || "")}" style="margin-top:8px; font-weight:700; font-size:12px; color:${timerColor};">${timerText}</div>` : ""}
+            ${isAutoTimedOut
+              ? `<div class="auto-cancel-notice">
+                   <strong>⚠️ অটো ক্যানসেল ও রিফান্ড (${escapeHtml(Number(order.price) || 0)} TK ওয়ালেটে যুক্ত):</strong><br/>
+                   ${escapeHtml(noticeText)}
+                 </div>`
+              : (order.status === "Cancelled" && order.service !== "Add Money"
+                  ? `<div style="margin-top:6px; font-size:12px; color:#4ade80; font-weight:700;">♻️ অর্ডার ক্যানসেল হওয়ায় ওয়ালেটে ${escapeHtml(Number(order.price) || 0)} TK রিফান্ড যোগ হয়েছে</div>`
+                  : "")}
+            ${isTimedPending ? `<div class="order-countdown-timer" data-created="${escapeHtml(order.createdAt || "")}" style="margin-top:8px; font-weight:700; font-size:12px; color:${timerColor};">${timerText}</div>` : ""}
             <div class="action-pair">
               <button type="button" class="btn-ghost btn-mini" onclick="viewOrderReceipt('${escapeHtml(order.id)}')">🧾 রিসিট</button>
               ${session.role === "admin"
@@ -2217,7 +2294,7 @@
         `;
       }).join("");
 
-      if (session.role === "admin") startAdminOrderTimers();
+      startOrderWatchLoop();
     }
 
     function renderTickets(tickets) {
@@ -2455,32 +2532,73 @@
       }, 45);
     }
 
+    function getAdminPanelUrl() {
+      const baseUrl = /^https?:\/\//i.test(window.location.href)
+        ? window.location.href.split("#")[0]
+        : "";
+      if (!baseUrl) return "";
+      return baseUrl.includes("?") ? `${baseUrl}&admin=1` : `${baseUrl}?admin=1`;
+    }
+
     async function sendTelegramMessage(captionText, withPhoto = false) {
       if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
+
+      const adminUrl = getAdminPanelUrl();
+      const replyMarkup = adminUrl
+        ? {
+            inline_keyboard: [
+              [
+                {
+                  text: "🛡️ Admin Panel",
+                  url: adminUrl
+                }
+              ]
+            ]
+          }
+        : undefined;
+
+      const plainText = captionText.replace(/<[^>]+>/g, "");
+
       try {
         if (withPhoto && LOGO_IMAGE_URL) {
+          const payload = {
+            chat_id: TELEGRAM_CHAT_ID,
+            photo: LOGO_IMAGE_URL,
+            caption: captionText,
+            parse_mode: "HTML"
+          };
+          if (replyMarkup) payload.reply_markup = replyMarkup;
+
           const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              chat_id: TELEGRAM_CHAT_ID,
-              photo: LOGO_IMAGE_URL,
-              caption: captionText,
-              parse_mode: "HTML"
-            })
+            body: JSON.stringify(payload)
           });
+
           if (!res.ok) {
+            const fallbackPayload = {
+              chat_id: TELEGRAM_CHAT_ID,
+              text: plainText
+            };
+            if (replyMarkup) fallbackPayload.reply_markup = replyMarkup;
+
             await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: captionText.replace(/<[^>]+>/g, "") })
+              body: JSON.stringify(fallbackPayload)
             });
           }
         } else {
+          const msgPayload = {
+            chat_id: TELEGRAM_CHAT_ID,
+            text: plainText
+          };
+          if (replyMarkup) msgPayload.reply_markup = replyMarkup;
+
           await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: captionText.replace(/<[^>]+>/g, "") })
+            body: JSON.stringify(msgPayload)
           });
         }
       } catch (err) {
@@ -2504,7 +2622,13 @@
         state.orders = state.orders.map((item) => {
           if (item.id !== orderId) return item;
           const refundedNow = newStatus === "Cancelled" && item.service !== "Add Money";
-          return { ...item, status: newStatus, autoRefunded: refundedNow };
+          return {
+            ...item,
+            status: newStatus,
+            autoRefunded: refundedNow,
+            autoTimeoutRefunded: false,
+            cancelReason: ""
+          };
         });
         await saveCloudState(state);
         renderAll(state);
@@ -2597,7 +2721,7 @@
       await saveCloudState(state);
 
       await sendTelegramMessage(
-        `🛒 <b>নতুন ট্রানজেকশন!</b>\n` +
+        `🛒 <b>নতুন অর্ডার যোগ হয়েছে!</b>\n` +
         `🆔 <b>ID:</b> <code>${escapeHtml(newOrder.id)}</code>\n` +
         `📧 <b>Gmail:</b> ${escapeHtml(newOrder.customerEmail)}\n` +
         `🎮 <b>Type:</b> ${escapeHtml(newOrder.service)}\n` +
@@ -3077,6 +3201,7 @@
         }
         const state = await fetchCloudState();
         renderAll(state);
+        await processExpiredOrdersIfNeeded();
       } catch (err) {
         applyStoreCustomizationUI();
         renderPackageCards();
@@ -3105,6 +3230,10 @@
     });
 
     logoutBtn.addEventListener("click", clearSession);
+
+    if (new URLSearchParams(window.location.search).get("admin") === "1" && !getSession()) {
+      showAdminBox = true;
+    }
 
     setAuthMode("register");
     applyStoreCustomizationUI();
