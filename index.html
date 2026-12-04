@@ -1525,7 +1525,7 @@
 
       <div id="adminMemberMonitor" class="admin-box hidden">
         <h3>👥 সদস্য মনিটরিং, ওয়ালেট কন্ট্রোল ও পাসওয়ার্ড রিসেট</h3>
-        <p class="panel-sub">যেকোনো সদস্যের ওয়ালেটে এক ক্লিকে টাকা যোগ (+), কমান (-), জিরো (0) অথবা নির্দিষ্ট ব্যালেন্স সেট করুন।</p>
+        <p class="panel-sub">যেকোনো সদস্যের পাশে টাকার পরিমাণ লিখে সরাসরি <strong>মাইনাস করে সেভ করুন</strong> চাপলেই ওয়ালেট ব্যালেন্স সাথে সাথে কেটে আপডেট হয়ে যাবে।</p>
         <input type="text" id="memberSearchInput" placeholder="সদস্যের Gmail দিয়ে খুঁজুন..." style="padding:9px 12px; font-size:13px; margin-top:10px;" />
         <div id="memberMonitorMsg" class="msg-line"></div>
         <div id="memberMonitorList"></div>
@@ -1635,8 +1635,8 @@
     const TELEGRAM_CHAT_ID = "7283303333";
     const LOGO_IMAGE_URL = "https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg";
 
-    const SESSION_KEY = "as_ff_topup_session_v12";
-    const LOCAL_FALLBACK_KEY = "as_ff_topup_local_cache_v12";
+    const SESSION_KEY = "as_ff_topup_session_v13";
+    const LOCAL_FALLBACK_KEY = "as_ff_topup_local_cache_v13";
 
     const PROCESSING_DURATION_MS = 5000;
     const ORDER_TIMEOUT_DURATION_MS = 180000;
@@ -2233,8 +2233,8 @@
 
             <div class="action-pair" style="margin-top:10px;">
               <input type="number" id="walletAdjAmt_${idx}" placeholder="টাকার পরিমাণ (যেমন: 160)" min="0" style="width:160px; padding:7px 10px; font-size:12px;" />
+              <button type="button" class="btn-no btn-mini" onclick="adminAdjustUserWallet(${JSON.stringify(email)}, 'walletAdjAmt_${idx}', 'deduct')">মাইনাস করে সেভ করুন</button>
               <button type="button" class="btn-ok btn-mini" onclick="adminAdjustUserWallet(${JSON.stringify(email)}, 'walletAdjAmt_${idx}', 'add')">+ যোগ করুন</button>
-              <button type="button" class="btn-no btn-mini" onclick="adminAdjustUserWallet(${JSON.stringify(email)}, 'walletAdjAmt_${idx}', 'deduct')">- কমান</button>
               <button type="button" class="btn-ghost btn-mini" onclick="adminAdjustUserWallet(${JSON.stringify(email)}, 'walletAdjAmt_${idx}', 'setExact')">ব্যালেন্স সেট করুন</button>
               <button type="button" class="btn-ghost btn-mini" onclick="adminAdjustUserWallet(${JSON.stringify(email)}, 'walletAdjAmt_${idx}', 'zero')">0 করুন</button>
             </div>
@@ -2267,7 +2267,7 @@
         }
       }
 
-      memberMonitorMsg.textContent = "লাইভ ওয়ালেট ব্যালেন্স আপডেট হচ্ছে...";
+      memberMonitorMsg.textContent = "লাইভ ওয়ালেট ব্যালেন্স সেভ ও আপডেট হচ্ছে...";
       try {
         let state = cachedState;
         try {
@@ -2329,13 +2329,15 @@
             createdAt: nowIso
           };
         } else {
-          const actualDeduct = Math.min(currentWallet, amount);
+          const nextWallet = Math.max(0, currentWallet - amount);
           adjRecord = {
             id: "WLT" + Date.now() + "_" + Math.floor(Math.random() * 1000),
             customerEmail: normEmail,
             service: "Admin Wallet Adjust",
-            package: `-${actualDeduct} TK Deducted by Admin`,
-            price: -actualDeduct,
+            package: `Minus ${amount} TK -> New Balance: ${nextWallet} TK`,
+            price: nextWallet,
+            targetBalance: nextWallet,
+            forceExactBalance: true,
             silentAdjust: true,
             uid: "N/A",
             senderPhone: "Admin Panel",
@@ -2356,7 +2358,7 @@
 
         if (inp) inp.value = "";
         const newWallet = computeUserWallet(state.orders, normEmail);
-        memberMonitorMsg.textContent = `✅ ${normEmail} এর ওয়ালেট আপডেট হয়েছে! বর্তমান লাইভ ব্যালেন্স: ${newWallet} TK।`;
+        memberMonitorMsg.textContent = `✅ সফলভাবে সেভ হয়েছে! ${normEmail} এর বর্তমান লাইভ ওয়ালেট: ${newWallet} TK।`;
       } catch (err) {
         memberMonitorMsg.textContent = `ত্রুটি: ${err.message}`;
       }
