@@ -2035,12 +2035,36 @@
       };
     }
 
+    function getOrderTimestampMs(order) {
+      if (!order || !order.createdAt) return 0;
+      const t = new Date(order.createdAt).getTime();
+      return Number.isFinite(t) ? t : 0;
+    }
+
     function computeUserWallet(orders, email) {
       const targetEmail = normalizeEmail(email);
+      const userOrders = (Array.isArray(orders) ? orders : [])
+        .filter((o) => o && normalizeEmail(o.customerEmail) === targetEmail)
+        .slice()
+        .sort((a, b) => getOrderTimestampMs(a) - getOrderTimestampMs(b));
+
+      let latestZeroTimeMs = -1;
+      for (const o of userOrders) {
+        if (o.service === "Admin Wallet Adjust" && o.forceZeroBalance) {
+          const t = getOrderTimestampMs(o);
+          if (t >= latestZeroTimeMs) {
+            latestZeroTimeMs = t;
+          }
+        }
+      }
+
       let netWallet = 0;
 
-      for (const o of (Array.isArray(orders) ? orders : [])) {
-        if (!o || normalizeEmail(o.customerEmail) !== targetEmail) continue;
+      for (const o of userOrders) {
+        const orderTime = getOrderTimestampMs(o);
+        if (latestZeroTimeMs >= 0 && orderTime < latestZeroTimeMs) {
+          continue;
+        }
 
         if (o.service === "Add Money" && o.status === "Completed") {
           netWallet += (Number(o.price) || 0);
@@ -2173,8 +2197,9 @@
       try {
         const state = await fetchCloudState();
         const normEmail = normalizeEmail(targetEmail);
+        const nowIso = new Date().toISOString();
         const currentWallet = computeUserWallet(state.orders, normEmail);
-        const signedPrice = isZeroMode ? -currentWallet : (isAdd ? amount : -amount);
+        const signedPrice = isZeroMode ? 0 : (isAdd ? amount : -amount);
         const pkgLabel = isZeroMode
           ? `0 TK Set Zero (from ${currentWallet} TK)`
           : (isAdd ? `+${amount} TK Admin Bonus/Add` : `-${amount} TK Admin Deduct`);
@@ -2190,7 +2215,7 @@
           senderPhone: "Admin Panel",
           trxId: "ADMIN-" + Date.now().toString().slice(-6),
           status: "Completed",
-          createdAt: new Date().toISOString()
+          createdAt: nowIso
         };
 
         state.orders.push(adjOrder);
