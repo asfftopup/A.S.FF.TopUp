@@ -1610,8 +1610,8 @@
     const SESSION_KEY = "as_ff_topup_session_v9";
 
     const PROCESSING_DURATION_MS = 5000;
-    const ORDER_TIMEOUT_DURATION_MS = 180000; // নির্ধারিত টাইমার: ৩ মিনিট (১৮০ সেকেন্ড)
-    const FLASH_SALE_CYCLE_SECONDS = 900; // ১৫ মিনিটের ফ্ল্যাশ সেল কাউন্টডাউন
+    const ORDER_TIMEOUT_DURATION_MS = 180000;
+    const FLASH_SALE_CYCLE_SECONDS = 900;
     const AUTO_CANCEL_NOTICE_TEXT =
       "যান্ত্রিক ত্রুটি বা আমাদের ওয়েবসাইটের বটের সংযোগ সমস্যার কারণে নির্ধারিত সময়ে অর্ডারটি সম্পন্ন করা যায়নি, তাই আপনার অর্ডারটি অটোমেটিক ক্যানসেল করে ওয়ালেটে রিফান্ড দেওয়া হয়েছে। অনুগ্রহ করে এটি ম্যানুয়ালি অ্যাডমিনকে জানান, অ্যাডমিন নিজে আপনাকে অর্ডার কমপ্লিট করে দেবেন।";
 
@@ -1992,7 +1992,7 @@
 
     function getUserTotalSpend(orders, email) {
       return orders
-        .filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money" && o.status !== "Cancelled")
+        .filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money" && o.service !== "Admin Wallet Adjust" && o.status !== "Cancelled")
         .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
     }
 
@@ -2035,40 +2035,26 @@
     }
 
     function computeUserWallet(orders, email) {
-      const addedMoney = orders
-        .filter((o) => matchesUser(o.customerEmail, email) && o.service === "Add Money" && o.status === "Completed")
-        .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+      const targetEmail = normalizeEmail(email);
+      let netWallet = 0;
 
-      const adminAddedMoney = orders
-        .filter((o) => matchesUser(o.customerEmail, email) && o.service === "Admin Wallet Adjust" && Number(o.price) > 0)
-        .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+      for (const o of (Array.isArray(orders) ? orders : [])) {
+        if (!o || normalizeEmail(o.customerEmail) !== targetEmail) continue;
 
-      const adminDeductedMoney = orders
-        .filter((o) => matchesUser(o.customerEmail, email) && o.service === "Admin Wallet Adjust" && Number(o.price) < 0)
-        .reduce((sum, o) => sum + Math.abs(Number(o.price) || 0), 0);
+        if (o.service === "Add Money" && o.status === "Completed") {
+          netWallet += (Number(o.price) || 0);
+        } else if (o.service === "Admin Wallet Adjust") {
+          netWallet += (Number(o.price) || 0);
+        } else if (o.service !== "Add Money" && o.service !== "Admin Wallet Adjust") {
+          if (o.status === "Cancelled" && !o.preventWalletRefund) {
+            netWallet += (Number(o.price) || 0);
+          } else if (o.status !== "Cancelled" && String(o.senderPhone || "").startsWith("Wallet")) {
+            netWallet -= (Number(o.price) || 0);
+          }
+        }
+      }
 
-      // যেসব অর্ডার Completed হয়নি (অথবা আগের কোনো ভুল Completed থেকে Cancelled হয়েও accidentalRefunded নয়), সেগুলোর ক্যানসেল রিফান্ড যোগ হবে
-      const refundedFromCancelled = orders
-        .filter((o) =>
-          matchesUser(o.customerEmail, email) &&
-          o.service !== "Add Money" &&
-          o.service !== "Admin Wallet Adjust" &&
-          o.status === "Cancelled" &&
-          !o.preventWalletRefund
-        )
-        .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
-
-      const spentOnWalletOrders = orders
-        .filter((o) =>
-          matchesUser(o.customerEmail, email) &&
-          o.service !== "Add Money" &&
-          o.service !== "Admin Wallet Adjust" &&
-          o.status !== "Cancelled" &&
-          String(o.senderPhone || "").startsWith("Wallet")
-        )
-        .reduce((sum, o) => sum + (Number(o.price) || 0), 0);
-
-      return Math.max(0, addedMoney + adminAddedMoney + refundedFromCancelled - spentOnWalletOrders - adminDeductedMoney);
+      return Math.max(0, Math.round(netWallet));
     }
 
     function updateCustomerStats(orders, email) {
@@ -2135,13 +2121,13 @@
 
             <div class="member-meta">
               <div><strong>মোট খরচ:</strong> ${totalSpend} TK</div>
-              <div><strong>ওয়ালেট:</strong> <span style="color:#4ade80; font-weight:800;">${walletBal} TK</span></div>
+              <div><strong>ওয়ালেট:</strong> <span id="memberWalletVal_${idx}" style="color:#4ade80; font-weight:800;">${walletBal} TK</span></div>
               <div><strong>মোট অর্ডার:</strong> ${userOrdersCount}</div>
               <div><strong>PIN:</strong> ${generateSupportPin(email)}</div>
             </div>
 
             <div class="action-pair" style="margin-top:10px;">
-              <input type="number" id="walletAdjAmt_${idx}" placeholder="টাকার পরিমাণ (যেমন: 50)" min="1" style="width:140px; padding:7px 10px; font-size:12px;" />
+              <input type="number" id="walletAdjAmt_${idx}" placeholder="টাকার পরিমাণ (যেমন: 80)" min="1" style="width:145px; padding:7px 10px; font-size:12px;" />
               <button type="button" class="btn-ok btn-mini" onclick="adminAdjustUserWallet(${JSON.stringify(email)}, 'walletAdjAmt_${idx}', 'add')">+ যোগ করুন</button>
               <button type="button" class="btn-no btn-mini" onclick="adminAdjustUserWallet(${JSON.stringify(email)}, 'walletAdjAmt_${idx}', 'deduct')">- বিয়োগ করুন</button>
             </div>
@@ -2159,20 +2145,30 @@
       const session = getSession();
       if (!session || session.role !== "admin") return;
       const inp = document.getElementById(inputId);
-      const amount = Math.floor(Number(inp ? inp.value : 0));
-      if (!amount || amount <= 0) {
+      const rawVal = inp ? Number(inp.value) : 0;
+      const amount = Math.floor(rawVal);
+
+      if (!Number.isFinite(amount) || amount <= 0) {
         memberMonitorMsg.textContent = "সঠিক টাকার পরিমাণ (১ বা তার বেশি) লিখুন।";
         return;
       }
 
+      const isAdd = direction === "add";
+      const confirmText = isAdd
+        ? `${targetEmail} এর ওয়ালেটে ${amount} TK যোগ করতে চান?`
+        : `${targetEmail} এর ওয়ালেট থেকে ${amount} TK বিয়োগ করতে চান?`;
+
+      if (!window.confirm(confirmText)) return;
+
       memberMonitorMsg.textContent = "ওয়ালেট ব্যালেন্স আপডেট হচ্ছে...";
       try {
         const state = await fetchCloudState();
-        const isAdd = direction === "add";
+        const normEmail = normalizeEmail(targetEmail);
         const signedPrice = isAdd ? amount : -amount;
+
         const adjOrder = {
           id: "WLT" + Date.now(),
-          customerEmail: normalizeEmail(targetEmail),
+          customerEmail: normEmail,
           service: "Admin Wallet Adjust",
           package: isAdd ? `+${amount} TK Admin Bonus/Add` : `-${amount} TK Admin Deduct`,
           price: signedPrice,
@@ -2187,18 +2183,19 @@
         await saveCloudState(state);
         renderAll(state);
 
-        const newWallet = computeUserWallet(state.orders, targetEmail);
-        memberMonitorMsg.textContent = `${targetEmail} এর ওয়ালেটে ${isAdd ? "+" : "-"}${amount} TK আপডেট হয়েছে! বর্তমান ব্যালেন্স: ${newWallet} TK।`;
+        if (inp) inp.value = "";
+        const newWallet = computeUserWallet(state.orders, normEmail);
+        memberMonitorMsg.textContent = `✅ ${normEmail} এর ওয়ালেটে ${isAdd ? "+" : "-"}${amount} TK আপডেট হয়েছে! বর্তমান ব্যালেন্স: ${newWallet} TK।`;
 
         await sendTelegramMessage(
           `💰 <b>অ্যাডমিন ওয়ালেট আপডেট!</b>\n` +
-          `📧 <b>Gmail:</b> ${escapeHtml(targetEmail)}\n` +
+          `📧 <b>Gmail:</b> ${escapeHtml(normEmail)}\n` +
           `💵 <b>পরিবর্তন:</b> ${isAdd ? "+" : "-"}${amount} TK\n` +
           `👛 <b>নতুন ব্যালেন্স:</b> ${newWallet} TK`,
           false
         );
       } catch (err) {
-        memberMonitorMsg.textContent = err.message;
+        memberMonitorMsg.textContent = `ত্রুটি: ${err.message}`;
       }
     };
 
@@ -2432,25 +2429,27 @@
       }
 
       ordersList.innerHTML = filtered.slice().reverse().map((order) => {
-        const isPendingOrder = String(order.status) === "Pending";
+        const statusText = String(order.status || "").trim();
+        const isPendingOrder = statusText === "Pending";
         const isTimedPending = isPendingOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust";
         const remSec = isTimedPending ? getRemainingOrderSeconds(order.createdAt) : 0;
         const timerText = isTimedPending
           ? (remSec > 0 ? `⏳ অটো-ক্যানসেল টাইমার বাকি: ${formatTime(remSec)}` : "⏱️ সময় শেষ! অটো ক্যানসেল ও রিফান্ড প্রসেস হচ্ছে...")
           : "";
         const timerColor = remSec > 0 ? "#fbbf24" : "#f87171";
-        const isAutoTimedOut = order.status === "Cancelled" && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && Boolean(order.autoTimeoutRefunded);
-        const isCompletedOrder = order.status === "Completed" && order.service !== "Admin Wallet Adjust";
-        const isRefundedCancel = order.status === "Cancelled" && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && !order.preventWalletRefund;
+        const isAutoTimedOut = statusText === "Cancelled" && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && Boolean(order.autoTimeoutRefunded);
+        const isCompletedOrder = statusText === "Completed" && order.service !== "Admin Wallet Adjust";
+        const isRefundedCancel = statusText === "Cancelled" && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && !order.preventWalletRefund;
         const noticeText = order.cancelReason || AUTO_CANCEL_NOTICE_TEXT;
 
+        // একবার Completed বা Cancelled হলে আর কোনো সিদ্ধান্ত বাটন দেখাবে না
         const showAdminDecisionButtons = session.role === "admin" && isPendingOrder;
 
         return `
           <div class="order-box">
             <div class="order-head">
               <strong>${escapeHtml(order.id)}</strong>
-              <span class="tag ${statusClass(order.status)}">${escapeHtml(order.status)}</span>
+              <span class="tag ${statusClass(statusText)}">${escapeHtml(statusText)}</span>
             </div>
             <div>${escapeHtml(order.service)} — <strong>${escapeHtml(order.package)}</strong></div>
             ${session.role === "admin" ? `<div>Customer: <strong>${escapeHtml(order.customerEmail)}</strong></div>` : ""}
