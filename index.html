@@ -922,6 +922,16 @@
       flex-wrap: wrap;
     }
 
+    .dup-trx-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
     .auto-cancel-notice {
       margin-top: 8px;
       padding: 10px 12px;
@@ -1335,7 +1345,7 @@
       </div>
 
       <div id="walletPanel" class="wallet-card">
-        <small style="color: var(--muted); font-size: 13px;">Wallet Balance</small>
+        <small style="color: var(--muted); font-size: 13px;">Wallet Balance (Live)</small>
         <div id="walletBalanceDisplay" class="wallet-balance">0 TK</div>
         <button type="button" class="btn-ok btn-mini" style="margin-top: 6px;" onclick="showAddMoneyModal()">+ Add Money</button>
       </div>
@@ -1497,7 +1507,7 @@
 
       <div id="adminMemberMonitor" class="admin-box hidden">
         <h3>👥 সদস্য মনিটরিং, ওয়ালেট ব্যালেন্স ও পাসওয়ার্ড রিসেট</h3>
-        <p class="panel-sub">সব সদস্যের খরচ, র‍্যাঙ্ক, ওয়ালেট ব্যালেন্স ও অর্ডার মনিটর করুন; ওয়ালেটে টাকা যোগ/কমান/জিরো করুন বা পাসওয়ার্ড ঠিক করুন।</p>
+        <p class="panel-sub">লাইভ ওয়ালেট ব্যালেন্স দেখুন; টাকা যোগ/কমান বা জিরো করলে ইউজারকে কোনো মেসেজ না পাঠিয়েই ব্যালেন্স আপডেট হয়ে যাবে।</p>
         <input type="text" id="memberSearchInput" placeholder="সদস্যের Gmail দিয়ে খুঁজুন..." style="padding:9px 12px; font-size:13px; margin-top:10px;" />
         <div id="memberMonitorMsg" class="msg-line"></div>
         <div id="memberMonitorList"></div>
@@ -1506,7 +1516,7 @@
       <div id="adminOrdersSection">
         <div class="panel-head">
           <h2 id="ordersHeading">অর্ডারসমূহ</h2>
-          <button type="button" id="refreshBtn" class="btn-ghost btn-mini">রিফ্রেশ</button>
+          <button type="button" id="refreshBtn" class="btn-ghost btn-mini">লাইভ রিফ্রেশ</button>
         </div>
 
         <div class="filter-bar" id="orderFilterBar">
@@ -1607,11 +1617,12 @@
     const TELEGRAM_CHAT_ID = "7283303333";
     const LOGO_IMAGE_URL = "https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg";
 
-    const SESSION_KEY = "as_ff_topup_session_v9";
+    const SESSION_KEY = "as_ff_topup_session_v10";
 
     const PROCESSING_DURATION_MS = 5000;
     const ORDER_TIMEOUT_DURATION_MS = 180000;
     const FLASH_SALE_CYCLE_SECONDS = 900;
+    const LIVE_SYNC_INTERVAL_MS = 12000;
     const AUTO_CANCEL_NOTICE_TEXT =
       "যান্ত্রিক ত্রুটি বা আমাদের ওয়েবসাইটের বটের সংযোগ সমস্যার কারণে নির্ধারিত সময়ে অর্ডারটি সম্পন্ন করা যায়নি, তাই আপনার অর্ডারটি অটোমেটিক ক্যানসেল করে ওয়ালেটে রিফান্ড দেওয়া হয়েছে। অনুগ্রহ করে এটি ম্যানুয়ালি অ্যাডমিনকে জানান, অ্যাডমিন নিজে আপনাকে অর্ডার কমপ্লিট করে দেবেন।";
 
@@ -1677,7 +1688,9 @@
     let countdownInterval = null;
     let processingTimeout = null;
     let orderWatchInterval = null;
+    let liveSyncInterval = null;
     let isAutoCancelling = false;
+    let isLiveSyncing = false;
 
     const modalContainer = document.getElementById("modalContainer");
     const logoutBtn = document.getElementById("logoutBtn");
@@ -1948,6 +1961,28 @@
       }
     }
 
+    async function silentLiveSync() {
+      if (isLiveSyncing || isAutoCancelling) return;
+      const activeEl = document.activeElement;
+      const isTyping = activeEl && (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA" || activeEl.tagName === "SELECT");
+      if (isTyping) return;
+
+      isLiveSyncing = true;
+      try {
+        const freshState = await fetchCloudState();
+        const prevJson = JSON.stringify(cachedState);
+        const nextJson = JSON.stringify(freshState);
+        if (prevJson !== nextJson) {
+          renderAll(freshState);
+        }
+        await processExpiredOrdersIfNeeded();
+      } catch (err) {
+        console.error("Live sync error:", err);
+      } finally {
+        isLiveSyncing = false;
+      }
+    }
+
     function startOrderWatchLoop() {
       if (orderWatchInterval) clearInterval(orderWatchInterval);
       updateFlashSaleBar();
@@ -1969,6 +2004,13 @@
 
         await processExpiredOrdersIfNeeded();
       }, 1000);
+
+      if (!liveSyncInterval) {
+        liveSyncInterval = setInterval(silentLiveSync, LIVE_SYNC_INTERVAL_MS);
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) silentLiveSync();
+        });
+      }
     }
 
     function statusClass(status) {
@@ -2035,55 +2077,34 @@
       };
     }
 
-    function getOrderTimestampMs(order) {
-      if (!order || !order.createdAt) return 0;
-      const t = new Date(order.createdAt).getTime();
-      return Number.isFinite(t) ? t : 0;
-    }
-
     function computeUserWallet(orders, email) {
       const targetEmail = normalizeEmail(email);
-      const userOrders = (Array.isArray(orders) ? orders : [])
-        .filter((o) => o && normalizeEmail(o.customerEmail) === targetEmail)
-        .slice()
-        .sort((a, b) => getOrderTimestampMs(a) - getOrderTimestampMs(b));
+      const list = Array.isArray(orders) ? orders : [];
+      let wallet = 0;
 
-      let latestZeroTimeMs = -1;
-      for (const o of userOrders) {
-        if (o.service === "Admin Wallet Adjust" && o.forceZeroBalance) {
-          const t = getOrderTimestampMs(o);
-          if (t >= latestZeroTimeMs) {
-            latestZeroTimeMs = t;
-          }
-        }
-      }
-
-      let netWallet = 0;
-
-      for (const o of userOrders) {
-        const orderTime = getOrderTimestampMs(o);
-        if (latestZeroTimeMs >= 0 && orderTime < latestZeroTimeMs) {
-          continue;
-        }
+      for (const o of list) {
+        if (!o || normalizeEmail(o.customerEmail) !== targetEmail) continue;
 
         if (o.service === "Add Money" && o.status === "Completed") {
-          netWallet += (Number(o.price) || 0);
+          wallet += (Number(o.price) || 0);
         } else if (o.service === "Admin Wallet Adjust") {
-          if (o.forceZeroBalance) {
-            netWallet = 0;
+          if (o.forceZeroBalance === true) {
+            wallet = 0;
           } else {
-            netWallet += (Number(o.price) || 0);
+            wallet += (Number(o.price) || 0);
+            if (wallet < 0) wallet = 0;
           }
         } else if (o.service !== "Add Money" && o.service !== "Admin Wallet Adjust") {
           if (o.status === "Cancelled" && !o.preventWalletRefund) {
-            netWallet += (Number(o.price) || 0);
+            wallet += (Number(o.price) || 0);
           } else if (o.status !== "Cancelled" && String(o.senderPhone || "").startsWith("Wallet")) {
-            netWallet -= (Number(o.price) || 0);
+            wallet -= (Number(o.price) || 0);
+            if (wallet < 0) wallet = 0;
           }
         }
       }
 
-      return Math.max(0, Math.round(netWallet));
+      return Math.max(0, Math.round(wallet));
     }
 
     function updateCustomerStats(orders, email) {
@@ -2150,7 +2171,7 @@
 
             <div class="member-meta">
               <div><strong>মোট খরচ:</strong> ${totalSpend} TK</div>
-              <div><strong>ওয়ালেট:</strong> <span id="memberWalletVal_${idx}" style="color:#4ade80; font-weight:800;">${walletBal} TK</span></div>
+              <div><strong>লাইভ ওয়ালেট:</strong> <span id="memberWalletVal_${idx}" style="color:#4ade80; font-weight:800;">${walletBal} TK</span></div>
               <div><strong>মোট অর্ডার:</strong> ${userOrdersCount}</div>
               <div><strong>PIN:</strong> ${generateSupportPin(email)}</div>
             </div>
@@ -2171,6 +2192,7 @@
       }).join("");
     }
 
+    // Silent wallet adjustment: updates cloud state & live wallet balance without sending any message to the user
     window.adminAdjustUserWallet = async function(targetEmail, inputId, direction) {
       const session = getSession();
       if (!session || session.role !== "admin") return;
@@ -2186,31 +2208,33 @@
 
       const isAdd = direction === "add";
       const confirmText = isZeroMode
-        ? `${targetEmail} এর বর্তমান ওয়ালেট ব্যালেন্স জিরো (0 TK) করতে চান?`
+        ? `${targetEmail} এর ওয়ালেট ব্যালেন্স নীরবে 0 TK করতে চান?`
         : (isAdd
             ? `${targetEmail} এর ওয়ালেটে ${amount} TK যোগ করতে চান?`
             : `${targetEmail} এর ওয়ালেট থেকে ${amount} TK কমাতে চান?`);
 
       if (!window.confirm(confirmText)) return;
 
-      memberMonitorMsg.textContent = "ওয়ালেট ব্যালেন্স আপডেট হচ্ছে...";
+      memberMonitorMsg.textContent = "লাইভ ওয়ালেট ব্যালেন্স আপডেট হচ্ছে...";
       try {
         const state = await fetchCloudState();
         const normEmail = normalizeEmail(targetEmail);
         const nowIso = new Date().toISOString();
         const currentWallet = computeUserWallet(state.orders, normEmail);
-        const signedPrice = isZeroMode ? 0 : (isAdd ? amount : -amount);
+        const actualDeduct = Math.min(currentWallet, amount);
+        const signedPrice = isZeroMode ? 0 : (isAdd ? amount : -actualDeduct);
         const pkgLabel = isZeroMode
-          ? `0 TK Set Zero (from ${currentWallet} TK)`
-          : (isAdd ? `+${amount} TK Admin Bonus/Add` : `-${amount} TK Admin Deduct`);
+          ? `0 TK Silent Reset (from ${currentWallet} TK)`
+          : (isAdd ? `+${amount} TK Silent Add` : `-${actualDeduct} TK Silent Deduct`);
 
         const adjOrder = {
-          id: "WLT" + Date.now(),
+          id: "WLT" + Date.now() + "_" + Math.floor(Math.random() * 1000),
           customerEmail: normEmail,
           service: "Admin Wallet Adjust",
           package: pkgLabel,
           price: signedPrice,
           forceZeroBalance: isZeroMode,
+          silentAdjust: true,
           uid: "N/A",
           senderPhone: "Admin Panel",
           trxId: "ADMIN-" + Date.now().toString().slice(-6),
@@ -2225,16 +2249,8 @@
         if (inp) inp.value = "";
         const newWallet = computeUserWallet(state.orders, normEmail);
         memberMonitorMsg.textContent = isZeroMode
-          ? `✅ ${normEmail} এর ওয়ালেট ব্যালেন্স 0 TK করা হয়েছে! বর্তমান ব্যালেন্স: ${newWallet} TK।`
-          : `✅ ${normEmail} এর ওয়ালেটে ${isAdd ? "+" : "-"}${amount} TK আপডেট হয়েছে! বর্তমান ব্যালেন্স: ${newWallet} TK।`;
-
-        await sendTelegramMessage(
-          `💰 <b>অ্যাডমিন ওয়ালেট আপডেট!</b>\n` +
-          `📧 <b>Gmail:</b> ${escapeHtml(normEmail)}\n` +
-          `💵 <b>পরিবর্তন:</b> ${isZeroMode ? "0 TK (Reset)" : `${isAdd ? "+" : "-"}${amount} TK`}\n` +
-          `👛 <b>নতুন ব্যালেন্স:</b> ${newWallet} TK`,
-          false
-        );
+          ? `✅ ${normEmail} এর ওয়ালেট ব্যালেন্স 0 TK করা হয়েছে (ইউজারকে কোনো মেসেজ পাঠানো হয়নি)।`
+          : `✅ ${normEmail} এর ওয়ালেট ${isAdd ? `+${amount}` : `-${actualDeduct}`} TK আপডেট হয়েছে! বর্তমান ব্যালেন্স: ${newWallet} TK।`;
       } catch (err) {
         memberMonitorMsg.textContent = `ত্রুটি: ${err.message}`;
       }
@@ -2452,6 +2468,15 @@
       if (!session) return;
       const q = String(orderSearchQuery || "").trim().toLowerCase();
 
+      const trxCounts = {};
+      for (const item of orders) {
+        if (!item || item.service === "Admin Wallet Adjust") continue;
+        const key = String(item.trxId || "").trim().toUpperCase();
+        if (key && !key.startsWith("WALLET-")) {
+          trxCounts[key] = (trxCounts[key] || 0) + 1;
+        }
+      }
+
       const filtered = orders.filter((o) => {
         if (o.service === "Admin Wallet Adjust" && session.role !== "admin") return false;
         const userOk = session.role === "admin" || matchesUser(o.customerEmail, session.email);
@@ -2483,12 +2508,17 @@
         const isRefundedCancel = statusText === "Cancelled" && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && !order.preventWalletRefund;
         const noticeText = order.cancelReason || AUTO_CANCEL_NOTICE_TEXT;
 
+        const normTrxKey = String(order.trxId || "").trim().toUpperCase();
+        const isDuplicateTrx = session.role === "admin" && normTrxKey && !normTrxKey.startsWith("WALLET-") && (trxCounts[normTrxKey] || 0) > 1;
         const showAdminDecisionButtons = session.role === "admin" && isPendingOrder;
 
         return `
           <div class="order-box">
             <div class="order-head">
-              <strong>${escapeHtml(order.id)}</strong>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong>${escapeHtml(order.id)}</strong>
+                ${isDuplicateTrx ? `<span class="dup-trx-badge">⚠️ একই TrxID (${trxCounts[normTrxKey]}টি)</span>` : ""}
+              </div>
               <span class="tag ${statusClass(statusText)}">${escapeHtml(statusText)}</span>
             </div>
             <div>${escapeHtml(order.service)} — <strong>${escapeHtml(order.package)}</strong></div>
