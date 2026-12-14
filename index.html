@@ -37,7 +37,8 @@
       --surface-2: #18223d;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.16);
+      --border: rgba(148, 163, 184, 0.22);
+      --border-glow: rgba(56, 189, 248, 0.35);
       --primary: #3b82f6;
       --primary-hover: #2563eb;
       --accent: #06b6d4;
@@ -138,7 +139,7 @@
       z-index: 30;
       backdrop-filter: blur(14px);
       background: linear-gradient(180deg, rgba(11, 16, 32, 0.95) 0%, rgba(18, 26, 47, 0.9) 100%);
-      border-bottom: 1px solid rgba(59, 130, 246, 0.28);
+      border-bottom: 1px solid rgba(59, 130, 246, 0.35);
       padding: 10px 16px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
@@ -168,7 +169,7 @@
       font-weight: 900;
       font-size: 16px;
       color: #fff;
-      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
       box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
       overflow: hidden;
       flex-shrink: 0;
@@ -204,7 +205,7 @@
 
     .mini-wallet {
       background: rgba(34, 197, 94, 0.15);
-      border: 1px solid rgba(34, 197, 94, 0.4);
+      border: 1px solid rgba(34, 197, 94, 0.45);
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 13px;
@@ -248,7 +249,7 @@
 
     .policy-strip {
       background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 12px;
       padding: 10px 14px;
       margin-bottom: 12px;
@@ -261,7 +262,7 @@
 
     .live-notice-banner {
       background: linear-gradient(90deg, rgba(59, 130, 246, 0.18), rgba(6, 182, 212, 0.18));
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 12px;
       padding: 10px 14px;
       margin-bottom: 14px;
@@ -275,7 +276,7 @@
 
     .special-offer-box {
       background: linear-gradient(135deg, rgba(237, 20, 91, 0.16), rgba(59, 130, 246, 0.16));
-      border: 1px solid rgba(237, 20, 91, 0.4);
+      border: 1px solid rgba(237, 20, 91, 0.45);
       border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 14px;
@@ -356,7 +357,8 @@
     }
 
     .q-social-card:hover {
-      border-color: var(--primary);
+      border-color: var(--accent);
+      box-shadow: 0 0 14px rgba(6, 182, 212, 0.22);
       transform: translateY(-2px);
     }
 
@@ -396,7 +398,7 @@
       border-radius: var(--radius);
       padding: 20px;
       margin-bottom: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .panel-head {
@@ -418,6 +420,86 @@
       margin: 4px 0 0;
       font-size: 13px;
       color: var(--muted);
+    }
+
+    /* Lucky Spin Card Styling */
+    .spin-banner-card {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(6, 182, 212, 0.16));
+      border: 1.5px solid rgba(168, 85, 247, 0.45);
+      border-radius: 15px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.14);
+    }
+
+    .spin-wheel-wrap {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      margin: 16px auto;
+    }
+
+    .spin-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 22px solid #facc15;
+      z-index: 5;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+    }
+
+    .spin-wheel-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 5px solid #38bdf8;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35), inset 0 0 14px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+      transition: transform 4.2s cubic-bezier(0.15, 0.85, 0.25, 1);
+    }
+
+    .spin-center-cap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 3px solid #facc15;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      z-index: 4;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .discount-active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 6px;
     }
 
     .acc-hero {
@@ -557,7 +639,7 @@
 
     .wallet-card {
       background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 1px solid rgba(59, 130, 246, 0.3);
+      border: 1px solid rgba(59, 130, 246, 0.35);
       border-radius: 16px;
       padding: 18px;
       text-align: center;
@@ -605,7 +687,7 @@
       padding: 8px;
       margin-bottom: 16px;
       background: var(--surface-2);
-      border: 1px solid rgba(59, 130, 246, 0.3);
+      border: 1px solid rgba(59, 130, 246, 0.35);
       border-radius: 14px;
       scrollbar-width: thin;
     }
@@ -642,27 +724,34 @@
     .service-boxes {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .service-boxes {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .srv-card {
       background: var(--surface-2);
       border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 15px 12px;
+      padding: 14px 10px;
       cursor: pointer;
       transition: 0.16s ease;
       text-align: center;
     }
 
     .srv-card:hover {
-      border-color: rgba(59, 130, 246, 0.55);
+      border-color: var(--border-glow);
+      box-shadow: 0 4px 14px rgba(6, 182, 212, 0.15);
     }
 
     .srv-card.active {
       border-color: var(--primary);
-      background: rgba(59, 130, 246, 0.14);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+      background: rgba(59, 130, 246, 0.15);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2), 0 6px 16px rgba(59, 130, 246, 0.25);
     }
 
     .srv-name {
@@ -671,7 +760,7 @@
     }
 
     .srv-hint {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
       margin-top: 3px;
     }
@@ -702,14 +791,15 @@
     }
 
     .pkg-card:hover:not(.soldout) {
-      border-color: rgba(59, 130, 246, 0.55);
+      border-color: var(--border-glow);
+      box-shadow: 0 4px 14px rgba(6, 182, 212, 0.15);
       transform: translateY(-1px);
     }
 
     .pkg-card.active {
       border-color: var(--primary);
-      background: rgba(59, 130, 246, 0.15);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+      background: rgba(59, 130, 246, 0.16);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22), 0 6px 16px rgba(59, 130, 246, 0.25);
     }
 
     .pkg-card.soldout {
@@ -750,6 +840,7 @@
     input:focus, textarea:focus, select:focus {
       outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
     }
 
     textarea {
@@ -1418,6 +1509,16 @@
         </div>
       </div>
 
+      <!-- Lucky Spin Banner -->
+      <div class="spin-banner-card">
+        <div>
+          <strong style="font-size:15px; color:#e9d5ff; display:block;">🎡 লাকি স্পিন অফার!</strong>
+          <span id="spinBannerStatusText" style="font-size:12px; color:#cbd5e1;">স্পিন করে জিতে নিন ৫ টাকা ডিসকাউন্ট ও স্পেশাল রিওয়ার্ড!</span>
+          <div id="activeSpinDiscountBadge" class="discount-active-pill hidden">🎁 অ্যাক্টিভ ডিসকাউন্ট: <span id="activeSpinDiscountVal">0</span> TK ছাড়</div>
+        </div>
+        <button type="button" class="btn-ok btn-mini" style="background:linear-gradient(135deg,#9333ea,#06b6d4);" onclick="openSpinWheelModal()">🎡 স্পিন করুন</button>
+      </div>
+
       <div class="flash-sale-bar">
         <div class="flash-sale-meta">
           <strong>⚡ ফ্ল্যাশ সেল ও স্টক কাউন্টডাউন</strong>
@@ -1440,6 +1541,10 @@
             <div class="srv-name">Free Fire Auto Likes</div>
             <div class="srv-hint">ইন-গেম প্রোফাইল লাইক</div>
           </div>
+          <div class="srv-card" data-service="Glory Bot">
+            <div class="srv-name">Glory Bot</div>
+            <div class="srv-hint">ক্লাসিক ও প্রিমিয়াম বট</div>
+          </div>
         </div>
         <input type="hidden" id="serviceType" value="UID TopUp" />
 
@@ -1447,7 +1552,7 @@
         <div id="packageGrid" class="pkg-boxes"></div>
         <input type="hidden" id="packageName" value="" data-price="0" />
 
-        <label for="playerUid" class="field-label">ইন-গেম UID কোড</label>
+        <label for="playerUid" id="uidFieldLabel" class="field-label">ইন-গেম UID কোড</label>
         <input type="text" id="playerUid" placeholder="যেমন: 6817246793" required />
 
         <button type="submit">পেমেন্টে যান</button>
@@ -1459,6 +1564,7 @@
       <div id="adminSubTabsBar" class="admin-sub-tabs hidden" role="tablist" aria-label="Admin Sections">
         <button type="button" class="admin-tab-btn active" data-admintab="orders">📋 অর্ডারসমূহ</button>
         <button type="button" class="admin-tab-btn" data-admintab="packages">💎 প্যাকেজ ও দাম</button>
+        <button type="button" class="admin-tab-btn" data-admintab="spin">🎡 স্পিন ম্যানেজার</button>
         <button type="button" class="admin-tab-btn" data-admintab="store">🎨 স্টোর কাস্টমাইজ</button>
         <button type="button" class="admin-tab-btn" data-admintab="payment">💳 পেমেন্ট নম্বর</button>
         <button type="button" class="admin-tab-btn" data-admintab="members">👥 সদস্য মনিটর</button>
@@ -1470,11 +1576,12 @@
 
         <form id="addPackageForm" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
           <div class="price-edit-row" style="flex-wrap:wrap;">
-            <select id="newPkgType" style="width:auto; min-width:120px; padding:8px 10px; font-size:12px;">
+            <select id="newPkgType" style="width:auto; min-width:130px; padding:8px 10px; font-size:12px;">
               <option value="uid">UID TopUp</option>
               <option value="likes">Auto Likes</option>
+              <option value="glory">Glory Bot</option>
             </select>
-            <input type="text" id="newPkgLabel" placeholder="প্যাকেজের নাম (যেমন: 💎 500 ডায়মন্ড)" required />
+            <input type="text" id="newPkgLabel" placeholder="প্যাকেজের নাম (যেমন: 🤖 Classic Bot)" required />
             <input type="number" id="newPkgPrice" placeholder="টাকা" min="1" required />
             <button type="submit" class="btn-mini btn-ok">+ যোগ করুন</button>
           </div>
@@ -1485,6 +1592,27 @@
           <button type="submit" class="btn-ok">সব প্যাকেজ ও দাম আপডেট করুন</button>
         </form>
         <div id="priceSaveMsg" class="msg-line"></div>
+      </div>
+
+      <!-- Admin Spin Wheel Prize Manager -->
+      <div id="adminSpinManager" class="admin-box hidden">
+        <h3>🎡 লাকি স্পিন প্যাকেজ ও প্রাইজ ম্যানেজ করুন</h3>
+        <p class="panel-sub">স্পিন হুইলে যে স্পেশাল আইটেমগুলো দেখাবে সেগুলো এখানে লিখুন। <strong>৫ টাকা ডিসকাউন্ট (5 TK)</strong> বেশিরভাগ সময় কাস্টমাররা জিতবে।</p>
+
+        <form id="addSpinPrizeForm" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+          <div class="price-edit-row" style="flex-wrap:wrap;">
+            <input type="text" id="newSpinLabel" placeholder="স্পিন আইটেম নাম (যেমন: 🎁 ৫ টাকা ডিসকাউন্ট)" required />
+            <input type="number" id="newSpinDiscount" placeholder="ছাড় (টাকা)" min="0" value="5" required />
+            <input type="number" id="newSpinWeight" placeholder="সম্ভাবনা (১-১০০)" min="1" max="100" value="10" required />
+            <button type="submit" class="btn-mini btn-ok">+ স্পিন আইটেম যোগ</button>
+          </div>
+        </form>
+
+        <form id="spinManagerForm">
+          <div id="spinEditorGrid" class="price-edit-grid"></div>
+          <button type="submit" class="btn-ok">সব স্পিন আইটেম সেভ করুন</button>
+        </form>
+        <div id="spinSaveMsg" class="msg-line"></div>
       </div>
 
       <div id="adminStoreCustomizer" class="admin-box hidden">
@@ -1505,7 +1633,7 @@
           <label for="adminTgSupportUrl" class="field-label">Telegram Support লিঙ্ক</label>
           <input type="text" id="adminTgSupportUrl" placeholder="https://t.me/..." required />
 
-          <label for="adminTgGroupUrl" class="field-label">Telegram Join Group লিঙ্ক</label>
+          <label for="adminTgGroupUrl" class="field-label">Telegram Join Group লিঙ্ক (স্পিনের জন্য বাধ্যতামূলক)</label>
           <input type="text" id="adminTgGroupUrl" placeholder="https://t.me/..." required />
 
           <label for="adminFbPageUrl" class="field-label">Facebook Page লিঙ্ক</label>
@@ -1647,6 +1775,7 @@
 
     const SESSION_KEY = "as_ff_topup_session_v14";
     const LOCAL_FALLBACK_KEY = "as_ff_topup_local_cache_v14";
+    const SPIN_STATE_KEY = "as_ff_spin_user_state_v1";
 
     const PROCESSING_DURATION_MS = 5000;
     const ORDER_TIMEOUT_DURATION_MS = 180000;
@@ -1695,7 +1824,18 @@
       { id: "pMonthly", type: "uid", label: "Monthly", price: 780, soldout: false },
       { id: "pUnipin", type: "uid", label: "❌ ২০০০ Unipin", price: 1690, soldout: true },
       { id: "l200", type: "likes", label: "🔥 200 লাইক", price: 15, soldout: false },
-      { id: "l220", type: "likes", label: "🔥 220 লাইক", price: 15, soldout: false }
+      { id: "l220", type: "likes", label: "🔥 220 লাইক", price: 15, soldout: false },
+      { id: "gbClassic", type: "glory", label: "🤖 Classic (১টি বেসিক + ৪টি বট)", price: 135, soldout: false },
+      { id: "gbPremium", type: "glory", label: "👑 Premium (২টি বেসিক + ৮টি বট)", price: 260, soldout: false }
+    ];
+
+    const DEFAULT_SPIN_ITEMS = [
+      { id: "sp5tk", label: "🎁 ৫ টাকা ডিসকাউন্ট", discount: 5, weight: 82, color: "#22c55e" },
+      { id: "sp10tk", label: "🔥 ১০ টাকা ডিসকাউন্ট", discount: 10, weight: 8, color: "#3b82f6" },
+      { id: "sp25dm", label: "💎 ২৫ ডায়মন্ড বোনাস", discount: 22, weight: 3, color: "#a855f7" },
+      { id: "sp100lk", label: "👍 ১০০ ফ্রি লাইক", discount: 10, weight: 4, color: "#06b6d4" },
+      { id: "sp15tk", label: "⚡ ১৫ টাকা ডিসকাউন্ট", discount: 15, weight: 2, color: "#f59e0b" },
+      { id: "spWeekly", label: "👑 স্পেশাল বোনাস", discount: 25, weight: 1, color: "#ed145b" }
     ];
 
     let activeTab = "order";
@@ -1706,13 +1846,17 @@
     let activeOrderFilter = "All";
     let orderSearchQuery = "";
     let memberSearchQuery = "";
+    let isSpinningWheel = false;
+    let currentWheelRotation = 0;
+
     let cachedState = {
       orders: [],
       users: [],
       tickets: [],
       paymentConfig: { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
       storeConfig: { ...DEFAULT_STORE_CONFIG },
-      packages: DEFAULT_PACKAGES
+      packages: DEFAULT_PACKAGES,
+      spinItems: DEFAULT_SPIN_ITEMS
     };
     let countdownInterval = null;
     let processingTimeout = null;
@@ -1740,6 +1884,12 @@
     const priceManagerForm = document.getElementById("priceManagerForm");
     const priceEditorGrid = document.getElementById("priceEditorGrid");
     const priceSaveMsg = document.getElementById("priceSaveMsg");
+
+    const adminSpinManager = document.getElementById("adminSpinManager");
+    const addSpinPrizeForm = document.getElementById("addSpinPrizeForm");
+    const spinManagerForm = document.getElementById("spinManagerForm");
+    const spinEditorGrid = document.getElementById("spinEditorGrid");
+    const spinSaveMsg = document.getElementById("spinSaveMsg");
 
     const adminStoreCustomizer = document.getElementById("adminStoreCustomizer");
     const storeCustomizeForm = document.getElementById("storeCustomizeForm");
@@ -1795,6 +1945,8 @@
     const serviceTypeInput = document.getElementById("serviceType");
     const packageNameInput = document.getElementById("packageName");
     const packageGrid = document.getElementById("packageGrid");
+    const uidFieldLabel = document.getElementById("uidFieldLabel");
+    const playerUidInput = document.getElementById("playerUid");
     const formStatus = document.getElementById("formStatus");
     const supportForm = document.getElementById("supportForm");
     const supportStatus = document.getElementById("supportStatus");
@@ -1816,6 +1968,17 @@
       runtimeAlertBox.textContent = msg;
     }
 
+    function ensureDefaultPackagesPresent(list) {
+      const base = Array.isArray(list) && list.length ? [...list] : [...DEFAULT_PACKAGES];
+      const existingIds = new Set(base.map((p) => p.id));
+      for (const defPkg of DEFAULT_PACKAGES) {
+        if (defPkg.type === "glory" && !existingIds.has(defPkg.id)) {
+          base.push({ ...defPkg });
+        }
+      }
+      return base;
+    }
+
     function saveLocalBackup(stateObj) {
       try {
         localStorage.setItem(LOCAL_FALLBACK_KEY, JSON.stringify(stateObj));
@@ -1832,7 +1995,8 @@
             tickets: Array.isArray(raw.tickets) ? raw.tickets : [],
             paymentConfig: raw.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
             storeConfig: { ...DEFAULT_STORE_CONFIG, ...(raw.storeConfig || {}) },
-            packages: Array.isArray(raw.packages) && raw.packages.length ? raw.packages : DEFAULT_PACKAGES
+            packages: ensureDefaultPackagesPresent(raw.packages),
+            spinItems: Array.isArray(raw.spinItems) && raw.spinItems.length ? raw.spinItems : DEFAULT_SPIN_ITEMS
           };
         }
       } catch {}
@@ -1880,6 +2044,201 @@
       applySessionUI();
     }
 
+    /* User Spin State Helpers */
+    function getAllSpinUserStates() {
+      try {
+        return JSON.parse(localStorage.getItem(SPIN_STATE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function getUserSpinData(email) {
+      const norm = normalizeEmail(email);
+      if (!norm) return { joinedTelegram: false, activeDiscount: 0, lastPrizeLabel: "", spinCount: 0 };
+      const all = getAllSpinUserStates();
+      return all[norm] || { joinedTelegram: false, activeDiscount: 0, lastPrizeLabel: "", spinCount: 0 };
+    }
+
+    function saveUserSpinData(email, dataObj) {
+      const norm = normalizeEmail(email);
+      if (!norm) return;
+      const all = getAllSpinUserStates();
+      all[norm] = { ...getUserSpinData(norm), ...dataObj };
+      try {
+        localStorage.setItem(SPIN_STATE_KEY, JSON.stringify(all));
+      } catch {}
+      updateSpinBannerUI();
+    }
+
+    function updateSpinBannerUI() {
+      const session = getSession();
+      const badge = document.getElementById("activeSpinDiscountBadge");
+      const valEl = document.getElementById("activeSpinDiscountVal");
+      const statusText = document.getElementById("spinBannerStatusText");
+      if (!badge || !valEl || !statusText) return;
+
+      if (!session || session.role !== "customer") {
+        badge.classList.add("hidden");
+        statusText.textContent = "স্পিন করে জিতে নিন ৫ টাকা ডিসকাউন্ট ও স্পেশাল রিওয়ার্ড!";
+        return;
+      }
+
+      const spData = getUserSpinData(session.email);
+      if (Number(spData.activeDiscount) > 0) {
+        badge.classList.remove("hidden");
+        valEl.textContent = Number(spData.activeDiscount);
+        statusText.textContent = `অভিনন্দন! আপনার পরবর্তী অর্ডারে ${Number(spData.activeDiscount)} TK ডিসকাউন্ট যুক্ত হবে।`;
+      } else {
+        badge.classList.add("hidden");
+        statusText.textContent = "স্পিন করে জিতে নিন ৫ টাকা ডিসকাউন্ট ও স্পেশাল রিওয়ার্ড!";
+      }
+    }
+
+    function getActiveSpinItems() {
+      return Array.isArray(cachedState.spinItems) && cachedState.spinItems.length
+        ? cachedState.spinItems
+        : DEFAULT_SPIN_ITEMS;
+    }
+
+    function pickWeightedSpinPrize(items) {
+      const list = items && items.length ? items : DEFAULT_SPIN_ITEMS;
+      const totalWeight = list.reduce((acc, it) => acc + Math.max(1, Number(it.weight) || 1), 0);
+      let roll = Math.random() * totalWeight;
+      for (let i = 0; i < list.length; i++) {
+        roll -= Math.max(1, Number(list[i].weight) || 1);
+        if (roll <= 0) return { item: list[i], index: i };
+      }
+      return { item: list[0], index: 0 };
+    }
+
+    window.markTelegramJoinedForSpin = function() {
+      const session = getSession();
+      if (!session || session.role !== "customer") return;
+      saveUserSpinData(session.email, { joinedTelegram: true });
+      const gateBox = document.getElementById("spinTelegramGate");
+      const wheelControls = document.getElementById("spinWheelControls");
+      if (gateBox) gateBox.classList.add("hidden");
+      if (wheelControls) wheelControls.classList.remove("hidden");
+    };
+
+    window.openSpinWheelModal = function() {
+      const session = getSession();
+      if (!session || session.role !== "customer") {
+        alert("স্পিন করতে আগে আপনার Gmail দিয়ে সাইন ইন করুন।");
+        return;
+      }
+
+      const cfg = getActiveStoreConfig();
+      const tgGrpUrl = safeUrl(cfg.tgGroupUrl, DEFAULT_STORE_CONFIG.tgGroupUrl);
+      const spData = getUserSpinData(session.email);
+      const items = getActiveSpinItems();
+      const sliceDeg = 360 / items.length;
+      const colors = ["#22c55e", "#3b82f6", "#a855f7", "#06b6d4", "#f59e0b", "#ed145b", "#10b981", "#6366f1"];
+      const gradientStops = items.map((it, idx) => {
+        const c = it.color || colors[idx % colors.length];
+        const start = (idx * sliceDeg).toFixed(2);
+        const end = ((idx + 1) * sliceDeg).toFixed(2);
+        return `${c} ${start}deg ${end}deg`;
+      }).join(", ");
+
+      modalContainer.classList.remove("hidden");
+      modalContainer.innerHTML = `
+        <div class="modal-sheet" style="text-align:center;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h2 style="margin:0; font-size:19px;">🎡 লাকি স্পিন হুইল</h2>
+            <button type="button" class="btn-ghost btn-mini" onclick="closeModal()">✕</button>
+          </div>
+
+          <div id="spinTelegramGate" class="${spData.joinedTelegram ? "hidden" : ""}" style="background:rgba(6,182,212,0.12); border:1px solid rgba(6,182,212,0.4); border-radius:14px; padding:16px; margin:12px 0;">
+            <div style="font-size:32px; margin-bottom:6px;">✈️</div>
+            <strong style="font-size:15px; color:#67e8f9; display:block; margin-bottom:6px;">স্পিন করতে টেলিগ্রাম গ্রুপে জয়েন হন!</strong>
+            <p class="panel-sub" style="margin-bottom:12px;">আমাদের অফিসিয়াল টেলিগ্রাম গ্রুপে জয়েন হওয়ার পর নিচের কনফার্ম বাটনে ক্লিক করে স্পিন করুন।</p>
+            <div class="action-pair" style="justify-content:center;">
+              <a href="${escapeHtml(tgGrpUrl)}" target="_blank" rel="noopener noreferrer" onclick="markTelegramJoinedForSpin()" style="text-decoration:none; background:#0088cc; color:#fff; padding:9px 14px; border-radius:10px; font-weight:800; font-size:13px;">✈️ টেলিগ্রাম গ্রুপে জয়েন হন</a>
+              <button type="button" class="btn-ok btn-mini" onclick="markTelegramJoinedForSpin()">✓ জয়েন করেছি, স্পিন খুলুন</button>
+            </div>
+          </div>
+
+          <div id="spinWheelControls" class="${spData.joinedTelegram ? "" : "hidden"}">
+            <p class="panel-sub">নিচের স্পিন বাটনে ক্লিক করে আপনার ডিসকাউন্ট জিতে নিন!</p>
+            <div class="spin-wheel-wrap">
+              <div class="spin-pointer"></div>
+              <div id="luckyWheelDisc" class="spin-wheel-disc" style="background: conic-gradient(${gradientStops}); transform: rotate(${currentWheelRotation}deg);">
+                <div class="spin-center-cap">SPIN</div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:10px 0;">
+              ${items.map((it, idx) => `
+                <span style="font-size:11px; padding:3px 8px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid ${it.color || colors[idx % colors.length]}; color:#e2e8f0;">
+                  ${escapeHtml(it.label)}
+                </span>
+              `).join("")}
+            </div>
+
+            <div id="spinResultMessage" class="msg-line" style="font-size:14px; color:#4ade80; min-height:24px;">
+              ${spData.activeDiscount > 0 ? `বর্তমানে আপনার ${spData.activeDiscount} TK ডিসকাউন্ট অ্যাক্টিভ আছে!` : ""}
+            </div>
+
+            <button type="button" id="startSpinBtn" class="btn-ok" style="background:linear-gradient(135deg,#9333ea,#3b82f6);" onclick="triggerSpinWheelAction()">🎡 এখনই স্পিন করুন</button>
+          </div>
+        </div>
+      `;
+    };
+
+    window.triggerSpinWheelAction = function() {
+      if (isSpinningWheel) return;
+      const session = getSession();
+      if (!session || session.role !== "customer") return;
+
+      const spData = getUserSpinData(session.email);
+      if (!spData.joinedTelegram) {
+        alert("আগে টেলিগ্রাম গ্রুপে জয়েন হন!");
+        return;
+      }
+
+      const items = getActiveSpinItems();
+      const { item: wonItem, index: wonIndex } = pickWeightedSpinPrize(items);
+      const sliceDeg = 360 / items.length;
+      const targetCenterAngle = wonIndex * sliceDeg + sliceDeg / 2;
+      const extraSpins = 360 * (5 + Math.floor(Math.random() * 3));
+      const nextAngle = currentWheelRotation + extraSpins + (360 - targetCenterAngle - (currentWheelRotation % 360));
+      currentWheelRotation = nextAngle;
+
+      isSpinningWheel = true;
+      const btn = document.getElementById("startSpinBtn");
+      const disc = document.getElementById("luckyWheelDisc");
+      const resEl = document.getElementById("spinResultMessage");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "স্পিন ঘুরছে...";
+      }
+      if (resEl) resEl.textContent = "ভাগ্য যাচাই হচ্ছে...";
+      if (disc) {
+        disc.style.transform = `rotate(${currentWheelRotation}deg)`;
+      }
+
+      setTimeout(() => {
+        isSpinningWheel = false;
+        const discountVal = Math.max(0, Number(wonItem.discount) || 5);
+        saveUserSpinData(session.email, {
+          joinedTelegram: true,
+          activeDiscount: discountVal,
+          lastPrizeLabel: wonItem.label,
+          spinCount: (spData.spinCount || 0) + 1
+        });
+        if (resEl) {
+          resEl.innerHTML = `🎉 অভিনন্দন! আপনি পেয়েছেন: <strong>${escapeHtml(wonItem.label)}</strong> (${discountVal} TK ছাড় পরবর্তী অর্ডারে প্রযোজ্য হবে)`;
+        }
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "✓ অর্ডারে ডিসকাউন্ট ব্যবহার করুন";
+          btn.onclick = function() { closeModal(); };
+        }
+      }, 4300);
+    };
+
     function syncNavActive() {
       navButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === activeTab));
     }
@@ -1895,6 +2254,7 @@
 
       adminOrdersSection.classList.toggle("hidden", activeAdminTab !== "orders");
       adminPriceManager.classList.toggle("hidden", activeAdminTab !== "packages");
+      adminSpinManager.classList.toggle("hidden", activeAdminTab !== "spin");
       adminStoreCustomizer.classList.toggle("hidden", activeAdminTab !== "store");
       adminPaymentSettings.classList.toggle("hidden", activeAdminTab !== "payment");
       adminMemberMonitor.classList.toggle("hidden", activeAdminTab !== "members");
@@ -1903,6 +2263,7 @@
         const targetMap = {
           orders: adminOrdersSection,
           packages: adminPriceManager,
+          spin: adminSpinManager,
           store: adminStoreCustomizer,
           payment: adminPaymentSettings,
           members: adminMemberMonitor
@@ -1960,7 +2321,7 @@
         uidInput.scrollIntoView({ behavior: "smooth", block: "center" });
         setTimeout(() => uidInput.focus(), 250);
       }
-      formStatus.textContent = `⚡ ফ্ল্যাশ সিলেক্ট: ${targetCard.dataset.value} — এখন UID বসিয়ে অর্ডার করুন!`;
+      formStatus.textContent = `⚡ ফ্ল্যাশ সিলেক্ট: ${targetCard.dataset.value} — এখন UID/তথ্য বসিয়ে অর্ডার করুন!`;
     };
 
     function getRemainingOrderSeconds(createdAt) {
@@ -2174,7 +2535,6 @@
       }
 
       let wallet = 0;
-      const startIndex = lastAnchorIdx >= 0 ? lastAnchorIdx : 0;
 
       if (lastAnchorIdx >= 0) {
         const anchor = userItems[lastAnchorIdx];
@@ -2497,15 +2857,26 @@
     }
 
     function getActivePackages() {
-      return Array.isArray(cachedState.packages) && cachedState.packages.length
-        ? cachedState.packages
-        : DEFAULT_PACKAGES;
+      return ensureDefaultPackagesPresent(cachedState.packages);
     }
 
     function renderPackageCards() {
       const pkgs = getActivePackages();
       const currentService = serviceTypeInput.value;
-      const targetType = currentService === "Free Fire Auto Likes" ? "likes" : "uid";
+      let targetType = "uid";
+      if (currentService === "Free Fire Auto Likes") targetType = "likes";
+      else if (currentService === "Glory Bot") targetType = "glory";
+
+      if (uidFieldLabel && playerUidInput) {
+        if (targetType === "glory") {
+          uidFieldLabel.textContent = "গিল্ড আইডি / ইন-গেম UID কোড";
+          playerUidInput.placeholder = "যেমন: Guild ID বা UID লিখুন";
+        } else {
+          uidFieldLabel.textContent = "ইন-গেম UID কোড";
+          playerUidInput.placeholder = "যেমন: 6817246793";
+        }
+      }
+
       const filtered = pkgs.filter((p) => p.type === targetType);
 
       packageGrid.innerHTML = filtered.map((pkg, idx) => {
@@ -2564,6 +2935,41 @@
         </div>
       `).join("");
     }
+
+    function renderSpinEditor() {
+      const items = getActiveSpinItems();
+      spinEditorGrid.innerHTML = items.map((it) => `
+        <div class="price-edit-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <small style="color:var(--muted); font-size:11px;">ছাড়: ${Number(it.discount) || 0} TK • Weight: ${Number(it.weight) || 1}</small>
+            <button type="button" class="btn-mini btn-no" onclick="deleteSpinPrizeItem('${escapeHtml(it.id)}')">✕</button>
+          </div>
+          <div class="price-edit-row" style="flex-wrap:wrap;">
+            <input type="text" data-spin-label-id="${escapeHtml(it.id)}" value="${escapeHtml(it.label)}" required />
+            <input type="number" data-spin-discount-id="${escapeHtml(it.id)}" value="${Number(it.discount) || 0}" min="0" title="ছাড় (টাকা)" required />
+            <input type="number" data-spin-weight-id="${escapeHtml(it.id)}" value="${Number(it.weight) || 1}" min="1" max="100" title="সম্ভাবনা (Weight)" required />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.deleteSpinPrizeItem = async function(spinId) {
+      const session = getSession();
+      if (!session || session.role !== "admin") return;
+      const current = getActiveSpinItems();
+      if (current.length <= 2) {
+        alert("স্পিন হুইলে কমপক্ষে ২টি আইটেম রাখতে হবে।");
+        return;
+      }
+      try {
+        const state = await fetchCloudState();
+        state.spinItems = current.filter((s) => s.id !== spinId);
+        await saveCloudState(state);
+        renderAll(state);
+      } catch (err) {
+        alert(err.message);
+      }
+    };
 
     window.togglePackageStock = async function(pkgId) {
       const session = getSession();
@@ -2757,6 +3163,7 @@
       const session = getSession();
       formStatus.textContent = "";
       supportStatus.textContent = "";
+      updateSpinBannerUI();
 
       if (!session) {
         miniWalletDisplay.classList.add("hidden");
@@ -2770,6 +3177,7 @@
         adminOrdersSection.classList.remove("hidden");
         adminPaymentSettings.classList.add("hidden");
         adminPriceManager.classList.add("hidden");
+        adminSpinManager.classList.add("hidden");
         adminStoreCustomizer.classList.add("hidden");
         adminMemberMonitor.classList.add("hidden");
 
@@ -2799,6 +3207,7 @@
         adminOrdersSection.classList.remove("hidden");
         adminPaymentSettings.classList.add("hidden");
         adminPriceManager.classList.add("hidden");
+        adminSpinManager.classList.add("hidden");
         adminStoreCustomizer.classList.add("hidden");
         adminMemberMonitor.classList.add("hidden");
       } else {
@@ -2818,6 +3227,7 @@
         document.getElementById("panelBkashNum").value = pCfg.bkashNum || DEFAULT_BKASH_NUM;
         document.getElementById("panelRocketNum").value = pCfg.rocketNum || DEFAULT_ROCKET_NUM;
         renderPriceEditor();
+        renderSpinEditor();
         fillAdminStoreForm();
         renderMemberMonitor(cachedState);
       }
@@ -2873,7 +3283,8 @@
         tickets: Array.isArray(record.tickets) ? record.tickets : [],
         paymentConfig: record.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
         storeConfig: { ...DEFAULT_STORE_CONFIG, ...(record.storeConfig || {}) },
-        packages: Array.isArray(record.packages) && record.packages.length ? record.packages : DEFAULT_PACKAGES
+        packages: ensureDefaultPackagesPresent(record.packages),
+        spinItems: Array.isArray(record.spinItems) && record.spinItems.length ? record.spinItems : DEFAULT_SPIN_ITEMS
       };
       saveLocalBackup(normalized);
       return normalized;
@@ -2897,7 +3308,8 @@
         tickets: nextState.tickets || [],
         paymentConfig: nextState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
         storeConfig: { ...DEFAULT_STORE_CONFIG, ...(nextState.storeConfig || {}) },
-        packages: nextState.packages || DEFAULT_PACKAGES
+        packages: ensureDefaultPackagesPresent(nextState.packages),
+        spinItems: Array.isArray(nextState.spinItems) && nextState.spinItems.length ? nextState.spinItems : DEFAULT_SPIN_ITEMS
       };
 
       saveLocalBackup(payloadData);
@@ -3210,6 +3622,13 @@
         cachedState = { ...state };
       }
 
+      if (service !== "Add Money") {
+        const spData = getUserSpinData(session.email);
+        if (Number(spData.activeDiscount) > 0) {
+          saveUserSpinData(session.email, { activeDiscount: 0 });
+        }
+      }
+
       await sendTelegramMessage(
         `🛒 <b>নতুন অর্ডার যোগ হয়েছে!</b>\n` +
         `🆔 <b>ID:</b> <code>${escapeHtml(newOrder.id)}</code>\n` +
@@ -3309,21 +3728,29 @@
 
     function showPaymentStepModal() {
       const session = getSession();
-      const pkgVal = packageNameInput.value;
-      const priceVal = Number(packageNameInput.dataset.price) || 0;
+      const rawPkgVal = packageNameInput.value;
+      const basePriceVal = Number(packageNameInput.dataset.price) || 0;
+      const spData = session && session.role === "customer" ? getUserSpinData(session.email) : { activeDiscount: 0 };
+      const spinDiscount = basePriceVal > 10 ? Math.min(Number(spData.activeDiscount) || 0, basePriceVal - 1) : 0;
+      const finalPriceVal = Math.max(1, basePriceVal - spinDiscount);
+      const pkgVal = spinDiscount > 0
+        ? `${rawPkgVal} (Spin -${spinDiscount} TK = ${finalPriceVal} TK)`
+        : rawPkgVal;
+
       const serviceVal = serviceTypeInput.value;
       const uidVal = document.getElementById("playerUid").value.trim();
       const pCfg = cachedState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM };
       const userWallet = session && session.role === "customer"
         ? computeUserWallet(cachedState.orders, session.email)
         : 0;
-      const canUseWallet = userWallet >= priceVal && priceVal > 0;
+      const canUseWallet = userWallet >= finalPriceVal && finalPriceVal > 0;
 
       modalContainer.classList.remove("hidden");
       modalContainer.innerHTML = `
         <div class="modal-sheet">
-          <h2 style="margin:0 0 6px;">পেমেন্ট করুন — ${escapeHtml(priceVal)} TK</h2>
+          <h2 style="margin:0 0 6px;">পেমেন্ট করুন — ${escapeHtml(finalPriceVal)} TK</h2>
           <p class="panel-sub">${escapeHtml(serviceVal)} • ${escapeHtml(pkgVal)}</p>
+          ${spinDiscount > 0 ? `<div style="margin:6px 0; font-size:12px; color:#4ade80; font-weight:800;">🎁 লাকি স্পিন ডিসকাউন্ট: ${escapeHtml(spinDiscount)} TK ছাড় প্রযোজ্য হয়েছে!</div>` : ""}
 
           ${canUseWallet ? `
             <div class="pay-box" style="border-color:rgba(34,197,94,0.45); background:rgba(34,197,94,0.08);">
@@ -3388,7 +3815,7 @@
           walletBtn.textContent = "ওয়ালেট থেকে প্রসেসিং...";
           try {
             const walletTrx = "WALLET-" + Date.now().toString().slice(-6);
-            await saveOrderImmediately(serviceVal, pkgVal, priceVal, uidVal, "Wallet Balance", walletTrx, true, "wallet_payment");
+            await saveOrderImmediately(serviceVal, pkgVal, finalPriceVal, uidVal, "Wallet Balance", walletTrx, true, "wallet_payment");
             showProcessingScreen();
           } catch (err) {
             alert(err.message);
@@ -3405,7 +3832,7 @@
         const senderPhone = `${selectedMethod}: ${document.getElementById("senderPhone").value.trim()}`;
         const trxId = document.getElementById("modalTrxId").value.trim();
         try {
-          await saveOrderImmediately(serviceVal, pkgVal, priceVal, uidVal, senderPhone, trxId, false, "bkash_rocket_payment");
+          await saveOrderImmediately(serviceVal, pkgVal, finalPriceVal, uidVal, senderPhone, trxId, false, "bkash_rocket_payment");
           showProcessingScreen();
         } catch (err) {
           modalContainer.innerHTML = `
@@ -3514,7 +3941,7 @@
       priceSaveMsg.textContent = "প্যাকেজ ও দাম লাইভ আপডেট হচ্ছে...";
       try {
         const state = await fetchCloudState();
-        const currentPkgs = Array.isArray(state.packages) && state.packages.length ? state.packages : DEFAULT_PACKAGES;
+        const currentPkgs = getActivePackages();
         const priceInputs = priceEditorGrid.querySelectorAll("input[data-pkg-id]");
         const labelInputs = priceEditorGrid.querySelectorAll("input[data-pkg-label-id]");
 
@@ -3539,6 +3966,72 @@
         priceSaveMsg.textContent = "সব প্যাকেজের নাম ও দাম লাইভ আপডেট হয়েছে!";
       } catch (err) {
         priceSaveMsg.textContent = err.message;
+      }
+    });
+
+    addSpinPrizeForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const session = getSession();
+      if (!session || session.role !== "admin") return;
+      const labelVal = document.getElementById("newSpinLabel").value.trim();
+      const discountVal = Math.max(0, Number(document.getElementById("newSpinDiscount").value) || 0);
+      const weightVal = Math.max(1, Number(document.getElementById("newSpinWeight").value) || 5);
+      if (!labelVal) return;
+
+      spinSaveMsg.textContent = "স্পিন আইটেম যুক্ত হচ্ছে...";
+      try {
+        const state = await fetchCloudState();
+        const list = getActiveSpinItems();
+        list.push({
+          id: "sp_" + Date.now(),
+          label: labelVal,
+          discount: discountVal,
+          weight: weightVal
+        });
+        state.spinItems = list;
+        await saveCloudState(state);
+        addSpinPrizeForm.reset();
+        renderAll(state);
+        spinSaveMsg.textContent = "নতুন স্পিন আইটেম সফলভাবে যুক্ত হয়েছে!";
+      } catch (err) {
+        spinSaveMsg.textContent = err.message;
+      }
+    });
+
+    spinManagerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const session = getSession();
+      if (!session || session.role !== "admin") return;
+      spinSaveMsg.textContent = "স্পিন আইটেম সেভ হচ্ছে...";
+      try {
+        const state = await fetchCloudState();
+        const list = getActiveSpinItems();
+        const labelMap = {};
+        const discountMap = {};
+        const weightMap = {};
+
+        spinEditorGrid.querySelectorAll("input[data-spin-label-id]").forEach((inp) => {
+          const val = String(inp.value || "").trim();
+          if (val) labelMap[inp.dataset.spinLabelId] = val;
+        });
+        spinEditorGrid.querySelectorAll("input[data-spin-discount-id]").forEach((inp) => {
+          discountMap[inp.dataset.spinDiscountId] = Math.max(0, Number(inp.value) || 0);
+        });
+        spinEditorGrid.querySelectorAll("input[data-spin-weight-id]").forEach((inp) => {
+          weightMap[inp.dataset.spinWeightId] = Math.max(1, Number(inp.value) || 1);
+        });
+
+        state.spinItems = list.map((s) => ({
+          ...s,
+          label: labelMap[s.id] !== undefined ? labelMap[s.id] : s.label,
+          discount: discountMap[s.id] !== undefined ? discountMap[s.id] : s.discount,
+          weight: weightMap[s.id] !== undefined ? weightMap[s.id] : s.weight
+        }));
+        await saveCloudState(state);
+        renderAll(state);
+        spinSaveMsg.textContent = "সব স্পিন আইটেম লাইভ সেভ হয়েছে!";
+      } catch (err) {
+        spinSaveMsg.textContent = err.message;
       }
     });
 
@@ -3696,6 +4189,7 @@
       cachedState = state;
       applyStoreCustomizationUI();
       renderPackageCards();
+      updateSpinBannerUI();
       const session = getSession();
       if (!session) return;
       if (session.role === "customer") {
@@ -3705,6 +4199,7 @@
         updateCustomerStats(state.orders, session.email);
       } else {
         renderPriceEditor();
+        renderSpinEditor();
         fillAdminStoreForm();
         renderMemberMonitor(state);
       }
