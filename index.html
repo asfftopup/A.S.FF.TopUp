@@ -502,6 +502,42 @@
       margin-top: 6px;
     }
 
+    .spin-tap-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .spin-tap-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .spin-tap-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .spin-tap-card:hover {
+      border-color: var(--accent);
+    }
+
+    .spin-tap-card.pinned-winner {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.12);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+    }
+
     .acc-hero {
       text-align: center;
       padding-bottom: 16px;
@@ -1516,7 +1552,7 @@
           <span id="spinBannerStatusText" style="font-size:12px; color:#cbd5e1;">স্পিন করে জিতে নিন ৫ টাকা ডিসকাউন্ট ও স্পেশাল রিওয়ার্ড!</span>
           <div id="activeSpinDiscountBadge" class="discount-active-pill hidden">🎁 অ্যাক্টিভ ডিসকাউন্ট: <span id="activeSpinDiscountVal">0</span> TK ছাড়</div>
         </div>
-        <button type="button" class="btn-ok btn-mini" style="background:linear-gradient(135deg,#9333ea,#06b6d4);" onclick="openSpinWheelModal()">🎡 স্পিন করুন</button>
+        <button type="button" id="openSpinBannerBtn" class="btn-ok btn-mini" style="background:linear-gradient(135deg,#9333ea,#06b6d4);" onclick="openSpinWheelModal()">🎡 স্পিন করুন</button>
       </div>
 
       <div class="flash-sale-bar">
@@ -1594,23 +1630,44 @@
         <div id="priceSaveMsg" class="msg-line"></div>
       </div>
 
-      <!-- Admin Spin Wheel Prize Manager -->
+      <!-- Admin Spin Wheel Prize, Fixed Winner & Limit Manager -->
       <div id="adminSpinManager" class="admin-box hidden">
-        <h3>🎡 লাকি স্পিন প্যাকেজ ও প্রাইজ ম্যানেজ করুন</h3>
-        <p class="panel-sub">স্পিন হুইলে যে স্পেশাল আইটেমগুলো দেখাবে সেগুলো এখানে লিখুন। <strong>৫ টাকা ডিসকাউন্ট (5 TK)</strong> বেশিরভাগ সময় কাস্টমাররা জিতবে।</p>
+        <h3>🎡 স্পিন অফার, প্রাইজ ও ফিক্সড উইনার (ট্যাপ করলে সেটাই উঠবে)</h3>
+        <p class="panel-sub">স্পিনের ডিসকাউন্ট/অফার নিজের মতো বদলান এবং নিচের যেকোনো একটি বক্সে <strong>ট্যাপ</strong> করলে সবাই স্পিন করলে <strong>শুধু সেটাই</strong> উঠবে।</p>
+
+        <div class="pay-box" style="margin:12px 0;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <strong>🎯 ফিক্সড উইনার মোড (যেকোনো একটায় ট্যাপ করুন)</strong>
+            <button type="button" id="clearPinnedSpinBtn" class="btn-ghost btn-mini" onclick="setPinnedSpinPrize('')">🎲 র‍্যান্ডম মোডে ফিরুন</button>
+          </div>
+          <div id="pinnedSpinStatusBanner" style="font-size:12px; color:#4ade80; font-weight:700; margin-bottom:8px;">
+            বর্তমানে র‍্যান্ডম মোড চালু আছে। নিচের যেকোনো অফারে ট্যাপ করলে শুধু সেটাই উঠবে।
+          </div>
+          <div id="spinTapSelectorGrid" class="spin-tap-grid"></div>
+        </div>
+
+        <div class="pay-box" style="margin:12px 0;">
+          <label for="adminSpinLimitMode" class="field-label" style="margin-top:0;">স্পিন লিমিট নিয়ম</label>
+          <select id="adminSpinLimitMode" style="margin-bottom:10px;">
+            <option value="daily_1">প্রতি ২৪ ঘণ্টায় ১ বার স্পিন (ব্যবসায়িক নিরাপত্তার জন্য সেরা)</option>
+            <option value="once_ever">অ্যাকাউন্টে মাত্র ১ বার স্পিন</option>
+            <option value="unlimited">সীমাহীন (শুধুমাত্র টেস্টিংয়ের জন্য)</option>
+          </select>
+          <button type="button" id="saveSpinLimitBtn" class="btn-ok btn-mini">স্পিন লিমিট সেভ করুন</button>
+        </div>
 
         <form id="addSpinPrizeForm" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
           <div class="price-edit-row" style="flex-wrap:wrap;">
-            <input type="text" id="newSpinLabel" placeholder="স্পিন আইটেম নাম (যেমন: 🎁 ৫ টাকা ডিসকাউন্ট)" required />
+            <input type="text" id="newSpinLabel" placeholder="অফার/প্রাইজ নাম (যেমন: 🎁 ৫ টাকা ডিসকাউন্ট)" required />
             <input type="number" id="newSpinDiscount" placeholder="ছাড় (টাকা)" min="0" value="5" required />
-            <input type="number" id="newSpinWeight" placeholder="সম্ভাবনা (১-১০০)" min="1" max="100" value="10" required />
-            <button type="submit" class="btn-mini btn-ok">+ স্পিন আইটেম যোগ</button>
+            <input type="number" id="newSpinWeight" placeholder="ওয়েট (১-১০০)" min="1" max="100" value="10" required />
+            <button type="submit" class="btn-mini btn-ok">+ স্পিন অফার যোগ</button>
           </div>
         </form>
 
         <form id="spinManagerForm">
           <div id="spinEditorGrid" class="price-edit-grid"></div>
-          <button type="submit" class="btn-ok">সব স্পিন আইটেম সেভ করুন</button>
+          <button type="submit" class="btn-ok">সব স্পিন অফার ও দাম সেভ করুন</button>
         </form>
         <div id="spinSaveMsg" class="msg-line"></div>
       </div>
@@ -1773,14 +1830,15 @@
     const TELEGRAM_CHAT_ID = "7283303333";
     const LOGO_IMAGE_URL = "https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg";
 
-    const SESSION_KEY = "as_ff_topup_session_v14";
-    const LOCAL_FALLBACK_KEY = "as_ff_topup_local_cache_v14";
-    const SPIN_STATE_KEY = "as_ff_spin_user_state_v1";
+    const SESSION_KEY = "as_ff_topup_session_v15";
+    const LOCAL_FALLBACK_KEY = "as_ff_topup_local_cache_v15";
+    const SPIN_STATE_KEY = "as_ff_spin_user_state_v3";
 
     const PROCESSING_DURATION_MS = 5000;
     const ORDER_TIMEOUT_DURATION_MS = 180000;
     const FLASH_SALE_CYCLE_SECONDS = 900;
     const LIVE_SYNC_INTERVAL_MS = 12000;
+    const SPIN_COOLDOWN_MS = 24 * 60 * 60 * 1000;
     const AUTO_CANCEL_NOTICE_TEXT =
       "যান্ত্রিক ত্রুটি বা আমাদের ওয়েবসাইটের বটের সংযোগ সমস্যার কারণে নির্ধারিত সময়ে অর্ডারটি সম্পন্ন করা যায়নি, তাই আপনার অর্ডারটি অটোমেটিক ক্যানসেল করে ওয়ালেটে রিফান্ড দেওয়া হয়েছে। অনুগ্রহ করে এটি ম্যানুয়ালি অ্যাডমিনকে জানান, অ্যাডমিন নিজে আপনাকে অর্ডার কমপ্লিট করে দেবেন।";
 
@@ -1830,10 +1888,10 @@
     ];
 
     const DEFAULT_SPIN_ITEMS = [
-      { id: "sp5tk", label: "🎁 ৫ টাকা ডিসকাউন্ট", discount: 5, weight: 82, color: "#22c55e" },
-      { id: "sp10tk", label: "🔥 ১০ টাকা ডিসকাউন্ট", discount: 10, weight: 8, color: "#3b82f6" },
+      { id: "sp5tk", label: "🎁 ৫ টাকা ডিসকাউন্ট", discount: 5, weight: 85, color: "#22c55e" },
+      { id: "sp10tk", label: "🔥 ১০ টাকা ডিসকাউন্ট", discount: 10, weight: 6, color: "#3b82f6" },
       { id: "sp25dm", label: "💎 ২৫ ডায়মন্ড বোনাস", discount: 22, weight: 3, color: "#a855f7" },
-      { id: "sp100lk", label: "👍 ১০০ ফ্রি লাইক", discount: 10, weight: 4, color: "#06b6d4" },
+      { id: "sp100lk", label: "👍 ১০০ ফ্রি লাইক", discount: 10, weight: 3, color: "#06b6d4" },
       { id: "sp15tk", label: "⚡ ১৫ টাকা ডিসকাউন্ট", discount: 15, weight: 2, color: "#f59e0b" },
       { id: "spWeekly", label: "👑 স্পেশাল বোনাস", discount: 25, weight: 1, color: "#ed145b" }
     ];
@@ -1856,7 +1914,9 @@
       paymentConfig: { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
       storeConfig: { ...DEFAULT_STORE_CONFIG },
       packages: DEFAULT_PACKAGES,
-      spinItems: DEFAULT_SPIN_ITEMS
+      spinItems: DEFAULT_SPIN_ITEMS,
+      spinLimitMode: "daily_1",
+      pinnedSpinId: ""
     };
     let countdownInterval = null;
     let processingTimeout = null;
@@ -1886,6 +1946,10 @@
     const priceSaveMsg = document.getElementById("priceSaveMsg");
 
     const adminSpinManager = document.getElementById("adminSpinManager");
+    const spinTapSelectorGrid = document.getElementById("spinTapSelectorGrid");
+    const pinnedSpinStatusBanner = document.getElementById("pinnedSpinStatusBanner");
+    const adminSpinLimitMode = document.getElementById("adminSpinLimitMode");
+    const saveSpinLimitBtn = document.getElementById("saveSpinLimitBtn");
     const addSpinPrizeForm = document.getElementById("addSpinPrizeForm");
     const spinManagerForm = document.getElementById("spinManagerForm");
     const spinEditorGrid = document.getElementById("spinEditorGrid");
@@ -1996,7 +2060,9 @@
             paymentConfig: raw.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
             storeConfig: { ...DEFAULT_STORE_CONFIG, ...(raw.storeConfig || {}) },
             packages: ensureDefaultPackagesPresent(raw.packages),
-            spinItems: Array.isArray(raw.spinItems) && raw.spinItems.length ? raw.spinItems : DEFAULT_SPIN_ITEMS
+            spinItems: Array.isArray(raw.spinItems) && raw.spinItems.length ? raw.spinItems : DEFAULT_SPIN_ITEMS,
+            spinLimitMode: raw.spinLimitMode || "daily_1",
+            pinnedSpinId: raw.pinnedSpinId || ""
           };
         }
       } catch {}
@@ -2044,7 +2110,6 @@
       applySessionUI();
     }
 
-    /* User Spin State Helpers */
     function getAllSpinUserStates() {
       try {
         return JSON.parse(localStorage.getItem(SPIN_STATE_KEY)) || {};
@@ -2055,9 +2120,9 @@
 
     function getUserSpinData(email) {
       const norm = normalizeEmail(email);
-      if (!norm) return { joinedTelegram: false, activeDiscount: 0, lastPrizeLabel: "", spinCount: 0 };
+      if (!norm) return { joinedTelegram: false, activeDiscount: 0, lastPrizeLabel: "", spinCount: 0, lastSpinAt: 0 };
       const all = getAllSpinUserStates();
-      return all[norm] || { joinedTelegram: false, activeDiscount: 0, lastPrizeLabel: "", spinCount: 0 };
+      return all[norm] || { joinedTelegram: false, activeDiscount: 0, lastPrizeLabel: "", spinCount: 0, lastSpinAt: 0 };
     }
 
     function saveUserSpinData(email, dataObj) {
@@ -2071,27 +2136,85 @@
       updateSpinBannerUI();
     }
 
+    function getSpinAvailability(email) {
+      const mode = cachedState.spinLimitMode || "daily_1";
+      const sp = getUserSpinData(email);
+
+      if (mode === "unlimited") {
+        return { allowed: true, reasonText: "স্পিন সক্রিয় আছে!", remainingMs: 0 };
+      }
+
+      if (mode === "once_ever") {
+        if ((sp.spinCount || 0) >= 1) {
+          return {
+            allowed: false,
+            reasonText: "আপনি এই অ্যাকাউন্টের ফ্রি স্পিনটি একবার ব্যবহার করে ফেলেছেন।",
+            remainingMs: 0
+          };
+        }
+        return { allowed: true, reasonText: "অ্যাকাউন্টে ১ বার ফ্রি স্পিন বাকি আছে!", remainingMs: 0 };
+      }
+
+      const lastSpinAt = Number(sp.lastSpinAt) || 0;
+      const elapsed = Date.now() - lastSpinAt;
+      if (lastSpinAt > 0 && elapsed < SPIN_COOLDOWN_MS) {
+        return {
+          allowed: false,
+          reasonText: "আজকের স্পিন শেষ! ২৪ ঘণ্টা পর আবার স্পিন করতে পারবেন।",
+          remainingMs: SPIN_COOLDOWN_MS - elapsed
+        };
+      }
+      return { allowed: true, reasonText: "আজকের স্পিন বাকি আছে! স্পিন করে অফার জিতুন।", remainingMs: 0 };
+    }
+
+    function formatRemainingCooldown(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      return `${String(hrs).padStart(2, "0")}ঘণ্টা ${String(mins).padStart(2, "0")}মিঃ ${String(secs).padStart(2, "0")}সেঃ`;
+    }
+
     function updateSpinBannerUI() {
       const session = getSession();
       const badge = document.getElementById("activeSpinDiscountBadge");
       const valEl = document.getElementById("activeSpinDiscountVal");
       const statusText = document.getElementById("spinBannerStatusText");
+      const bannerBtn = document.getElementById("openSpinBannerBtn");
       if (!badge || !valEl || !statusText) return;
 
       if (!session || session.role !== "customer") {
         badge.classList.add("hidden");
-        statusText.textContent = "স্পিন করে জিতে নিন ৫ টাকা ডিসকাউন্ট ও স্পেশাল রিওয়ার্ড!";
+        statusText.textContent = "স্পিন করে জিতে নিন বিশেষ ডিসকাউন্ট ও অফার!";
+        if (bannerBtn) {
+          bannerBtn.disabled = false;
+          bannerBtn.textContent = "🎡 স্পিন করুন";
+        }
         return;
       }
 
       const spData = getUserSpinData(session.email);
+      const avail = getSpinAvailability(session.email);
+
       if (Number(spData.activeDiscount) > 0) {
         badge.classList.remove("hidden");
         valEl.textContent = Number(spData.activeDiscount);
         statusText.textContent = `অভিনন্দন! আপনার পরবর্তী অর্ডারে ${Number(spData.activeDiscount)} TK ডিসকাউন্ট যুক্ত হবে।`;
       } else {
         badge.classList.add("hidden");
-        statusText.textContent = "স্পিন করে জিতে নিন ৫ টাকা ডিসকাউন্ট ও স্পেশাল রিওয়ার্ড!";
+        statusText.textContent = avail.allowed
+          ? avail.reasonText
+          : `${avail.reasonText} (${avail.remainingMs > 0 ? formatRemainingCooldown(avail.remainingMs) + " বাকি" : "লিমিট পূর্ণ"})`;
+      }
+
+      if (bannerBtn) {
+        if (!avail.allowed && Number(spData.activeDiscount) <= 0) {
+          bannerBtn.disabled = true;
+          bannerBtn.textContent = "⏳ লিমিট শেষ";
+        } else {
+          bannerBtn.disabled = false;
+          bannerBtn.textContent = "🎡 স্পিন করুন";
+        }
       }
     }
 
@@ -2101,8 +2224,41 @@
         : DEFAULT_SPIN_ITEMS;
     }
 
+    window.setPinnedSpinPrize = async function(spinId) {
+      const session = getSession();
+      if (!session || session.role !== "admin") return;
+      spinSaveMsg.textContent = spinId ? "ফিক্সড উইনার সেভ হচ্ছে..." : "র‍্যান্ডম মোড সেভ হচ্ছে...";
+      try {
+        let state = cachedState;
+        try {
+          state = await fetchCloudState();
+        } catch {}
+        state.pinnedSpinId = spinId || "";
+        try {
+          await saveCloudState(state);
+        } catch {
+          saveLocalBackup(state);
+          cachedState = { ...state };
+        }
+        renderAll(state);
+        spinSaveMsg.textContent = spinId
+          ? "✅ ফিক্সড উইনার সেট হয়েছে! এখন স্পিন করলে শুধু এই আইটেমটাই উঠবে।"
+          : "✅ র‍্যান্ডম মোড চালু হয়েছে।";
+      } catch (err) {
+        spinSaveMsg.textContent = err.message;
+      }
+    };
+
     function pickWeightedSpinPrize(items) {
       const list = items && items.length ? items : DEFAULT_SPIN_ITEMS;
+      const pinnedId = String(cachedState.pinnedSpinId || "").trim();
+      if (pinnedId) {
+        const pinnedIdx = list.findIndex((it) => String(it.id) === pinnedId);
+        if (pinnedIdx >= 0) {
+          return { item: list[pinnedIdx], index: pinnedIdx };
+        }
+      }
+
       const totalWeight = list.reduce((acc, it) => acc + Math.max(1, Number(it.weight) || 1), 0);
       let roll = Math.random() * totalWeight;
       for (let i = 0; i < list.length; i++) {
@@ -2132,6 +2288,7 @@
       const cfg = getActiveStoreConfig();
       const tgGrpUrl = safeUrl(cfg.tgGroupUrl, DEFAULT_STORE_CONFIG.tgGroupUrl);
       const spData = getUserSpinData(session.email);
+      const avail = getSpinAvailability(session.email);
       const items = getActiveSpinItems();
       const sliceDeg = 360 / items.length;
       const colors = ["#22c55e", "#3b82f6", "#a855f7", "#06b6d4", "#f59e0b", "#ed145b", "#10b981", "#6366f1"];
@@ -2161,7 +2318,7 @@
           </div>
 
           <div id="spinWheelControls" class="${spData.joinedTelegram ? "" : "hidden"}">
-            <p class="panel-sub">নিচের স্পিন বাটনে ক্লিক করে আপনার ডিসকাউন্ট জিতে নিন!</p>
+            <p class="panel-sub">${escapeHtml(avail.reasonText)} ${avail.remainingMs > 0 ? `<br/><strong style="color:#fbbf24;">বাকি সময়: ${escapeHtml(formatRemainingCooldown(avail.remainingMs))}</strong>` : ""}</p>
             <div class="spin-wheel-wrap">
               <div class="spin-pointer"></div>
               <div id="luckyWheelDisc" class="spin-wheel-disc" style="background: conic-gradient(${gradientStops}); transform: rotate(${currentWheelRotation}deg);">
@@ -2172,16 +2329,18 @@
             <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:10px 0;">
               ${items.map((it, idx) => `
                 <span style="font-size:11px; padding:3px 8px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid ${it.color || colors[idx % colors.length]}; color:#e2e8f0;">
-                  ${escapeHtml(it.label)}
+                  ${escapeHtml(it.label)} (${Number(it.discount) || 0} TK)
                 </span>
               `).join("")}
             </div>
 
             <div id="spinResultMessage" class="msg-line" style="font-size:14px; color:#4ade80; min-height:24px;">
-              ${spData.activeDiscount > 0 ? `বর্তমানে আপনার ${spData.activeDiscount} TK ডিসকাউন্ট অ্যাক্টিভ আছে!` : ""}
+              ${spData.activeDiscount > 0 ? `বর্তমানে আপনার ${spData.activeDiscount} TK ডিসকাউন্ট অ্যাক্টিভ আছে!` : (!avail.allowed ? `<span style="color:#f87171;">${escapeHtml(avail.reasonText)}</span>` : "")}
             </div>
 
-            <button type="button" id="startSpinBtn" class="btn-ok" style="background:linear-gradient(135deg,#9333ea,#3b82f6);" onclick="triggerSpinWheelAction()">🎡 এখনই স্পিন করুন</button>
+            <button type="button" id="startSpinBtn" class="btn-ok" style="background:linear-gradient(135deg,#9333ea,#3b82f6);" ${!avail.allowed ? "disabled" : ""} onclick="triggerSpinWheelAction()">
+              ${avail.allowed ? "🎡 এখনই স্পিন করুন" : "⏳ আজকের স্পিন শেষ"}
+            </button>
           </div>
         </div>
       `;
@@ -2195,6 +2354,12 @@
       const spData = getUserSpinData(session.email);
       if (!spData.joinedTelegram) {
         alert("আগে টেলিগ্রাম গ্রুপে জয়েন হন!");
+        return;
+      }
+
+      const avail = getSpinAvailability(session.email);
+      if (!avail.allowed) {
+        alert(avail.reasonText);
         return;
       }
 
@@ -2221,12 +2386,13 @@
 
       setTimeout(() => {
         isSpinningWheel = false;
-        const discountVal = Math.max(0, Number(wonItem.discount) || 5);
+        const discountVal = Math.max(0, Number(wonItem.discount) || 0);
         saveUserSpinData(session.email, {
           joinedTelegram: true,
           activeDiscount: discountVal,
           lastPrizeLabel: wonItem.label,
-          spinCount: (spData.spinCount || 0) + 1
+          spinCount: (spData.spinCount || 0) + 1,
+          lastSpinAt: Date.now()
         });
         if (resEl) {
           resEl.innerHTML = `🎉 অভিনন্দন! আপনি পেয়েছেন: <strong>${escapeHtml(wonItem.label)}</strong> (${discountVal} TK ছাড় পরবর্তী অর্ডারে প্রযোজ্য হবে)`;
@@ -2415,6 +2581,7 @@
       updateFlashSaleBar();
       orderWatchInterval = setInterval(async () => {
         updateFlashSaleBar();
+        updateSpinBannerUI();
 
         const timerEls = document.querySelectorAll(".order-countdown-timer[data-created]");
         timerEls.forEach((el) => {
@@ -2937,7 +3104,38 @@
     }
 
     function renderSpinEditor() {
+      if (adminSpinLimitMode) {
+        adminSpinLimitMode.value = cachedState.spinLimitMode || "daily_1";
+      }
       const items = getActiveSpinItems();
+      const pinnedId = String(cachedState.pinnedSpinId || "").trim();
+      const pinnedObj = items.find((it) => String(it.id) === pinnedId);
+
+      if (pinnedSpinStatusBanner) {
+        if (pinnedObj) {
+          pinnedSpinStatusBanner.innerHTML = `🎯 <strong>ফিক্সড উইনার সক্রিয়:</strong> সবাই স্পিন করলে শুধু <strong>${escapeHtml(pinnedObj.label)} (${Number(pinnedObj.discount) || 0} TK ছাড়)</strong> উঠবে।`;
+          pinnedSpinStatusBanner.style.color = "#4ade80";
+        } else {
+          pinnedSpinStatusBanner.textContent = "🎲 বর্তমানে র‍্যান্ডম মোড চালু আছে। নিচের যেকোনো অফারে ট্যাপ করলে শুধু সেটাই উঠবে।";
+          pinnedSpinStatusBanner.style.color = "#93c5fd";
+        }
+      }
+
+      if (spinTapSelectorGrid) {
+        spinTapSelectorGrid.innerHTML = items.map((it) => {
+          const isPinned = String(it.id) === pinnedId;
+          return `
+            <div class="spin-tap-card ${isPinned ? "pinned-winner" : ""}" onclick="setPinnedSpinPrize('${escapeHtml(it.id)}')">
+              <div>
+                <strong style="font-size:13px; display:block;">${escapeHtml(it.label)}</strong>
+                <span style="font-size:11px; color:var(--muted);">ছাড়: ${Number(it.discount) || 0} TK</span>
+              </div>
+              <span class="tag ${isPinned ? "tag-done" : "tag-pending"}">${isPinned ? "✓ ফিক্সড" : "ট্যাপ করুন"}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
       spinEditorGrid.innerHTML = items.map((it) => `
         <div class="price-edit-item">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
@@ -2964,6 +3162,7 @@
       try {
         const state = await fetchCloudState();
         state.spinItems = current.filter((s) => s.id !== spinId);
+        if (state.pinnedSpinId === spinId) state.pinnedSpinId = "";
         await saveCloudState(state);
         renderAll(state);
       } catch (err) {
@@ -3284,7 +3483,9 @@
         paymentConfig: record.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
         storeConfig: { ...DEFAULT_STORE_CONFIG, ...(record.storeConfig || {}) },
         packages: ensureDefaultPackagesPresent(record.packages),
-        spinItems: Array.isArray(record.spinItems) && record.spinItems.length ? record.spinItems : DEFAULT_SPIN_ITEMS
+        spinItems: Array.isArray(record.spinItems) && record.spinItems.length ? record.spinItems : DEFAULT_SPIN_ITEMS,
+        spinLimitMode: record.spinLimitMode || "daily_1",
+        pinnedSpinId: record.pinnedSpinId || ""
       };
       saveLocalBackup(normalized);
       return normalized;
@@ -3309,7 +3510,9 @@
         paymentConfig: nextState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM },
         storeConfig: { ...DEFAULT_STORE_CONFIG, ...(nextState.storeConfig || {}) },
         packages: ensureDefaultPackagesPresent(nextState.packages),
-        spinItems: Array.isArray(nextState.spinItems) && nextState.spinItems.length ? nextState.spinItems : DEFAULT_SPIN_ITEMS
+        spinItems: Array.isArray(nextState.spinItems) && nextState.spinItems.length ? nextState.spinItems : DEFAULT_SPIN_ITEMS,
+        spinLimitMode: nextState.spinLimitMode || "daily_1",
+        pinnedSpinId: nextState.pinnedSpinId || ""
       };
 
       saveLocalBackup(payloadData);
@@ -3969,6 +4172,32 @@
       }
     });
 
+    if (saveSpinLimitBtn) {
+      saveSpinLimitBtn.addEventListener("click", async () => {
+        const session = getSession();
+        if (!session || session.role !== "admin") return;
+        const nextMode = adminSpinLimitMode ? adminSpinLimitMode.value : "daily_1";
+        spinSaveMsg.textContent = "স্পিন লিমিট সেভ হচ্ছে...";
+        try {
+          let state = cachedState;
+          try {
+            state = await fetchCloudState();
+          } catch {}
+          state.spinLimitMode = nextMode;
+          try {
+            await saveCloudState(state);
+          } catch {
+            saveLocalBackup(state);
+            cachedState = { ...state };
+          }
+          renderAll(state);
+          spinSaveMsg.textContent = "✅ স্পিন লিমিট সফলভাবে সেভ হয়েছে!";
+        } catch (err) {
+          spinSaveMsg.textContent = err.message;
+        }
+      });
+    }
+
     addSpinPrizeForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const session = getSession();
@@ -3978,7 +4207,7 @@
       const weightVal = Math.max(1, Number(document.getElementById("newSpinWeight").value) || 5);
       if (!labelVal) return;
 
-      spinSaveMsg.textContent = "স্পিন আইটেম যুক্ত হচ্ছে...";
+      spinSaveMsg.textContent = "স্পিন অফার যুক্ত হচ্ছে...";
       try {
         const state = await fetchCloudState();
         const list = getActiveSpinItems();
@@ -3992,7 +4221,7 @@
         await saveCloudState(state);
         addSpinPrizeForm.reset();
         renderAll(state);
-        spinSaveMsg.textContent = "নতুন স্পিন আইটেম সফলভাবে যুক্ত হয়েছে!";
+        spinSaveMsg.textContent = "নতুন স্পিন অফার সফলভাবে যুক্ত হয়েছে!";
       } catch (err) {
         spinSaveMsg.textContent = err.message;
       }
@@ -4002,7 +4231,7 @@
       e.preventDefault();
       const session = getSession();
       if (!session || session.role !== "admin") return;
-      spinSaveMsg.textContent = "স্পিন আইটেম সেভ হচ্ছে...";
+      spinSaveMsg.textContent = "স্পিন অফার ও দাম সেভ হচ্ছে...";
       try {
         const state = await fetchCloudState();
         const list = getActiveSpinItems();
@@ -4027,9 +4256,12 @@
           discount: discountMap[s.id] !== undefined ? discountMap[s.id] : s.discount,
           weight: weightMap[s.id] !== undefined ? weightMap[s.id] : s.weight
         }));
+        if (adminSpinLimitMode) {
+          state.spinLimitMode = adminSpinLimitMode.value;
+        }
         await saveCloudState(state);
         renderAll(state);
-        spinSaveMsg.textContent = "সব স্পিন আইটেম লাইভ সেভ হয়েছে!";
+        spinSaveMsg.textContent = "সব স্পিন অফার ও দাম লাইভ সেভ হয়েছে!";
       } catch (err) {
         spinSaveMsg.textContent = err.message;
       }
@@ -4264,6 +4496,7 @@
     applyStoreCustomizationUI();
     renderPackageCards();
     updateFlashSaleBar();
+    updateSpinBannerUI();
     syncNavActive();
     applySessionUI();
     loadAndRender();
