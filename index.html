@@ -294,7 +294,6 @@
       margin-bottom: 6px;
     }
 
-    /* Prominent Top Hero Cards: Lucky Spin & Flash Sale */
     .top-promo-stack {
       display: grid;
       grid-template-columns: 1fr;
@@ -507,7 +506,6 @@
       color: var(--muted);
     }
 
-    /* Pure Image-Based Category Grid */
     .visual-cat-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -550,7 +548,6 @@
       background: #0f172a;
     }
 
-    /* Dedicated Service Page Header & Rules */
     .service-page-header {
       display: flex;
       align-items: center;
@@ -1640,7 +1637,6 @@
     </section>
 
     <section id="tabOrder" class="panel hidden">
-      <!-- Home Dashboard: Big Spin & Flash Sale on Top, then Categories -->
       <div id="homeCategoryDashboard">
         <div class="top-promo-stack">
           <div class="hero-spin-card">
@@ -1680,7 +1676,6 @@
         </div>
       </div>
 
-      <!-- Dedicated Service Page -->
       <div id="dedicatedServicePage" class="hidden">
         <div class="service-page-header">
           <strong id="activeCategoryTitle" style="font-size:16px; color:#fff;">UID TopUp</strong>
@@ -2387,7 +2382,36 @@
         return;
       }
 
-      saveUserSpinData(session.email, { joinedTelegram: true });
+      const tgUserIdInput = prompt("আপনার Telegram Numeric User ID দিন (না থাকলে @userinfobot থেকে দেখে নিন):");
+      if (!tgUserIdInput || !String(tgUserIdInput).trim()) {
+        alert("ভেরিফিকেশনের জন্য আপনার Telegram User ID দেওয়া আবশ্যক।");
+        return;
+      }
+
+      const hint = document.getElementById("tgJoinCheckHint");
+      const confirmBtn = document.getElementById("confirmTgJoinBtn");
+      if (confirmBtn) confirmBtn.disabled = true;
+      if (hint) {
+        hint.textContent = "চ্যানেলে আপনার সদস্যপদ যাচাই করা হচ্ছে...";
+        hint.style.color = "#fbbf24";
+      }
+
+      const checkResult = await verifyTelegramChannelMember(tgUserIdInput);
+
+      if (!checkResult.isMember && !checkResult.error) {
+        if (confirmBtn) confirmBtn.disabled = false;
+        if (hint) {
+          hint.textContent = `আপনি এখনো ${VERIFICATION_CHANNEL_USERNAME} চ্যানেলে জয়েন করেননি! আগে জয়েন করে আবার চেষ্টা করুন।`;
+          hint.style.color = "#f87171";
+        }
+        alert(`আপনি এখনো ${VERIFICATION_CHANNEL_USERNAME} চ্যানেলে জয়েন করেননি!`);
+        return;
+      }
+
+      saveUserSpinData(session.email, {
+        joinedTelegram: true,
+        telegramUserId: String(tgUserIdInput).trim()
+      });
       const gateBox = document.getElementById("spinTelegramGate");
       const wheelControls = document.getElementById("spinWheelControls");
       if (gateBox) gateBox.classList.add("hidden");
