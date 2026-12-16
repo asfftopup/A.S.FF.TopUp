@@ -1454,6 +1454,106 @@
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Complete Animation Upgrade Package (CSS) */
+    @keyframes staggerFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cardSelectPop {
+      0% { transform: scale(0.97); }
+      55% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes skeletonShimmer {
+      0% { background-position: -220px 0; }
+      100% { background-position: 220px 0; }
+    }
+
+    @keyframes spinPulseGlow {
+      0%, 100% { box-shadow: 0 12px 30px rgba(147, 51, 234, 0.22); }
+      50% { box-shadow: 0 14px 36px rgba(6, 182, 212, 0.34); }
+    }
+
+    @keyframes flashUrgentPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    @keyframes modalSheetPop {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .anim-stagger-in {
+      animation: staggerFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .skeleton-box {
+      background: linear-gradient(
+        90deg,
+        rgba(24, 34, 61, 0.55) 25%,
+        rgba(56, 189, 248, 0.14) 50%,
+        rgba(24, 34, 61, 0.55) 75%
+      );
+      background-size: 440px 100%;
+      animation: skeletonShimmer 1.35s infinite linear;
+      border-radius: 12px;
+    }
+
+    .hero-spin-card {
+      animation: spinPulseGlow 3.2s infinite ease-in-out;
+    }
+
+    .flash-countdown-pill {
+      animation: flashUrgentPulse 1.6s infinite ease-in-out;
+    }
+
+    .pkg-card.active,
+    .visual-cat-card.active {
+      animation: cardSelectPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    button:active:not(:disabled),
+    .pkg-card:active:not(.soldout),
+    .visual-cat-card:active {
+      transform: scale(0.97) !important;
+    }
+
+    .modal-bg:not(.hidden) .modal-sheet {
+      animation: modalSheetPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .dock-btn .nav-ico,
+    .dock-btn .dock-plus-circle {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dock-btn.active .nav-ico {
+      transform: translateY(-2px) scale(1.08);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -4751,6 +4851,7 @@
       renderOrders(state.orders);
       renderTickets(state.tickets);
     }
+    window.renderAll = renderAll;
 
     async function loadAndRender() {
       const session = getSession();
@@ -4817,6 +4918,84 @@
     applySessionUI();
     loadAndRender();
     runSplashSequence();
+
+    /* Complete Animation Upgrade Package (JS Controller) */
+    (function initStoreAnimationPackage() {
+      function applyStaggeredReveal() {
+        const targets = document.querySelectorAll(
+          ".top-promo-stack > div, .quick-social-grid > a, #visualCategoryGrid > .visual-cat-card, .pkg-card, .order-box, .member-card"
+        );
+
+        targets.forEach((el, index) => {
+          if (el.closest(".hidden")) return;
+          el.classList.remove("anim-stagger-in");
+          el.style.animationDelay = `${Math.min(index * 45, 360)}ms`;
+          void el.offsetWidth;
+          el.classList.add("anim-stagger-in");
+        });
+      }
+
+      function showPackageSkeleton(count = 6) {
+        const grid = document.getElementById("packageGrid");
+        if (!grid) return;
+        grid.innerHTML = Array.from({ length: count })
+          .map(() => `<div class="skeleton-box" style="height: 82px;"></div>`)
+          .join("");
+      }
+
+      function animateWalletNumber(el, targetAmount) {
+        if (!el) return;
+        const endVal = Math.max(0, Math.round(Number(targetAmount) || 0));
+        const currentText = (el.textContent || "").replace(/[^\d]/g, "");
+        const startVal = Number(currentText) || 0;
+
+        if (startVal === endVal) {
+          el.textContent = `${endVal} TK`;
+          return;
+        }
+
+        const duration = 450;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = Math.round(startVal + (endVal - startVal) * eased);
+          el.textContent = `${val} TK`;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = `${endVal} TK`;
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      if (typeof window.renderAll === "function") {
+        const originalRenderAll = window.renderAll;
+        window.renderAll = function (state) {
+          originalRenderAll(state);
+          const session = typeof getSession === "function" ? getSession() : null;
+          if (session && session.role === "customer" && typeof computeUserWallet === "function") {
+            const wallet = computeUserWallet(state.orders, session.email);
+            animateWalletNumber(document.getElementById("miniWalletDisplay"), wallet);
+            animateWalletNumber(document.getElementById("walletBalanceDisplay"), wallet);
+          }
+          requestAnimationFrame(applyStaggeredReveal);
+        };
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        applyStaggeredReveal();
+      });
+
+      window.StoreAnimations = {
+        applyStaggeredReveal,
+        showPackageSkeleton,
+        animateWalletNumber
+      };
+    })();
   </script>
 </body>
 </html>
