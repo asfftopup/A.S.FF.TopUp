@@ -422,6 +422,7 @@
       color: var(--muted);
     }
 
+    /* Lucky Spin Card Styling */
     .spin-banner-card {
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(6, 182, 212, 0.16));
       border: 1.5px solid rgba(168, 85, 247, 0.45);
@@ -758,8 +759,8 @@
 
     .service-boxes {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
     @media (min-width: 640px) {
@@ -772,20 +773,10 @@
       background: var(--surface-2);
       border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 10px;
+      padding: 14px 10px;
       cursor: pointer;
       transition: 0.16s ease;
       text-align: center;
-      overflow: hidden;
-    }
-
-    .srv-card img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 8px;
-      display: block;
     }
 
     .srv-card:hover {
@@ -867,17 +858,6 @@
     .pkg-card.soldout .pkg-cost {
       color: #f87171;
       font-size: 12px;
-    }
-
-    .service-instruction-card {
-      margin-top: 12px;
-      background: rgba(59, 130, 246, 0.1);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      border-radius: 13px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      line-height: 1.6;
-      color: #e2e8f0;
     }
 
     input, textarea, button, select {
@@ -1381,7 +1361,7 @@
 
   <div id="splashScreen">
     <div class="splash-logo">
-      <img src="https://i.postimg.cc/tTQfhWWY/1797404379323.jpg" alt="A.S FF TopUp" onerror="this.style.display='none'; this.parentElement.textContent='AS';" />
+      <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp" onerror="this.style.display='none'; this.parentElement.textContent='AS';" />
     </div>
     <h2 class="splash-title">A.S FF TopUp</h2>
     <p class="splash-sub">আপনার বিশ্বস্ত ও দ্রুততম টপ-আপ সেবা</p>
@@ -1394,7 +1374,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <div id="headerLogoBadge" class="logo-badge">
-          <img src="https://i.postimg.cc/tTQfhWWY/1797404379323.jpg" alt="A.S FF TopUp Logo" onerror="this.onerror=null; this.parentElement.textContent='AS';" />
+          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp Logo" onerror="this.onerror=null; this.parentElement.textContent='AS';" />
         </div>
         <div class="brand-info">
           <h1>A.S FF TopUp</h1>
@@ -1404,7 +1384,7 @@
       <div class="header-right">
         <span id="miniWalletDisplay" class="mini-wallet hidden">0 TK</span>
         <div id="headerAvatarBtn" class="header-avatar-btn hidden" title="My Account">
-          <img src="https://i.postimg.cc/tTQfhWWY/1797404379323.jpg" alt="Profile" />
+          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="Profile" />
         </div>
         <button type="button" id="logoutBtn" class="btn-ghost btn-mini hidden">লগআউট</button>
       </div>
@@ -1493,7 +1473,7 @@
       </div>
       <form id="adminAuthForm">
         <label for="adminEmail" class="field-label">অ্যাডমিন জিমেইল</label>
-        <input type="text" id="adminEmail" placeholder="admin@example.com" required />
+        <input type="text" id="adminEmail" placeholder="mdassadikislambd123@gmail" required />
 
         <label for="adminPassword" class="field-label">অ্যাডমিন পাসওয়ার্ড</label>
         <input type="password" id="adminPassword" placeholder="পাসওয়ার্ড লিখুন" required />
@@ -1506,7 +1486,7 @@
     <section id="profileCard" class="panel hidden">
       <div class="acc-hero">
         <div class="acc-avatar-wrap">
-          <img src="https://i.postimg.cc/tTQfhWWY/1797404379323.jpg" alt="Profile Picture" class="acc-avatar-img" />
+          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="Profile Picture" class="acc-avatar-img" />
           <span class="acc-active-dot"></span>
         </div>
         <h2 id="profileTitle" style="margin:0; font-size:20px;">Md Alamin</h2>
@@ -1561,10 +1541,11 @@
       <div class="panel-head">
         <div>
           <h2>নতুন অর্ডার</h2>
-          <p class="panel-sub">সার্ভিস ও প্যাকেজ বক্স সিলেক্ট করে UID দিন। (পেন্ডিং অর্ডার ৩ মিনিটে প্রসেস না হলে অটো-রিফান্ড হয়)</p>
+          <p class="panel-sub">সার্ভিস ও প্যাকেজ বক্স সিলেক্ট করে UID দিন।</p>
         </div>
       </div>
 
+      <!-- Lucky Spin Banner -->
       <div class="spin-banner-card">
         <div>
           <strong style="font-size:15px; color:#e9d5ff; display:block;">🎡 লাকি স্পিন অফার!</strong>
@@ -1589,24 +1570,19 @@
         <span class="field-label">সার্ভিস নির্বাচন করুন</span>
         <div id="serviceGrid" class="service-boxes">
           <div class="srv-card active" data-service="UID TopUp">
-            <img src="https://i.postimg.cc/tTQfhWWY/1797404379323.jpg" alt="UID TopUp" loading="lazy" />
             <div class="srv-name">UID TopUp</div>
             <div class="srv-hint">ডায়মন্ড ও মেম্বারশিপ</div>
           </div>
           <div class="srv-card" data-service="Free Fire Auto Likes">
-            <img src="https://i.postimg.cc/76K3xyH4/1797404883332.jpg" alt="Free Fire Auto Likes (+220 Likes)" loading="lazy" />
-            <div class="srv-name">Free Fire Auto Likes (+220 Likes)</div>
+            <div class="srv-name">Free Fire Auto Likes</div>
             <div class="srv-hint">ইন-গেম প্রোফাইল লাইক</div>
           </div>
           <div class="srv-card" data-service="Glory Bot">
-            <img src="https://i.postimg.cc/VvSCmrZr/1797268996968.jpg" alt="Glory Bot Service" loading="lazy" />
             <div class="srv-name">Glory Bot</div>
             <div class="srv-hint">ক্লাসিক ও প্রিমিয়াম বট</div>
           </div>
         </div>
         <input type="hidden" id="serviceType" value="UID TopUp" />
-
-        <div id="serviceInstructionBox" class="service-instruction-card"></div>
 
         <span class="field-label">প্যাকেজ নির্বাচন করুন</span>
         <div id="packageGrid" class="pkg-boxes"></div>
@@ -1615,10 +1591,7 @@
         <label for="playerUid" id="uidFieldLabel" class="field-label">ইন-গেম UID কোড</label>
         <input type="text" id="playerUid" placeholder="যেমন: 6817246793" required />
 
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="button" class="btn-ghost" style="flex:1; min-width:140px;" onclick="openServiceInstructionModal()">📖 বিস্তারিত নির্দেশনা মডাল</button>
-          <button type="submit" style="flex:2; min-width:180px;">পেমেন্টে যান</button>
-        </div>
+        <button type="submit">পেমেন্টে যান</button>
       </form>
       <div id="formStatus" class="msg-line"></div>
     </section>
@@ -1657,6 +1630,7 @@
         <div id="priceSaveMsg" class="msg-line"></div>
       </div>
 
+      <!-- Admin Spin Wheel Prize, Fixed Winner & Limit Manager -->
       <div id="adminSpinManager" class="admin-box hidden">
         <h3>🎡 স্পিন অফার, প্রাইজ ও ফিক্সড উইনার (ট্যাপ করলে সেটাই উঠবে)</h3>
         <p class="panel-sub">স্পিনের ডিসকাউন্ট/অফার নিজের মতো বদলান এবং নিচের যেকোনো একটি বক্সে <strong>ট্যাপ</strong> করলে সবাই স্পিন করলে <strong>শুধু সেটাই</strong> উঠবে।</p>
@@ -1854,43 +1828,7 @@
     const ADMIN_PASSWORD = "/like bd 6817246793";
     const TELEGRAM_BOT_TOKEN = "9120055505:AAEmO_GBnHVHV2a5_FsPirO0h0OsNHo5a_o";
     const TELEGRAM_CHAT_ID = "7283303333";
-
-    const IMAGE_URLS = {
-      uidTopUp: "https://i.postimg.cc/tTQfhWWY/1797404379323.jpg",
-      autoLikes: "https://i.postimg.cc/76K3xyH4/1797404883332.jpg",
-      gloryBot: "https://i.postimg.cc/VvSCmrZr/1797268996968.jpg"
-    };
-    const LOGO_IMAGE_URL = IMAGE_URLS.uidTopUp;
-
-    const SERVICE_INSTRUCTIONS = {
-      "UID TopUp": {
-        title: "Free Fire UID TopUp — নির্দেশনা",
-        image: IMAGE_URLS.uidTopUp,
-        steps: [
-          "১. গেম থেকে আপনার সঠিক Player UID কপি করে নিচে দিন।",
-          "২. অ্যাকাউন্ট লক বা ভুল UID দিলে অর্ডারে বিলম্ব হতে পারে।",
-          "৩. অর্ডার পেন্ডিং অবস্থায় ৩ মিনিটের মধ্যে সম্পন্ন না হলে অটো-ক্যান্সেল হয়ে ওয়ালেটে রিফান্ড যুক্ত হবে।"
-        ]
-      },
-      "Free Fire Auto Likes": {
-        title: "Free Fire Auto Likes (+220 Likes) — নির্দেশনা",
-        image: IMAGE_URLS.autoLikes,
-        steps: [
-          "১. Auto Likes সার্ভিসের জন্য গেম প্রোফাইল অবশ্যই Public রাখুন (Private থাকলে লাইক পাঠানো যাবে না)।",
-          "২. সঠিক Free Fire UID দিন এবং +220 Likes বা কম্বো প্যাকেজ নির্বাচন করুন।",
-          "৩. ৩ মিনিটের মধ্যে লাইক ডেলিভারি না হলে সিস্টেম স্বয়ংক্রিয়ভাবে অর্ডার ক্যান্সেল করে ওয়ালেটে টাকা ফেরত দেবে।"
-        ]
-      },
-      "Glory Bot": {
-        title: "Glory Bot Service — নির্দেশনা",
-        image: IMAGE_URLS.gloryBot,
-        steps: [
-          "১. গিল্ড গ্লোরি বুস্টের জন্য সঠিক Guild ID বা Player UID দিন।",
-          "২. Classic ও Premium প্যাকেজ অনুযায়ী বট স্লট বরাদ্দ করা হয়।",
-          "৩. ৩ মিনিটের মধ্যে অর্ডার প্রসেস শুরু না হলে অটো-ক্যান্সেল ও ওয়ালেট রিফান্ড কার্যকর হবে।"
-        ]
-      }
-    };
+    const LOGO_IMAGE_URL = "https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg";
 
     const SESSION_KEY = "as_ff_topup_session_v15";
     const LOCAL_FALLBACK_KEY = "as_ff_topup_local_cache_v15";
@@ -1902,7 +1840,7 @@
     const LIVE_SYNC_INTERVAL_MS = 12000;
     const SPIN_COOLDOWN_MS = 24 * 60 * 60 * 1000;
     const AUTO_CANCEL_NOTICE_TEXT =
-      "যান্ত্রিক ত্রুটি বা আমাদের ওয়েবসাইটের বটের সংযোগ সমস্যার কারণে নির্ধারিত সময়ে (৩ মিনিট) অর্ডারটি সম্পন্ন করা যায়নি, তাই আপনার অর্ডারটি অটোমেটিক ক্যানসেল করে ওয়ালেটে রিফান্ড দেওয়া হয়েছে। অনুগ্রহ করে এটি ম্যানুয়ালি অ্যাডমিনকে জানান, অ্যাডমিন নিজে আপনাকে অর্ডার কমপ্লিট করে দেবেন।";
+      "যান্ত্রিক ত্রুটি বা আমাদের ওয়েবসাইটের বটের সংযোগ সমস্যার কারণে নির্ধারিত সময়ে অর্ডারটি সম্পন্ন করা যায়নি, তাই আপনার অর্ডারটি অটোমেটিক ক্যানসেল করে ওয়ালেটে রিফান্ড দেওয়া হয়েছে। অনুগ্রহ করে এটি ম্যানুয়ালি অ্যাডমিনকে জানান, অ্যাডমিন নিজে আপনাকে অর্ডার কমপ্লিট করে দেবেন।";
 
     const DEFAULT_BKASH_NUM = "01820313593";
     const DEFAULT_ROCKET_NUM = "01820313593";
@@ -1943,8 +1881,8 @@
       { id: "pWeekly", type: "uid", label: "Weekly", price: 160, soldout: false },
       { id: "pMonthly", type: "uid", label: "Monthly", price: 780, soldout: false },
       { id: "pUnipin", type: "uid", label: "❌ ২০০০ Unipin", price: 1690, soldout: true },
-      { id: "l220", type: "likes", label: "🔥 +220 লাইক (Auto Likes)", price: 15, soldout: false },
       { id: "l200", type: "likes", label: "🔥 200 লাইক", price: 15, soldout: false },
+      { id: "l220", type: "likes", label: "🔥 220 লাইক", price: 15, soldout: false },
       { id: "gbClassic", type: "glory", label: "🤖 Classic (১টি বেসিক + ৪টি বট)", price: 135, soldout: false },
       { id: "gbPremium", type: "glory", label: "👑 Premium (২টি বেসিক + ৮টি বট)", price: 260, soldout: false }
     ];
@@ -2069,7 +2007,6 @@
 
     const orderForm = document.getElementById("orderForm");
     const serviceTypeInput = document.getElementById("serviceType");
-    const serviceInstructionBox = document.getElementById("serviceInstructionBox");
     const packageNameInput = document.getElementById("packageName");
     const packageGrid = document.getElementById("packageGrid");
     const uidFieldLabel = document.getElementById("uidFieldLabel");
@@ -2083,38 +2020,6 @@
     const refreshBtn = document.getElementById("refreshBtn");
     const orderSearchInput = document.getElementById("orderSearchInput");
     const navButtons = document.querySelectorAll(".dock-btn");
-
-    function renderServiceInstructionBox() {
-      if (!serviceInstructionBox) return;
-      const srv = serviceTypeInput.value;
-      const info = SERVICE_INSTRUCTIONS[srv] || SERVICE_INSTRUCTIONS["UID TopUp"];
-      serviceInstructionBox.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-          <strong style="color:#93c5fd;">📌 ${escapeHtml(info.title)}</strong>
-          <button type="button" class="btn-ghost btn-mini" onclick="openServiceInstructionModal()">বড় করে দেখুন</button>
-        </div>
-        ${info.steps.map((s) => `<div>${escapeHtml(s)}</div>`).join("")}
-      `;
-    }
-
-    window.openServiceInstructionModal = function() {
-      const srv = serviceTypeInput.value;
-      const info = SERVICE_INSTRUCTIONS[srv] || SERVICE_INSTRUCTIONS["UID TopUp"];
-      modalContainer.classList.remove("hidden");
-      modalContainer.innerHTML = `
-        <div class="modal-sheet">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h2 style="margin:0; font-size:18px;">${escapeHtml(info.title)}</h2>
-            <button type="button" class="btn-ghost btn-mini" onclick="closeModal()">✕</button>
-          </div>
-          <img src="${escapeHtml(info.image)}" alt="${escapeHtml(info.title)}" style="width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:12px; margin-bottom:12px;" />
-          <div class="pay-box" style="margin:0 0 14px; line-height:1.65;">
-            ${info.steps.map((s) => `<div style="margin-bottom:6px;">${escapeHtml(s)}</div>`).join("")}
-          </div>
-          <button type="button" class="btn-ok" style="margin-top:0;" onclick="closeModal()">বুঝেছি — অর্ডারে ফিরুন</button>
-        </div>
-      `;
-    };
 
     function showRuntimeAlert(msg) {
       if (!runtimeAlertBox) return;
@@ -2131,7 +2036,7 @@
       const base = Array.isArray(list) && list.length ? [...list] : [...DEFAULT_PACKAGES];
       const existingIds = new Set(base.map((p) => p.id));
       for (const defPkg of DEFAULT_PACKAGES) {
-        if ((defPkg.type === "glory" || defPkg.id === "l220") && !existingIds.has(defPkg.id)) {
+        if (defPkg.type === "glory" && !existingIds.has(defPkg.id)) {
           base.push({ ...defPkg });
         }
       }
@@ -2592,10 +2497,7 @@
     }
 
     function isOrderExpired(order) {
-      if (!order || String(order.status || "").trim() !== "Pending") return false;
-      if (order.service === "Add Money" || order.service === "Admin Wallet Adjust" || order.txType === "bkash_rocket_payment" && order.service === "Add Money") {
-        return false;
-      }
+      if (!order || String(order.status || "").trim() !== "Pending" || order.service === "Add Money" || order.service === "Admin Wallet Adjust") return false;
       return getRemainingOrderSeconds(order.createdAt) <= 0;
     }
 
@@ -2615,7 +2517,7 @@
             changed = true;
             const updatedItem = {
               ...item,
-              txType: "refund_credit",
+              txType: item.txType || "refund_credit",
               status: "Cancelled",
               autoRefunded: true,
               autoTimeoutRefunded: true,
@@ -3131,8 +3033,6 @@
       let targetType = "uid";
       if (currentService === "Free Fire Auto Likes") targetType = "likes";
       else if (currentService === "Glory Bot") targetType = "glory";
-
-      renderServiceInstructionBox();
 
       if (uidFieldLabel && playerUidInput) {
         if (targetType === "glory") {
@@ -3974,7 +3874,7 @@
           <div class="modal-sheet" style="text-align:center;">
             <div style="font-size:44px; color:var(--success); font-weight:800;">✓</div>
             <h2 style="margin:6px 0;">অনুরোধ গৃহীত হয়েছে</h2>
-            <p class="panel-sub">৩ মিনিটের মধ্যে প্রসেস করা হবে (না হলে অটো-রিফান্ড হবে)।</p>
+            <p class="panel-sub">৩ মিনিটের মধ্যে প্রসেস করা হবে।</p>
             <button type="button" class="btn-ok" onclick="closeModalAfterSuccess()">ঠিক আছে</button>
           </div>
         `;
