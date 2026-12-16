@@ -70,7 +70,6 @@
       position: relative;
     }
 
-    /* Futuristic Animated Cyber Grid & Orbs */
     .cyber-bg-layer {
       position: fixed;
       inset: 0;
@@ -135,7 +134,6 @@
       100% { transform: translate(28px, -24px) scale(1.15); }
     }
 
-    /* Top Scroll Neon Progress Bar */
     .scroll-progress-bar {
       position: fixed;
       top: 0;
@@ -148,7 +146,6 @@
       transition: width 0.08s linear;
     }
 
-    /* Splash Screen with Futuristic Scanner */
     #splashScreen {
       position: fixed;
       inset: 0;
@@ -272,7 +269,6 @@
       50% { opacity: 1; }
     }
 
-    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -1789,7 +1785,6 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Futuristic Animation Keyframes */
     @keyframes staggerFadeUp {
       0% {
         opacity: 0;
@@ -1973,7 +1968,7 @@
       <div class="panel-head">
         <div>
           <h2 id="authHeading">অ্যাকাউন্ট তৈরি করুন</h2>
-          <p id="authSubDesc" class="panel-sub">Gmail ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি বা সাইন ইন করুন।</p>
+          <p id="authSubDesc" class="panel-sub">Gmail ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি বা সাইন ইন করুন। একবার করলে আর করতে হবে না।</p>
         </div>
       </div>
 
@@ -2065,7 +2060,7 @@
       </div>
     </section>
 
-    <section id="tabOrder" class="panel hidden">
+    <section id="tabOrder" class="panel">
       <div id="homeCategoryDashboard">
         <div class="top-promo-stack">
           <div class="hero-spin-card">
@@ -2490,6 +2485,7 @@
     let memberSearchQuery = "";
     let isSpinningWheel = false;
     let currentWheelRotation = 0;
+    let pendingActionAfterAuth = null;
 
     let cachedState = {
       orders: [],
@@ -2718,12 +2714,134 @@
 
     function clearSession() {
       localStorage.removeItem(SESSION_KEY);
+      pendingActionAfterAuth = null;
       showAdminBox = false;
       isServicePageOpen = false;
       activeTab = "order";
       activeAdminTab = "orders";
       syncNavActive();
       applySessionUI();
+    }
+
+    function openAuthModalForAction(callbackFn) {
+      pendingActionAfterAuth = typeof callbackFn === "function" ? callbackFn : null;
+      modalContainer.classList.remove("hidden");
+      modalContainer.innerHTML = `
+        <div class="modal-sheet">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h2 style="margin:0; font-size:19px;">অর্ডার করতে রেজিস্ট্রেশন করুন</h2>
+            <button type="button" class="btn-ghost btn-mini" onclick="pendingActionAfterAuth=null; closeModal();">✕</button>
+          </div>
+          <p class="panel-sub">একবার রেজিস্ট্রেশন করলে পরবর্তীতে আর করতে হবে না।</p>
+
+          <div class="seg-tabs" style="margin-top:12px;">
+            <button type="button" id="modalModeRegBtn" class="seg-btn active">নতুন অ্যাকাউন্ট</button>
+            <button type="button" id="modalModeLoginBtn" class="seg-btn">সাইন ইন</button>
+          </div>
+
+          <form id="modalAuthForm">
+            <label class="field-label">আপনার Gmail ঠিকানা</label>
+            <input type="email" id="modalAuthEmail" placeholder="example@gmail.com" required />
+
+            <label class="field-label">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+            <input type="password" id="modalAuthPass" minlength="6" placeholder="পাসওয়ার্ড লিখুন" required />
+
+            <button type="submit" id="modalAuthSubmitBtn" class="btn-ok">রেজিস্ট্রেশন করে এগিয়ে যান</button>
+          </form>
+          <div id="modalAuthMsg" class="msg-line"></div>
+        </div>
+      `;
+
+      let modalMode = "register";
+      const regBtn = document.getElementById("modalModeRegBtn");
+      const logBtn = document.getElementById("modalModeLoginBtn");
+      const subBtn = document.getElementById("modalAuthSubmitBtn");
+      const msgEl = document.getElementById("modalAuthMsg");
+
+      regBtn.addEventListener("click", () => {
+        modalMode = "register";
+        regBtn.classList.add("active");
+        logBtn.classList.remove("active");
+        subBtn.textContent = "রেজিস্ট্রেশন করে এগিয়ে যান";
+        msgEl.textContent = "";
+      });
+
+      logBtn.addEventListener("click", () => {
+        modalMode = "login";
+        logBtn.classList.add("active");
+        regBtn.classList.remove("active");
+        subBtn.textContent = "সাইন ইন করে এগিয়ে যান";
+        msgEl.textContent = "";
+      });
+
+      document.getElementById("modalAuthForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = normalizeEmail(document.getElementById("modalAuthEmail").value);
+        const password = document.getElementById("modalAuthPass").value;
+        if (!email.includes("@") || password.length < 6) {
+          msgEl.textContent = "সঠিক Gmail ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।";
+          return;
+        }
+
+        subBtn.disabled = true;
+        msgEl.textContent = "অ্যাকাউন্ট প্রসেস হচ্ছে...";
+
+        try {
+          let state = cachedState;
+          let cloudSynced = true;
+          try {
+            state = await fetchCloudState();
+          } catch {
+            cloudSynced = false;
+            state = readLocalBackup() || { ...cachedState };
+          }
+
+          const existingUser = (state.users || []).find((u) => normalizeEmail(u.email) === email);
+
+          if (modalMode === "register") {
+            if (existingUser) {
+              msgEl.textContent = "এই Gmail দিয়ে আগেই অ্যাকাউন্ট আছে। 'সাইন ইন' ট্যাবে গিয়ে ঢুকুন।";
+              subBtn.disabled = false;
+              return;
+            }
+            state.users = [...(state.users || []), { email, password, createdAt: new Date().toISOString() }];
+            if (cloudSynced) {
+              try { await saveCloudState(state); } catch { saveLocalBackup(state); }
+            } else {
+              saveLocalBackup(state);
+            }
+            await sendTelegramMessage(
+              `👤 <b>নতুন সদস্য / গ্রাহক যোগ হয়েছে!</b>\n` +
+              `📧 <b>Gmail:</b> ${escapeHtml(email)}\n` +
+              `🕒 <b>সময়:</b> ${new Date().toLocaleString("bn-BD")}`,
+              false
+            );
+          } else {
+            if (!existingUser) {
+              msgEl.textContent = "এই Gmail দিয়ে অ্যাকাউন্ট পাওয়া যায়নি। নতুন অ্যাকাউন্ট তৈরি করুন।";
+              subBtn.disabled = false;
+              return;
+            }
+            if (existingUser.password && existingUser.password !== password) {
+              msgEl.textContent = "পাসওয়ার্ড মেলেনি!";
+              subBtn.disabled = false;
+              return;
+            }
+          }
+
+          saveSession({ role: "customer", email });
+          applySessionUI();
+          renderAll(state);
+
+          const nextCb = pendingActionAfterAuth;
+          pendingActionAfterAuth = null;
+          closeModal();
+          if (nextCb) nextCb();
+        } catch (err) {
+          msgEl.textContent = err.message;
+          subBtn.disabled = false;
+        }
+      });
     }
 
     function getAllSpinUserStates() {
@@ -2984,7 +3102,9 @@
     window.openSpinWheelModal = function() {
       const session = getSession();
       if (!session || session.role !== "customer") {
-        alert("স্পিন করতে আগে আপনার Gmail দিয়ে সাইন ইন করুন।");
+        openAuthModalForAction(() => {
+          openSpinWheelModal();
+        });
         return;
       }
 
@@ -4116,8 +4236,6 @@
         headerAvatarBtn.classList.add("hidden");
         logoutBtn.classList.add("hidden");
         profileCard.classList.add("hidden");
-        tabOrder.classList.add("hidden");
-        tabOrdersList.classList.add("hidden");
         tabSupport.classList.add("hidden");
         adminSubTabsBar.classList.add("hidden");
         adminOrdersSection.classList.remove("hidden");
@@ -4129,11 +4247,30 @@
 
         if (showAdminBox) {
           authSection.classList.add("hidden");
+          tabOrder.classList.add("hidden");
+          tabOrdersList.classList.add("hidden");
           adminAuthSection.classList.remove("hidden");
           adminAuthSection.scrollIntoView({ behavior: "smooth", block: "start" });
-        } else {
-          adminAuthSection.classList.add("hidden");
+        } else if (activeTab === "orders") {
           authSection.classList.remove("hidden");
+          tabOrder.classList.add("hidden");
+          tabOrdersList.classList.add("hidden");
+          adminAuthSection.classList.add("hidden");
+          setAuthMode("register");
+          custAuthMsg.textContent = "আপনার অর্ডার দেখতে আগে একটি অ্যাকাউন্ট তৈরি করুন বা সাইন ইন করুন।";
+        } else if (activeTab === "account") {
+          authSection.classList.remove("hidden");
+          tabOrder.classList.add("hidden");
+          tabOrdersList.classList.add("hidden");
+          adminAuthSection.classList.add("hidden");
+          setAuthMode("register");
+          custAuthMsg.textContent = "অ্যাকাউন্ট ও ওয়ালেট দেখতে রেজিস্ট্রেশন বা সাইন ইন করুন।";
+        } else {
+          authSection.classList.add("hidden");
+          adminAuthSection.classList.add("hidden");
+          tabOrdersList.classList.add("hidden");
+          tabOrder.classList.remove("hidden");
+          syncServiceViewMode();
         }
         return;
       }
@@ -4627,7 +4764,9 @@
     window.showAddMoneyModal = function() {
       const session = getSession();
       if (!session || session.role !== "customer") {
-        alert("টাকা অ্যাড করতে আগে সাইন ইন করুন।");
+        openAuthModalForAction(() => {
+          showAddMoneyModal();
+        });
         return;
       }
       const pCfg = cachedState.paymentConfig || { bkashNum: DEFAULT_BKASH_NUM, rocketNum: DEFAULT_ROCKET_NUM };
@@ -4794,17 +4933,20 @@
 
     orderForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const session = getSession();
-      if (!session || session.role !== "customer") {
-        formStatus.textContent = "আগে লগইন করুন।";
-        return;
-      }
       const uidVal = document.getElementById("playerUid").value.trim();
       if (!uidVal) {
         formStatus.textContent = "UID দিন।";
         return;
       }
       formStatus.textContent = "";
+
+      const session = getSession();
+      if (!session || session.role !== "customer") {
+        openAuthModalForAction(() => {
+          showPaymentStepModal();
+        });
+        return;
+      }
       showPaymentStepModal();
     });
 
@@ -5136,6 +5278,10 @@
         syncNavActive();
         applySessionUI();
         renderAll(state);
+
+        const nextCb = pendingActionAfterAuth;
+        pendingActionAfterAuth = null;
+        if (nextCb) nextCb();
       } catch (err) {
         custAuthMsg.textContent = err.message;
       }
@@ -5249,7 +5395,6 @@
     loadAndRender();
     runSplashSequence();
 
-    /* Futuristic Continuous Animation & Tilt Controller */
     (function initStoreAnimationPackage() {
       const progressBar = document.getElementById("scrollProgressBar");
 
