@@ -157,6 +157,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      cursor: pointer;
     }
 
     .logo-badge {
@@ -422,7 +423,7 @@
       color: var(--muted);
     }
 
-    /* Image-based Category Navigation Cards */
+    /* Pure Image-Based Category Grid */
     .visual-cat-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -459,68 +460,54 @@
 
     .visual-cat-thumb {
       width: 100%;
-      height: 118px;
+      height: 152px;
       object-fit: cover;
       display: block;
       background: #0f172a;
     }
 
-    .visual-cat-body {
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: linear-gradient(180deg, rgba(18, 26, 47, 0.96), rgba(11, 16, 32, 0.98));
-    }
-
-    .visual-cat-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #fff;
-      display: block;
-    }
-
-    .visual-cat-sub {
-      font-size: 11px;
-      color: #94a3b8;
-      display: block;
-      margin-top: 2px;
-    }
-
-    .visual-cat-pill {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.2);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.4);
-      white-space: nowrap;
-    }
-
-    .visual-cat-card.active .visual-cat-pill {
-      background: rgba(34, 197, 94, 0.2);
-      color: #4ade80;
-      border-color: rgba(34, 197, 94, 0.45);
-    }
-
-    .category-view-banner {
+    /* Dedicated Service Page Header & Rules */
+    .service-page-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      border-radius: 12px;
-      padding: 9px 12px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      color: #e2e8f0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
     }
 
-    /* Lucky Spin Card Styling */
+    .service-rules-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-top: 14px;
+    }
+
+    .service-rules-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 6px;
+    }
+
+    .service-rules-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .service-rules-list li {
+      margin-bottom: 4px;
+    }
+
+    /* Lucky Spin Card Styling (Discount badges hidden for customer) */
     .spin-banner-card {
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(6, 182, 212, 0.16));
       border: 1.5px solid rgba(168, 85, 247, 0.45);
@@ -533,6 +520,12 @@
       gap: 12px;
       flex-wrap: wrap;
       box-shadow: 0 6px 20px rgba(168, 85, 247, 0.14);
+    }
+
+    .discount-active-pill,
+    .discount-badge,
+    .spin-discount-info {
+      display: none !important;
     }
 
     .spin-wheel-wrap {
@@ -584,20 +577,6 @@
       place-items: center;
       z-index: 4;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
-    }
-
-    .discount-active-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      color: #4ade80;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      margin-top: 6px;
     }
 
     .spin-tap-grid {
@@ -853,50 +832,6 @@
       font-size: 13px;
       font-weight: 700;
       color: #cbd5e1;
-    }
-
-    .service-boxes {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .service-boxes {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .srv-card {
-      background: var(--surface-2);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 10px;
-      cursor: pointer;
-      transition: 0.16s ease;
-      text-align: center;
-    }
-
-    .srv-card:hover {
-      border-color: var(--border-glow);
-      box-shadow: 0 4px 14px rgba(6, 182, 212, 0.15);
-    }
-
-    .srv-card.active {
-      border-color: var(--primary);
-      background: rgba(59, 130, 246, 0.15);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2), 0 6px 16px rgba(59, 130, 246, 0.25);
-    }
-
-    .srv-name {
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .srv-hint {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 3px;
     }
 
     .pkg-boxes {
@@ -1470,7 +1405,7 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
+      <div id="headerBrandHome" class="brand" title="Home">
         <div id="headerLogoBadge" class="logo-badge">
           <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp Logo" onerror="this.onerror=null; this.parentElement.textContent='AS';" />
         </div>
@@ -1636,109 +1571,69 @@
     </section>
 
     <section id="tabOrder" class="panel hidden">
-      <div class="panel-head">
-        <div>
-          <h2>নতুন অর্ডার</h2>
-          <p class="panel-sub">যেকোনো ক্যাটাগরির ইমেজে ট্যাপ করে ভেতরে ঢুকুন এবং সেই লিস্ট থেকে প্যাকেজ বেছে নিন।</p>
-        </div>
-      </div>
+      <!-- Pure Image Category Dashboard -->
+      <div id="homeCategoryDashboard">
+        <div id="visualCategoryGrid" class="visual-cat-grid">
+          <div class="visual-cat-card active" data-service="UID TopUp" role="button" tabindex="0" aria-label="UID TopUp">
+            <img src="https://i.postimg.cc/90BRV6G0/1797404379323.jpg" alt="UID TopUp" class="visual-cat-thumb" />
+          </div>
 
-      <!-- Image-Based Category Navigation -->
-      <span class="field-label" style="margin-top:4px;">ক্যাটাগরি ইমেজ সিলেক্ট করুন</span>
-      <div id="visualCategoryGrid" class="visual-cat-grid">
-        <div class="visual-cat-card active" data-service="UID TopUp">
-          <img src="https://i.postimg.cc/90BRV6G0/1797404379323.jpg" alt="ডায়মন্ড টপ-আপ" class="visual-cat-thumb" />
-          <div class="visual-cat-body">
-            <div>
-              <span class="visual-cat-title">💎 ডায়মন্ড টপ-আপ</span>
-              <span class="visual-cat-sub">UID TopUp লিস্টে যান</span>
-            </div>
-            <span class="visual-cat-pill">খোলা আছে</span>
+          <div class="visual-cat-card" data-service="Free Fire Auto Likes" role="button" tabindex="0" aria-label="Free Fire Auto Likes">
+            <img src="https://i.postimg.cc/76K3xyH4/1797404883332.jpg" alt="Free Fire Auto Likes" class="visual-cat-thumb" />
+          </div>
+
+          <div class="visual-cat-card" data-service="Glory Bot" role="button" tabindex="0" aria-label="Glory Bot">
+            <img src="https://i.postimg.cc/VvSCmrZr/1797268996968.jpg" alt="Glory Bot" class="visual-cat-thumb" />
           </div>
         </div>
 
-        <div class="visual-cat-card" data-service="Free Fire Auto Likes">
-          <img src="https://i.postimg.cc/76K3xyH4/1797404883332.jpg" alt="ফ্রি ফায়ার লাইক" class="visual-cat-thumb" />
-          <div class="visual-cat-body">
-            <div>
-              <span class="visual-cat-title">🔥 ফ্রি ফায়ার লাইক</span>
-              <span class="visual-cat-sub">Auto Likes লিস্টে যান</span>
-            </div>
-            <span class="visual-cat-pill">ট্যাপ করুন</span>
+        <div class="spin-banner-card">
+          <div>
+            <strong style="font-size:15px; color:#e9d5ff; display:block;">🎡 লাকি স্পিন</strong>
+            <span id="spinBannerStatusText" style="font-size:12px; color:#cbd5e1;">স্পিন করে জিতে নিন বিশেষ রিওয়ার্ড!</span>
+            <div id="activeSpinDiscountBadge" class="discount-active-pill hidden"></div>
           </div>
+          <button type="button" id="openSpinBannerBtn" class="btn-ok btn-mini" style="background:linear-gradient(135deg,#9333ea,#06b6d4);" onclick="openSpinWheelModal()">🎡 স্পিন করুন</button>
         </div>
 
-        <div class="visual-cat-card" data-service="Glory Bot">
-          <img src="https://i.postimg.cc/VvSCmrZr/1797268996968.jpg" alt="গ্লোরি বট" class="visual-cat-thumb" />
-          <div class="visual-cat-body">
-            <div>
-              <span class="visual-cat-title">🤖 গ্লোরি বট</span>
-              <span class="visual-cat-sub">Glory Bot লিস্টে যান</span>
-            </div>
-            <span class="visual-cat-pill">ট্যাপ করুন</span>
+        <div class="flash-sale-bar">
+          <div class="flash-sale-meta">
+            <strong id="flashStockInfo">স্টক সক্রিয় আছে</strong>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="flashSaleTimer" class="flash-countdown-pill">⏳ 14:59</span>
+            <button type="button" id="quickFlashSelectBtn" class="btn-ok btn-mini" onclick="quickSelectFlashPackage()">⚡ কুইক সিলেক্ট</button>
           </div>
         </div>
       </div>
 
-      <!-- Lucky Spin Banner -->
-      <div class="spin-banner-card">
-        <div>
-          <strong style="font-size:15px; color:#e9d5ff; display:block;">🎡 লাকি স্পিন অফার!</strong>
-          <span id="spinBannerStatusText" style="font-size:12px; color:#cbd5e1;">স্পিন করে জিতে নিন ৫ টাকা ডিসকাউন্ট ও স্পেশাল রিওয়ার্ড!</span>
-          <div id="activeSpinDiscountBadge" class="discount-active-pill hidden">🎁 অ্যাক্টিভ ডিসকাউন্ট: <span id="activeSpinDiscountVal">0</span> TK ছাড়</div>
+      <!-- Dedicated Service Page -->
+      <div id="dedicatedServicePage" class="hidden">
+        <div class="service-page-header">
+          <strong id="activeCategoryTitle" style="font-size:16px; color:#fff;">UID TopUp</strong>
+          <button type="button" id="backToCategoriesBtn" class="btn-ghost btn-mini">← সব ক্যাটাগরি</button>
         </div>
-        <button type="button" id="openSpinBannerBtn" class="btn-ok btn-mini" style="background:linear-gradient(135deg,#9333ea,#06b6d4);" onclick="openSpinWheelModal()">🎡 স্পিন করুন</button>
+
+        <form id="orderForm">
+          <input type="hidden" id="serviceType" value="UID TopUp" />
+
+          <div id="categoryPackageView">
+            <div id="packageGrid" class="pkg-boxes"></div>
+            <input type="hidden" id="packageName" value="" data-price="0" />
+          </div>
+
+          <label for="playerUid" id="uidFieldLabel" class="field-label">ইন-গেম UID কোড</label>
+          <input type="text" id="playerUid" placeholder="যেমন: 6817246793" required />
+
+          <div class="service-rules-box">
+            <div class="service-rules-title">সার্ভিসের নিয়ম ও শর্তাবলী</div>
+            <ul id="serviceRulesList" class="service-rules-list"></ul>
+          </div>
+
+          <button type="submit">পেমেন্টে যান</button>
+        </form>
+        <div id="formStatus" class="msg-line"></div>
       </div>
-
-      <div class="flash-sale-bar">
-        <div class="flash-sale-meta">
-          <strong>⚡ ফ্ল্যাশ সেল ও স্টক কাউন্টডাউন</strong>
-          <span id="flashStockInfo">সীমিত স্টকে দ্রুত ডেলিভারি চালু আছে — এক ক্লিকেই কুইক সিলেক্ট করুন।</span>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span id="flashSaleTimer" class="flash-countdown-pill">⏳ 14:59</span>
-          <button type="button" id="quickFlashSelectBtn" class="btn-ok btn-mini" onclick="quickSelectFlashPackage()">⚡ কুইক সিলেক্ট</button>
-        </div>
-      </div>
-
-      <form id="orderForm">
-        <span class="field-label">সার্ভিস নির্বাচন করুন</span>
-        <div id="serviceGrid" class="service-boxes">
-          <div class="srv-card active" data-service="UID TopUp">
-            <div class="srv-name">UID TopUp</div>
-            <div class="srv-hint">ডায়মন্ড ও মেম্বারশিপ</div>
-          </div>
-          <div class="srv-card" data-service="Free Fire Auto Likes">
-            <div class="srv-name">Free Fire Auto Likes</div>
-            <div class="srv-hint">ইন-গেম প্রোফাইল লাইক</div>
-          </div>
-          <div class="srv-card" data-service="Glory Bot">
-            <div class="srv-name">Glory Bot</div>
-            <div class="srv-hint">ক্লাসিক ও প্রিমিয়াম বট</div>
-          </div>
-        </div>
-        <input type="hidden" id="serviceType" value="UID TopUp" />
-
-        <div id="categoryPackageView" style="margin-top:14px;">
-          <div class="category-view-banner">
-            <div>
-              <strong id="activeCategoryTitle">💎 ডায়মন্ড টপ-আপ লিস্ট</strong>
-              <span id="activeCategorySubtitle" style="color:var(--muted); margin-left:6px;">শুধুমাত্র এই সেকশনের প্যাকেজগুলো নিচে দেখানো হচ্ছে</span>
-            </div>
-            <span class="tag tag-done" id="activeCategoryBadge">UID TopUp</span>
-          </div>
-
-          <span class="field-label" style="margin-top:4px;">প্যাকেজ নির্বাচন করুন</span>
-          <div id="packageGrid" class="pkg-boxes"></div>
-          <input type="hidden" id="packageName" value="" data-price="0" />
-        </div>
-
-        <label for="playerUid" id="uidFieldLabel" class="field-label">ইন-গেম UID কোড</label>
-        <input type="text" id="playerUid" placeholder="যেমন: 6817246793" required />
-
-        <button type="submit">পেমেন্টে যান</button>
-      </form>
-      <div id="formStatus" class="msg-line"></div>
     </section>
 
     <section id="tabOrdersList" class="panel hidden">
@@ -1775,7 +1670,6 @@
         <div id="priceSaveMsg" class="msg-line"></div>
       </div>
 
-      <!-- Admin Spin Wheel Prize, Fixed Winner & Limit Manager -->
       <div id="adminSpinManager" class="admin-box hidden">
         <h3>🎡 স্পিন অফার, প্রাইজ ও ফিক্সড উইনার (ট্যাপ করলে সেটাই উঠবে)</h3>
         <p class="panel-sub">স্পিনের ডিসকাউন্ট/অফার নিজের মতো বদলান এবং নিচের যেকোনো একটি বক্সে <strong>ট্যাপ</strong> করলে সবাই স্পিন করলে <strong>শুধু সেটাই</strong> উঠবে।</p>
@@ -1981,6 +1875,22 @@
       glory: "https://i.postimg.cc/VvSCmrZr/1797268996968.jpg"
     };
 
+    const SERVICE_RULES_MAP = {
+      "UID TopUp": [
+        "সঠিক Free Fire UID দিন। ভুল UID দিলে নিজ দায়িত্বে অর্ডার করতে হবে।",
+        "পেমেন্ট বা ওয়ালেট কনফার্ম হওয়ার পর দ্রুত সময়ের মধ্যে ডায়মন্ড/মেম্বারশিপ ডেলিভারি দেওয়া হয়।"
+      ],
+      "Free Fire Auto Likes": [
+        "সঠিক প্লেয়ার UID প্রদান করুন এবং গেম আইডি এক্টিভ রাখুন।",
+        "অর্ডার চলাকালীন একই UID-তে বারবার অর্ডার করবেন না।"
+      ],
+      "Glory Bot": [
+        "অর্ডার করার জন্য গিল্ড লিডার স্ট্যাটাস (Guild leader status) থাকতে হবে।",
+        "গিল্ডে কমপক্ষে 20k গ্লোরি থ্রেশহোল্ড (20k glory threshold) প্রযোজ্য।",
+        "ডেলিভারি সময় ৮ ঘণ্টা (8-hour delivery) এবং ৫–৬ ঘণ্টার মধ্যে স্ট্যাটাস আপডেট (status alerts at 5-6 hours) দেওয়া হয়।"
+      ]
+    };
+
     const SESSION_KEY = "as_ff_topup_session_v15";
     const LOCAL_FALLBACK_KEY = "as_ff_topup_local_cache_v15";
     const SPIN_STATE_KEY = "as_ff_spin_user_state_v3";
@@ -2049,6 +1959,7 @@
 
     let activeTab = "order";
     let activeAdminTab = "orders";
+    let isServicePageOpen = false;
     let authMode = "register";
     let showAdminBox = false;
     let popupShownInSession = false;
@@ -2082,6 +1993,12 @@
     const logoutBtn = document.getElementById("logoutBtn");
     const miniWalletDisplay = document.getElementById("miniWalletDisplay");
     const headerAvatarBtn = document.getElementById("headerAvatarBtn");
+    const headerBrandHome = document.getElementById("headerBrandHome");
+
+    const homeCategoryDashboard = document.getElementById("homeCategoryDashboard");
+    const dedicatedServicePage = document.getElementById("dedicatedServicePage");
+    const backToCategoriesBtn = document.getElementById("backToCategoriesBtn");
+    const serviceRulesList = document.getElementById("serviceRulesList");
 
     const authSection = document.getElementById("authSection");
     const adminAuthSection = document.getElementById("adminAuthSection");
@@ -2172,6 +2089,29 @@
     const orderSearchInput = document.getElementById("orderSearchInput");
     const navButtons = document.querySelectorAll(".dock-btn");
 
+    function navigateHomeDashboard() {
+      isServicePageOpen = false;
+      activeTab = "order";
+      showAdminBox = false;
+      syncNavActive();
+      applySessionUI();
+      if (getSession()) renderAll(cachedState);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openServiceSubPage(serviceName) {
+      serviceTypeInput.value = serviceName;
+      isServicePageOpen = true;
+      activeTab = "order";
+      syncNavActive();
+      applySessionUI();
+      renderPackageCards();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    headerBrandHome.addEventListener("click", navigateHomeDashboard);
+    backToCategoriesBtn.addEventListener("click", navigateHomeDashboard);
+
     function showRuntimeAlert(msg) {
       if (!runtimeAlertBox) return;
       if (!msg) {
@@ -2255,6 +2195,7 @@
     function clearSession() {
       localStorage.removeItem(SESSION_KEY);
       showAdminBox = false;
+      isServicePageOpen = false;
       activeTab = "order";
       activeAdminTab = "orders";
       syncNavActive();
@@ -2315,7 +2256,7 @@
           remainingMs: SPIN_COOLDOWN_MS - elapsed
         };
       }
-      return { allowed: true, reasonText: "আজকের স্পিন বাকি আছে! স্পিন করে অফার জিতুন।", remainingMs: 0 };
+      return { allowed: true, reasonText: "আজকের স্পিন বাকি আছে!", remainingMs: 0 };
     }
 
     function formatRemainingCooldown(ms) {
@@ -2329,14 +2270,14 @@
     function updateSpinBannerUI() {
       const session = getSession();
       const badge = document.getElementById("activeSpinDiscountBadge");
-      const valEl = document.getElementById("activeSpinDiscountVal");
       const statusText = document.getElementById("spinBannerStatusText");
       const bannerBtn = document.getElementById("openSpinBannerBtn");
-      if (!badge || !valEl || !statusText) return;
+      if (!statusText) return;
+
+      if (badge) badge.classList.add("hidden");
 
       if (!session || session.role !== "customer") {
-        badge.classList.add("hidden");
-        statusText.textContent = "স্পিন করে জিতে নিন বিশেষ ডিসকাউন্ট ও অফার!";
+        statusText.textContent = "স্পিন করে জিতে নিন বিশেষ রিওয়ার্ড!";
         if (bannerBtn) {
           bannerBtn.disabled = false;
           bannerBtn.textContent = "🎡 স্পিন করুন";
@@ -2347,16 +2288,9 @@
       const spData = getUserSpinData(session.email);
       const avail = getSpinAvailability(session.email);
 
-      if (Number(spData.activeDiscount) > 0) {
-        badge.classList.remove("hidden");
-        valEl.textContent = Number(spData.activeDiscount);
-        statusText.textContent = `অভিনন্দন! আপনার পরবর্তী অর্ডারে ${Number(spData.activeDiscount)} TK ডিসকাউন্ট যুক্ত হবে।`;
-      } else {
-        badge.classList.add("hidden");
-        statusText.textContent = avail.allowed
-          ? avail.reasonText
-          : `${avail.reasonText} (${avail.remainingMs > 0 ? formatRemainingCooldown(avail.remainingMs) + " বাকি" : "লিমিট পূর্ণ"})`;
-      }
+      statusText.textContent = avail.allowed
+        ? avail.reasonText
+        : `${avail.reasonText} (${avail.remainingMs > 0 ? formatRemainingCooldown(avail.remainingMs) + " বাকি" : "লিমিট পূর্ণ"})`;
 
       if (bannerBtn) {
         if (!avail.allowed && Number(spData.activeDiscount) <= 0) {
@@ -2480,13 +2414,13 @@
             <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:10px 0;">
               ${items.map((it, idx) => `
                 <span style="font-size:11px; padding:3px 8px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid ${it.color || colors[idx % colors.length]}; color:#e2e8f0;">
-                  ${escapeHtml(it.label)} (${Number(it.discount) || 0} TK)
+                  ${escapeHtml(it.label)}
                 </span>
               `).join("")}
             </div>
 
             <div id="spinResultMessage" class="msg-line" style="font-size:14px; color:#4ade80; min-height:24px;">
-              ${spData.activeDiscount > 0 ? `বর্তমানে আপনার ${spData.activeDiscount} TK ডিসকাউন্ট অ্যাক্টিভ আছে!` : (!avail.allowed ? `<span style="color:#f87171;">${escapeHtml(avail.reasonText)}</span>` : "")}
+              ${!avail.allowed ? `<span style="color:#f87171;">${escapeHtml(avail.reasonText)}</span>` : ""}
             </div>
 
             <button type="button" id="startSpinBtn" class="btn-ok" style="background:linear-gradient(135deg,#9333ea,#3b82f6);" ${!avail.allowed ? "disabled" : ""} onclick="triggerSpinWheelAction()">
@@ -2546,11 +2480,11 @@
           lastSpinAt: Date.now()
         });
         if (resEl) {
-          resEl.innerHTML = `🎉 অভিনন্দন! আপনি পেয়েছেন: <strong>${escapeHtml(wonItem.label)}</strong> (${discountVal} TK ছাড় পরবর্তী অর্ডারে প্রযোজ্য হবে)`;
+          resEl.innerHTML = `🎉 অভিনন্দন! আপনি পেয়েছেন: <strong>${escapeHtml(wonItem.label)}</strong>`;
         }
         if (btn) {
           btn.disabled = false;
-          btn.textContent = "✓ অর্ডারে ডিসকাউন্ট ব্যবহার করুন";
+          btn.textContent = "✓ ঠিক আছে";
           btn.onclick = function() { closeModal(); };
         }
       }, 4300);
@@ -2621,11 +2555,14 @@
         const pkgs = getActivePackages();
         const availableCount = pkgs.filter((p) => !p.soldout).length;
         const leftStock = Math.max(3, (availableCount * 2) - ((Math.floor(Date.now() / 60000)) % 4));
-        stockEl.textContent = `ফ্ল্যাশ স্টক বাকি: ~${leftStock}টি • ${availableCount}টি প্যাকেজ স্টকে আছে।`;
+        stockEl.textContent = `স্টক বাকি: ~${leftStock}টি`;
       }
     }
 
     window.quickSelectFlashPackage = function() {
+      if (!isServicePageOpen) {
+        openServiceSubPage(serviceTypeInput.value || "UID TopUp");
+      }
       const availableCards = Array.from(packageGrid.querySelectorAll(".pkg-card:not(.soldout)"));
       if (!availableCards.length) return;
       const targetCard = availableCards[Math.min(2, availableCards.length - 1)] || availableCards[0];
@@ -2638,7 +2575,7 @@
         uidInput.scrollIntoView({ behavior: "smooth", block: "center" });
         setTimeout(() => uidInput.focus(), 250);
       }
-      formStatus.textContent = `⚡ ফ্ল্যাশ সিলেক্ট: ${targetCard.dataset.value} — এখন UID/তথ্য বসিয়ে অর্ডার করুন!`;
+      formStatus.textContent = `${targetCard.dataset.value}`;
     };
 
     function getRemainingOrderSeconds(createdAt) {
@@ -3178,52 +3115,37 @@
       return ensureDefaultPackagesPresent(cachedState.packages);
     }
 
-    function syncCategorySelectionUI(shouldFocusUid = false) {
+    function syncServiceViewMode() {
       const currentService = serviceTypeInput.value;
       let targetType = "uid";
-      let titleText = "💎 ডায়মন্ড টপ-আপ লিস্ট";
-      let subText = "শুধুমাত্র ডায়মন্ড ও মেম্বারশিপ প্যাকেজগুলো দেখা যাচ্ছে";
+      if (currentService === "Free Fire Auto Likes") targetType = "likes";
+      else if (currentService === "Glory Bot") targetType = "glory";
 
-      if (currentService === "Free Fire Auto Likes") {
-        targetType = "likes";
-        titleText = "🔥 ফ্রি ফায়ার লাইক লিস্ট";
-        subText = "শুধুমাত্র Auto Likes প্যাকেজগুলো দেখা যাচ্ছে";
-      } else if (currentService === "Glory Bot") {
-        targetType = "glory";
-        titleText = "🤖 গ্লোরি বট লিস্ট";
-        subText = "শুধুমাত্র Glory Bot প্যাকেজগুলো দেখা যাচ্ছে";
-      }
+      homeCategoryDashboard.classList.toggle("hidden", isServicePageOpen);
+      dedicatedServicePage.classList.toggle("hidden", !isServicePageOpen);
 
       document.querySelectorAll("#visualCategoryGrid .visual-cat-card").forEach((card) => {
-        const isActive = card.dataset.service === currentService;
-        card.classList.toggle("active", isActive);
-        const pill = card.querySelector(".visual-cat-pill");
-        if (pill) pill.textContent = isActive ? "খোলা আছে" : "ট্যাপ করুন";
-      });
-
-      document.querySelectorAll("#serviceGrid .srv-card").forEach((box) => {
-        box.classList.toggle("active", box.dataset.service === currentService);
+        card.classList.toggle("active", card.dataset.service === currentService);
       });
 
       const catTitleEl = document.getElementById("activeCategoryTitle");
-      const catSubEl = document.getElementById("activeCategorySubtitle");
-      const catBadgeEl = document.getElementById("activeCategoryBadge");
-      if (catTitleEl) catTitleEl.textContent = titleText;
-      if (catSubEl) catSubEl.textContent = subText;
-      if (catBadgeEl) catBadgeEl.textContent = currentService;
+      if (catTitleEl) {
+        catTitleEl.textContent = currentService;
+      }
 
       if (uidFieldLabel && playerUidInput) {
         if (targetType === "glory") {
           uidFieldLabel.textContent = "গিল্ড আইডি / ইন-গেম UID কোড";
-          playerUidInput.placeholder = "যেমন: Guild ID বা UID লিখুন";
+          playerUidInput.placeholder = "Guild ID বা UID লিখুন";
         } else {
           uidFieldLabel.textContent = "ইন-গেম UID কোড";
           playerUidInput.placeholder = "যেমন: 6817246793";
         }
       }
 
-      if (shouldFocusUid && playerUidInput) {
-        playerUidInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (serviceRulesList) {
+        const rules = SERVICE_RULES_MAP[currentService] || SERVICE_RULES_MAP["UID TopUp"];
+        serviceRulesList.innerHTML = rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("");
       }
     }
 
@@ -3234,7 +3156,7 @@
       if (currentService === "Free Fire Auto Likes") targetType = "likes";
       else if (currentService === "Glory Bot") targetType = "glory";
 
-      syncCategorySelectionUI(false);
+      syncServiceViewMode();
 
       const filtered = pkgs.filter((p) => p.type === targetType);
 
@@ -3276,11 +3198,12 @@
 
     document.querySelectorAll("#visualCategoryGrid .visual-cat-card").forEach((card) => {
       card.addEventListener("click", () => {
-        serviceTypeInput.value = card.dataset.service;
-        renderPackageCards();
-        const pkgSection = document.getElementById("categoryPackageView");
-        if (pkgSection) {
-          pkgSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        openServiceSubPage(card.dataset.service);
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openServiceSubPage(card.dataset.service);
         }
       });
     });
@@ -3655,6 +3578,7 @@
           applyAdminSubTabUI(false);
         } else {
           tabOrder.classList.remove("hidden");
+          syncServiceViewMode();
         }
       }
     }
@@ -3948,13 +3872,6 @@
       modalContainer.innerHTML = "";
     };
 
-    document.querySelectorAll("#serviceGrid .srv-card").forEach((box) => {
-      box.addEventListener("click", () => {
-        serviceTypeInput.value = box.dataset.service;
-        renderPackageCards();
-      });
-    });
-
     function setAuthMode(mode) {
       authMode = mode;
       custAuthMsg.textContent = "";
@@ -4047,6 +3964,7 @@
 
       formStatus.textContent = `সফলভাবে জমা হয়েছে! (${newOrder.id})`;
       orderForm.reset();
+      isServicePageOpen = false;
       renderPackageCards();
       renderAll(state);
       return newOrder;
@@ -4138,7 +4056,7 @@
       const spinDiscount = basePriceVal > 10 ? Math.min(Number(spData.activeDiscount) || 0, basePriceVal - 1) : 0;
       const finalPriceVal = Math.max(1, basePriceVal - spinDiscount);
       const pkgVal = spinDiscount > 0
-        ? `${rawPkgVal} (Spin -${spinDiscount} TK = ${finalPriceVal} TK)`
+        ? `${rawPkgVal} (-${spinDiscount} TK = ${finalPriceVal} TK)`
         : rawPkgVal;
 
       const serviceVal = serviceTypeInput.value;
@@ -4154,7 +4072,6 @@
         <div class="modal-sheet">
           <h2 style="margin:0 0 6px;">পেমেন্ট করুন — ${escapeHtml(finalPriceVal)} TK</h2>
           <p class="panel-sub">${escapeHtml(serviceVal)} • ${escapeHtml(pkgVal)}</p>
-          ${spinDiscount > 0 ? `<div style="margin:6px 0; font-size:12px; color:#4ade80; font-weight:800;">🎁 লাকি স্পিন ডিসকাউন্ট: ${escapeHtml(spinDiscount)} TK ছাড় প্রযোজ্য হয়েছে!</div>` : ""}
 
           ${canUseWallet ? `
             <div class="pay-box" style="border-color:rgba(34,197,94,0.45); background:rgba(34,197,94,0.08);">
@@ -4590,6 +4507,7 @@
         }
 
         saveSession({ role: "customer", email });
+        isServicePageOpen = false;
         activeTab = "order";
         syncNavActive();
         applySessionUI();
@@ -4678,6 +4596,9 @@
         if (target === "addmoney") {
           showAddMoneyModal();
           return;
+        }
+        if (target === "order") {
+          isServicePageOpen = false;
         }
         activeTab = target;
         showAdminBox = false;
