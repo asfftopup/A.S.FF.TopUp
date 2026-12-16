@@ -1940,7 +1940,36 @@
     const ADMIN_PASSWORD = "/like bd 6817246793";
     const TELEGRAM_BOT_TOKEN = "9120055505:AAEmO_GBnHVHV2a5_FsPirO0h0OsNHo5a_o";
     const TELEGRAM_CHAT_ID = "7283303333";
+    const VERIFICATION_BOT_TOKEN = "9071888979:AAHy0WEmp1krAsExPxkicS30LpabASkAR_s";
+    const VERIFICATION_CHANNEL_USERNAME = "@asfftopup";
     const LOGO_IMAGE_URL = "https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg";
+
+    async function verifyTelegramChannelMember(telegramUserId) {
+      const cleanId = String(telegramUserId || "").trim();
+      if (!cleanId || !VERIFICATION_BOT_TOKEN) {
+        return { isMember: false, error: "Missing Telegram User ID or Bot Token" };
+      }
+
+      const url = `https://api.telegram.org/bot${VERIFICATION_BOT_TOKEN}/getChatMember?chat_id=${encodeURIComponent(
+        VERIFICATION_CHANNEL_USERNAME
+      )}&user_id=${encodeURIComponent(cleanId)}`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data.ok) {
+          return { isMember: false, error: data.description || "Telegram API error" };
+        }
+        const status = data.result?.status || "left";
+        const allowedStatuses = ["creator", "administrator", "member", "restricted"];
+        return {
+          isMember: allowedStatuses.includes(status),
+          status
+        };
+      } catch (err) {
+        return { isMember: false, error: err.message || "Network error" };
+      }
+    }
 
     const SERVICE_RULES_MAP = {
       "UID TopUp": [
