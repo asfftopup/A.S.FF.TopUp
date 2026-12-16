@@ -422,6 +422,104 @@
       color: var(--muted);
     }
 
+    /* Image-based Category Navigation Cards */
+    .visual-cat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .visual-cat-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .visual-cat-card {
+      position: relative;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      text-align: left;
+    }
+
+    .visual-cat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-glow);
+    }
+
+    .visual-cat-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.24), 0 10px 24px rgba(6, 182, 212, 0.22);
+    }
+
+    .visual-cat-thumb {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+
+    .visual-cat-body {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(18, 26, 47, 0.96), rgba(11, 16, 32, 0.98));
+    }
+
+    .visual-cat-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      display: block;
+    }
+
+    .visual-cat-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .visual-cat-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      white-space: nowrap;
+    }
+
+    .visual-cat-card.active .visual-cat-pill {
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .category-view-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+
     /* Lucky Spin Card Styling */
     .spin-banner-card {
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(6, 182, 212, 0.16));
@@ -1541,7 +1639,44 @@
       <div class="panel-head">
         <div>
           <h2>নতুন অর্ডার</h2>
-          <p class="panel-sub">সার্ভিস ও প্যাকেজ বক্স সিলেক্ট করে UID দিন।</p>
+          <p class="panel-sub">যেকোনো ক্যাটাগরির ইমেজে ট্যাপ করে ভেতরে ঢুকুন এবং সেই লিস্ট থেকে প্যাকেজ বেছে নিন।</p>
+        </div>
+      </div>
+
+      <!-- Image-Based Category Navigation -->
+      <span class="field-label" style="margin-top:4px;">ক্যাটাগরি ইমেজ সিলেক্ট করুন</span>
+      <div id="visualCategoryGrid" class="visual-cat-grid">
+        <div class="visual-cat-card active" data-service="UID TopUp">
+          <img src="https://i.postimg.cc/tTQfhWWY/1797404379323.jpg" alt="ডায়মন্ড টপ-আপ" class="visual-cat-thumb" />
+          <div class="visual-cat-body">
+            <div>
+              <span class="visual-cat-title">💎 ডায়মন্ড টপ-আপ</span>
+              <span class="visual-cat-sub">UID TopUp লিস্টে যান</span>
+            </div>
+            <span class="visual-cat-pill">খোলা আছে</span>
+          </div>
+        </div>
+
+        <div class="visual-cat-card" data-service="Free Fire Auto Likes">
+          <img src="https://i.postimg.cc/76K3xyH4/1797404883332.jpg" alt="ফ্রি ফায়ার লাইক" class="visual-cat-thumb" />
+          <div class="visual-cat-body">
+            <div>
+              <span class="visual-cat-title">🔥 ফ্রি ফায়ার লাইক</span>
+              <span class="visual-cat-sub">Auto Likes লিস্টে যান</span>
+            </div>
+            <span class="visual-cat-pill">ট্যাপ করুন</span>
+          </div>
+        </div>
+
+        <div class="visual-cat-card" data-service="Glory Bot">
+          <img src="https://i.postimg.cc/VvSCmrZr/1797268996968.jpg" alt="গ্লোরি বট" class="visual-cat-thumb" />
+          <div class="visual-cat-body">
+            <div>
+              <span class="visual-cat-title">🤖 গ্লোরি বট</span>
+              <span class="visual-cat-sub">Glory Bot লিস্টে যান</span>
+            </div>
+            <span class="visual-cat-pill">ট্যাপ করুন</span>
+          </div>
         </div>
       </div>
 
@@ -1584,9 +1719,19 @@
         </div>
         <input type="hidden" id="serviceType" value="UID TopUp" />
 
-        <span class="field-label">প্যাকেজ নির্বাচন করুন</span>
-        <div id="packageGrid" class="pkg-boxes"></div>
-        <input type="hidden" id="packageName" value="" data-price="0" />
+        <div id="categoryPackageView" style="margin-top:14px;">
+          <div class="category-view-banner">
+            <div>
+              <strong id="activeCategoryTitle">💎 ডায়মন্ড টপ-আপ লিস্ট</strong>
+              <span id="activeCategorySubtitle" style="color:var(--muted); margin-left:6px;">শুধুমাত্র এই সেকশনের প্যাকেজগুলো নিচে দেখানো হচ্ছে</span>
+            </div>
+            <span class="tag tag-done" id="activeCategoryBadge">UID TopUp</span>
+          </div>
+
+          <span class="field-label" style="margin-top:4px;">প্যাকেজ নির্বাচন করুন</span>
+          <div id="packageGrid" class="pkg-boxes"></div>
+          <input type="hidden" id="packageName" value="" data-price="0" />
+        </div>
 
         <label for="playerUid" id="uidFieldLabel" class="field-label">ইন-গেম UID কোড</label>
         <input type="text" id="playerUid" placeholder="যেমন: 6817246793" required />
@@ -1829,6 +1974,12 @@
     const TELEGRAM_BOT_TOKEN = "9120055505:AAEmO_GBnHVHV2a5_FsPirO0h0OsNHo5a_o";
     const TELEGRAM_CHAT_ID = "7283303333";
     const LOGO_IMAGE_URL = "https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg";
+
+    const CATEGORY_IMAGES = {
+      uid: "https://i.postimg.cc/tTQfhWWY/1797404379323.jpg",
+      likes: "https://i.postimg.cc/76K3xyH4/1797404883332.jpg",
+      glory: "https://i.postimg.cc/VvSCmrZr/1797268996968.jpg"
+    };
 
     const SESSION_KEY = "as_ff_topup_session_v15";
     const LOCAL_FALLBACK_KEY = "as_ff_topup_local_cache_v15";
@@ -3027,12 +3178,39 @@
       return ensureDefaultPackagesPresent(cachedState.packages);
     }
 
-    function renderPackageCards() {
-      const pkgs = getActivePackages();
+    function syncCategorySelectionUI(shouldFocusUid = false) {
       const currentService = serviceTypeInput.value;
       let targetType = "uid";
-      if (currentService === "Free Fire Auto Likes") targetType = "likes";
-      else if (currentService === "Glory Bot") targetType = "glory";
+      let titleText = "💎 ডায়মন্ড টপ-আপ লিস্ট";
+      let subText = "শুধুমাত্র ডায়মন্ড ও মেম্বারশিপ প্যাকেজগুলো দেখা যাচ্ছে";
+
+      if (currentService === "Free Fire Auto Likes") {
+        targetType = "likes";
+        titleText = "🔥 ফ্রি ফায়ার লাইক লিস্ট";
+        subText = "শুধুমাত্র Auto Likes প্যাকেজগুলো দেখা যাচ্ছে";
+      } else if (currentService === "Glory Bot") {
+        targetType = "glory";
+        titleText = "🤖 গ্লোরি বট লিস্ট";
+        subText = "শুধুমাত্র Glory Bot প্যাকেজগুলো দেখা যাচ্ছে";
+      }
+
+      document.querySelectorAll("#visualCategoryGrid .visual-cat-card").forEach((card) => {
+        const isActive = card.dataset.service === currentService;
+        card.classList.toggle("active", isActive);
+        const pill = card.querySelector(".visual-cat-pill");
+        if (pill) pill.textContent = isActive ? "খোলা আছে" : "ট্যাপ করুন";
+      });
+
+      document.querySelectorAll("#serviceGrid .srv-card").forEach((box) => {
+        box.classList.toggle("active", box.dataset.service === currentService);
+      });
+
+      const catTitleEl = document.getElementById("activeCategoryTitle");
+      const catSubEl = document.getElementById("activeCategorySubtitle");
+      const catBadgeEl = document.getElementById("activeCategoryBadge");
+      if (catTitleEl) catTitleEl.textContent = titleText;
+      if (catSubEl) catSubEl.textContent = subText;
+      if (catBadgeEl) catBadgeEl.textContent = currentService;
 
       if (uidFieldLabel && playerUidInput) {
         if (targetType === "glory") {
@@ -3043,6 +3221,20 @@
           playerUidInput.placeholder = "যেমন: 6817246793";
         }
       }
+
+      if (shouldFocusUid && playerUidInput) {
+        playerUidInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function renderPackageCards() {
+      const pkgs = getActivePackages();
+      const currentService = serviceTypeInput.value;
+      let targetType = "uid";
+      if (currentService === "Free Fire Auto Likes") targetType = "likes";
+      else if (currentService === "Glory Bot") targetType = "glory";
+
+      syncCategorySelectionUI(false);
 
       const filtered = pkgs.filter((p) => p.type === targetType);
 
@@ -3081,6 +3273,17 @@
 
       updateFlashSaleBar();
     }
+
+    document.querySelectorAll("#visualCategoryGrid .visual-cat-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        serviceTypeInput.value = card.dataset.service;
+        renderPackageCards();
+        const pkgSection = document.getElementById("categoryPackageView");
+        if (pkgSection) {
+          pkgSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
 
     function renderPriceEditor() {
       const pkgs = getActivePackages();
@@ -3747,8 +3950,6 @@
 
     document.querySelectorAll("#serviceGrid .srv-card").forEach((box) => {
       box.addEventListener("click", () => {
-        document.querySelectorAll("#serviceGrid .srv-card").forEach((b) => b.classList.remove("active"));
-        box.classList.add("active");
         serviceTypeInput.value = box.dataset.service;
         renderPackageCards();
       });
