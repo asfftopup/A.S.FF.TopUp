@@ -294,41 +294,125 @@
       margin-bottom: 6px;
     }
 
-    .flash-sale-bar {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(239, 68, 68, 0.16));
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+    /* Prominent Top Hero Cards: Lucky Spin & Flash Sale */
+    .top-promo-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .top-promo-stack {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .hero-spin-card {
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.24), rgba(59, 130, 246, 0.22), rgba(6, 182, 212, 0.18));
+      border: 2px solid rgba(168, 85, 247, 0.6);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 12px 30px rgba(147, 51, 234, 0.22);
+    }
+
+    .hero-spin-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-spin-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #9333ea, #06b6d4);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(147, 51, 234, 0.45);
+    }
+
+    .hero-spin-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      margin: 0 0 4px;
+    }
+
+    .hero-spin-sub {
+      font-size: 13px;
+      color: #e9d5ff;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .hero-spin-btn {
+      margin-top: 0;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 900;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #9333ea, #2563eb, #06b6d4);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    }
+
+    .hero-flash-card {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(239, 68, 68, 0.2));
+      border: 2px solid rgba(245, 158, 11, 0.6);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.16);
+    }
+
+    .hero-flash-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .flash-sale-meta strong {
-      display: block;
-      font-size: 14px;
+    .hero-flash-title {
+      font-size: 19px;
+      font-weight: 900;
       color: #fde68a;
-    }
-
-    .flash-sale-meta span {
-      display: block;
-      font-size: 12px;
-      color: #e2e8f0;
-      margin-top: 2px;
+      margin: 0;
     }
 
     .flash-countdown-pill {
-      background: rgba(239, 68, 68, 0.22);
-      border: 1px solid rgba(248, 113, 113, 0.45);
+      background: rgba(239, 68, 68, 0.28);
+      border: 1px solid rgba(248, 113, 113, 0.6);
       color: #fca5a5;
-      font-weight: 800;
-      font-size: 12px;
-      padding: 5px 10px;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 6px 12px;
       border-radius: 999px;
       white-space: nowrap;
+    }
+
+    .hero-flash-stock {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .hero-flash-btn {
+      margin-top: 0;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 900;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
     }
 
     .quick-social-grid {
@@ -505,21 +589,6 @@
 
     .service-rules-list li {
       margin-bottom: 4px;
-    }
-
-    /* Lucky Spin Card Styling (Discount badges hidden for customer) */
-    .spin-banner-card {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(6, 182, 212, 0.16));
-      border: 1.5px solid rgba(168, 85, 247, 0.45);
-      border-radius: 15px;
-      padding: 15px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.14);
     }
 
     .discount-active-pill,
@@ -1571,8 +1640,31 @@
     </section>
 
     <section id="tabOrder" class="panel hidden">
-      <!-- Pure Image Category Dashboard -->
+      <!-- Home Dashboard: Big Spin & Flash Sale on Top, then Categories -->
       <div id="homeCategoryDashboard">
+        <div class="top-promo-stack">
+          <div class="hero-spin-card">
+            <div class="hero-spin-top">
+              <div class="hero-spin-icon">🎡</div>
+              <div>
+                <h2 class="hero-spin-title">লাকি স্পিন হুইল</h2>
+                <p id="spinBannerStatusText" class="hero-spin-sub">চ্যানেল/গ্রুপে জয়েন করে স্পিন করুন এবং আকর্ষণীয় রিওয়ার্ড জিতে নিন!</p>
+              </div>
+            </div>
+            <div id="activeSpinDiscountBadge" class="discount-active-pill hidden"></div>
+            <button type="button" id="openSpinBannerBtn" class="hero-spin-btn" onclick="openSpinWheelModal()">🎡 এখনই স্পিন করুন</button>
+          </div>
+
+          <div class="hero-flash-card">
+            <div class="hero-flash-head">
+              <h2 class="hero-flash-title">⚡ ফ্ল্যাশ সেল</h2>
+              <span id="flashSaleTimer" class="flash-countdown-pill">⏳ 14:59</span>
+            </div>
+            <div id="flashStockInfo" class="hero-flash-stock">স্টক সক্রিয় আছে</div>
+            <button type="button" id="quickFlashSelectBtn" class="hero-flash-btn" onclick="quickSelectFlashPackage()">⚡ কুইক সিলেক্ট প্যাকেজ</button>
+          </div>
+        </div>
+
         <div id="visualCategoryGrid" class="visual-cat-grid">
           <div class="visual-cat-card active" data-service="UID TopUp" role="button" tabindex="0" aria-label="UID TopUp">
             <img src="https://i.postimg.cc/90BRV6G0/1797404379323.jpg" alt="UID TopUp" class="visual-cat-thumb" />
@@ -1584,25 +1676,6 @@
 
           <div class="visual-cat-card" data-service="Glory Bot" role="button" tabindex="0" aria-label="Glory Bot">
             <img src="https://i.postimg.cc/VvSCmrZr/1797268996968.jpg" alt="Glory Bot" class="visual-cat-thumb" />
-          </div>
-        </div>
-
-        <div class="spin-banner-card">
-          <div>
-            <strong style="font-size:15px; color:#e9d5ff; display:block;">🎡 লাকি স্পিন</strong>
-            <span id="spinBannerStatusText" style="font-size:12px; color:#cbd5e1;">স্পিন করে জিতে নিন বিশেষ রিওয়ার্ড!</span>
-            <div id="activeSpinDiscountBadge" class="discount-active-pill hidden"></div>
-          </div>
-          <button type="button" id="openSpinBannerBtn" class="btn-ok btn-mini" style="background:linear-gradient(135deg,#9333ea,#06b6d4);" onclick="openSpinWheelModal()">🎡 স্পিন করুন</button>
-        </div>
-
-        <div class="flash-sale-bar">
-          <div class="flash-sale-meta">
-            <strong id="flashStockInfo">স্টক সক্রিয় আছে</strong>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span id="flashSaleTimer" class="flash-countdown-pill">⏳ 14:59</span>
-            <button type="button" id="quickFlashSelectBtn" class="btn-ok btn-mini" onclick="quickSelectFlashPackage()">⚡ কুইক সিলেক্ট</button>
           </div>
         </div>
       </div>
@@ -1729,7 +1802,7 @@
           <label for="adminTgSupportUrl" class="field-label">Telegram Support লিঙ্ক</label>
           <input type="text" id="adminTgSupportUrl" placeholder="https://t.me/..." required />
 
-          <label for="adminTgGroupUrl" class="field-label">Telegram Join Group লিঙ্ক (স্পিনের জন্য বাধ্যতামূলক)</label>
+          <label for="adminTgGroupUrl" class="field-label">Telegram Channel / Group লিঙ্ক (স্পিনের জন্য বাধ্যতামূলক)</label>
           <input type="text" id="adminTgGroupUrl" placeholder="https://t.me/..." required />
 
           <label for="adminFbPageUrl" class="field-label">Facebook Page লিঙ্ক</label>
@@ -1869,12 +1942,6 @@
     const TELEGRAM_CHAT_ID = "7283303333";
     const LOGO_IMAGE_URL = "https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg";
 
-    const CATEGORY_IMAGES = {
-      uid: "https://i.postimg.cc/90BRV6G0/1797404379323.jpg",
-      likes: "https://i.postimg.cc/76K3xyH4/1797404883332.jpg",
-      glory: "https://i.postimg.cc/VvSCmrZr/1797268996968.jpg"
-    };
-
     const SERVICE_RULES_MAP = {
       "UID TopUp": [
         "সঠিক Free Fire UID দিন। ভুল UID দিলে নিজ দায়িত্বে অর্ডার করতে হবে।",
@@ -1893,13 +1960,15 @@
 
     const SESSION_KEY = "as_ff_topup_session_v15";
     const LOCAL_FALLBACK_KEY = "as_ff_topup_local_cache_v15";
-    const SPIN_STATE_KEY = "as_ff_spin_user_state_v3";
+    const SPIN_STATE_KEY = "as_ff_spin_user_state_v4";
 
     const PROCESSING_DURATION_MS = 5000;
     const ORDER_TIMEOUT_DURATION_MS = 180000;
     const FLASH_SALE_CYCLE_SECONDS = 900;
     const LIVE_SYNC_INTERVAL_MS = 12000;
     const SPIN_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+    const REQUIRED_TG_VISIT_SECONDS = 6;
+
     const AUTO_CANCEL_NOTICE_TEXT =
       "যান্ত্রিক ত্রুটি বা আমাদের ওয়েবসাইটের বটের সংযোগ সমস্যার কারণে নির্ধারিত সময়ে অর্ডারটি সম্পন্ন করা যায়নি, তাই আপনার অর্ডারটি অটোমেটিক ক্যানসেল করে ওয়ালেটে রিফান্ড দেওয়া হয়েছে। অনুগ্রহ করে এটি ম্যানুয়ালি অ্যাডমিনকে জানান, অ্যাডমিন নিজে আপনাকে অর্ডার কমপ্লিট করে দেবেন।";
 
@@ -1978,7 +2047,8 @@
       packages: DEFAULT_PACKAGES,
       spinItems: DEFAULT_SPIN_ITEMS,
       spinLimitMode: "daily_1",
-      pinnedSpinId: ""
+      pinnedSpinId: "",
+      tgVerifiedUsers: []
     };
     let countdownInterval = null;
     let processingTimeout = null;
@@ -2153,7 +2223,8 @@
             packages: ensureDefaultPackagesPresent(raw.packages),
             spinItems: Array.isArray(raw.spinItems) && raw.spinItems.length ? raw.spinItems : DEFAULT_SPIN_ITEMS,
             spinLimitMode: raw.spinLimitMode || "daily_1",
-            pinnedSpinId: raw.pinnedSpinId || ""
+            pinnedSpinId: raw.pinnedSpinId || "",
+            tgVerifiedUsers: Array.isArray(raw.tgVerifiedUsers) ? raw.tgVerifiedUsers : []
           };
         }
       } catch {}
@@ -2212,9 +2283,16 @@
 
     function getUserSpinData(email) {
       const norm = normalizeEmail(email);
-      if (!norm) return { joinedTelegram: false, activeDiscount: 0, lastPrizeLabel: "", spinCount: 0, lastSpinAt: 0 };
+      const isCloudVerified = Array.isArray(cachedState.tgVerifiedUsers) && cachedState.tgVerifiedUsers.includes(norm);
+      if (!norm) {
+        return { joinedTelegram: false, tgClickedAt: 0, activeDiscount: 0, lastPrizeLabel: "", spinCount: 0, lastSpinAt: 0 };
+      }
       const all = getAllSpinUserStates();
-      return all[norm] || { joinedTelegram: false, activeDiscount: 0, lastPrizeLabel: "", spinCount: 0, lastSpinAt: 0 };
+      const localData = all[norm] || { joinedTelegram: false, tgClickedAt: 0, activeDiscount: 0, lastPrizeLabel: "", spinCount: 0, lastSpinAt: 0 };
+      return {
+        ...localData,
+        joinedTelegram: Boolean(localData.joinedTelegram || isCloudVerified)
+      };
     }
 
     function saveUserSpinData(email, dataObj) {
@@ -2227,6 +2305,74 @@
       } catch {}
       updateSpinBannerUI();
     }
+
+    window.recordTelegramJoinClick = function() {
+      const session = getSession();
+      if (!session || session.role !== "customer") return;
+      const now = Date.now();
+      saveUserSpinData(session.email, { tgClickedAt: now });
+
+      const btn = document.getElementById("confirmTgJoinBtn");
+      const hint = document.getElementById("tgJoinCheckHint");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = `⏳ ${REQUIRED_TG_VISIT_SECONDS} সেকেন্ড অপেক্ষা করুন...`;
+      }
+      if (hint) {
+        hint.textContent = "টেলিগ্রাম ওপেন হয়েছে! চ্যানেল/গ্রুপে জয়েন করে কয়েক সেকেন্ড পর কনফার্ম চাপুন।";
+        hint.style.color = "#fbbf24";
+      }
+
+      let left = REQUIRED_TG_VISIT_SECONDS;
+      const iv = setInterval(() => {
+        left -= 1;
+        if (left > 0) {
+          if (btn) btn.textContent = `⏳ ${left} সেকেন্ড পর কনফার্ম হবে...`;
+        } else {
+          clearInterval(iv);
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "✓ হ্যাঁ, আমি টেলিগ্রামে জয়েন করেছি";
+          }
+          if (hint) {
+            hint.textContent = "এখন কনফার্ম বাটনে ক্লিক করে স্পিন আনলক করতে পারেন।";
+            hint.style.color = "#4ade80";
+          }
+        }
+      }, 1000);
+    };
+
+    window.markTelegramJoinedForSpin = async function() {
+      const session = getSession();
+      if (!session || session.role !== "customer") return;
+      const spData = getUserSpinData(session.email);
+      const elapsedSec = spData.tgClickedAt ? Math.floor((Date.now() - Number(spData.tgClickedAt)) / 1000) : 0;
+
+      if (!spData.tgClickedAt) {
+        alert("আগে 'টেলিগ্রাম চ্যানেল/গ্রুপে জয়েন হন' বাটনে ক্লিক করে টেলিগ্রামে যান!");
+        return;
+      }
+
+      if (elapsedSec < REQUIRED_TG_VISIT_SECONDS) {
+        alert(`অনুগ্রহ করে টেলিগ্রামে জয়েন করার জন্য আরও ${REQUIRED_TG_VISIT_SECONDS - elapsedSec} সেকেন্ড সময় দিন।`);
+        return;
+      }
+
+      saveUserSpinData(session.email, { joinedTelegram: true });
+      const gateBox = document.getElementById("spinTelegramGate");
+      const wheelControls = document.getElementById("spinWheelControls");
+      if (gateBox) gateBox.classList.add("hidden");
+      if (wheelControls) wheelControls.classList.remove("hidden");
+
+      try {
+        const state = await fetchCloudState();
+        const list = Array.isArray(state.tgVerifiedUsers) ? state.tgVerifiedUsers : [];
+        if (!list.includes(normalizeEmail(session.email))) {
+          state.tgVerifiedUsers = [...list, normalizeEmail(session.email)];
+          await saveCloudState(state);
+        }
+      } catch {}
+    };
 
     function getSpinAvailability(email) {
       const mode = cachedState.spinLimitMode || "daily_1";
@@ -2277,10 +2423,10 @@
       if (badge) badge.classList.add("hidden");
 
       if (!session || session.role !== "customer") {
-        statusText.textContent = "স্পিন করে জিতে নিন বিশেষ রিওয়ার্ড!";
+        statusText.textContent = "চ্যানেল/গ্রুপে জয়েন করে স্পিন করুন এবং আকর্ষণীয় রিওয়ার্ড জিতে নিন!";
         if (bannerBtn) {
           bannerBtn.disabled = false;
-          bannerBtn.textContent = "🎡 স্পিন করুন";
+          bannerBtn.textContent = "🎡 এখনই স্পিন করুন";
         }
         return;
       }
@@ -2298,7 +2444,7 @@
           bannerBtn.textContent = "⏳ লিমিট শেষ";
         } else {
           bannerBtn.disabled = false;
-          bannerBtn.textContent = "🎡 স্পিন করুন";
+          bannerBtn.textContent = "🎡 এখনই স্পিন করুন";
         }
       }
     }
@@ -2353,16 +2499,6 @@
       return { item: list[0], index: 0 };
     }
 
-    window.markTelegramJoinedForSpin = function() {
-      const session = getSession();
-      if (!session || session.role !== "customer") return;
-      saveUserSpinData(session.email, { joinedTelegram: true });
-      const gateBox = document.getElementById("spinTelegramGate");
-      const wheelControls = document.getElementById("spinWheelControls");
-      if (gateBox) gateBox.classList.add("hidden");
-      if (wheelControls) wheelControls.classList.remove("hidden");
-    };
-
     window.openSpinWheelModal = function() {
       const session = getSession();
       if (!session || session.role !== "customer") {
@@ -2394,11 +2530,12 @@
 
           <div id="spinTelegramGate" class="${spData.joinedTelegram ? "hidden" : ""}" style="background:rgba(6,182,212,0.12); border:1px solid rgba(6,182,212,0.4); border-radius:14px; padding:16px; margin:12px 0;">
             <div style="font-size:32px; margin-bottom:6px;">✈️</div>
-            <strong style="font-size:15px; color:#67e8f9; display:block; margin-bottom:6px;">স্পিন করতে টেলিগ্রাম গ্রুপে জয়েন হন!</strong>
-            <p class="panel-sub" style="margin-bottom:12px;">আমাদের অফিসিয়াল টেলিগ্রাম গ্রুপে জয়েন হওয়ার পর নিচের কনফার্ম বাটনে ক্লিক করে স্পিন করুন।</p>
+            <strong style="font-size:15px; color:#67e8f9; display:block; margin-bottom:6px;">স্পিন করতে টেলিগ্রাম চ্যানেল/গ্রুপে জয়েন হন!</strong>
+            <p class="panel-sub" style="margin-bottom:10px;">১. নিচের লিঙ্কে গিয়ে টেলিগ্রামে জয়েন করুন।<br/>২. কমপক্ষে ${REQUIRED_TG_VISIT_SECONDS} সেকেন্ড পর কনফার্ম চাপুন। জয়েন না করে মিথ্যা কনফার্ম করলে বোনাস/অফার বাতিল বলে গণ্য হবে।</p>
+            <div id="tgJoinCheckHint" style="font-size:12px; color:#cbd5e1; margin-bottom:10px; font-weight:700;">প্রথমে টেলিগ্রাম লিঙ্কে ক্লিক করুন।</div>
             <div class="action-pair" style="justify-content:center;">
-              <a href="${escapeHtml(tgGrpUrl)}" target="_blank" rel="noopener noreferrer" onclick="markTelegramJoinedForSpin()" style="text-decoration:none; background:#0088cc; color:#fff; padding:9px 14px; border-radius:10px; font-weight:800; font-size:13px;">✈️ টেলিগ্রাম গ্রুপে জয়েন হন</a>
-              <button type="button" class="btn-ok btn-mini" onclick="markTelegramJoinedForSpin()">✓ জয়েন করেছি, স্পিন খুলুন</button>
+              <a href="${escapeHtml(tgGrpUrl)}" target="_blank" rel="noopener noreferrer" onclick="recordTelegramJoinClick()" style="text-decoration:none; background:#0088cc; color:#fff; padding:9px 14px; border-radius:10px; font-weight:800; font-size:13px;">✈️ টেলিগ্রামে জয়েন হন</a>
+              <button type="button" id="confirmTgJoinBtn" class="btn-ok btn-mini" onclick="markTelegramJoinedForSpin()">✓ হ্যাঁ, আমি টেলিগ্রামে জয়েন করেছি</button>
             </div>
           </div>
 
@@ -2438,7 +2575,7 @@
 
       const spData = getUserSpinData(session.email);
       if (!spData.joinedTelegram) {
-        alert("আগে টেলিগ্রাম গ্রুপে জয়েন হন!");
+        alert("আগে টেলিগ্রাম চ্যানেল/গ্রুপে জয়েন হয়ে কনফার্ম করুন!");
         return;
       }
 
@@ -2555,7 +2692,7 @@
         const pkgs = getActivePackages();
         const availableCount = pkgs.filter((p) => !p.soldout).length;
         const leftStock = Math.max(3, (availableCount * 2) - ((Math.floor(Date.now() / 60000)) % 4));
-        stockEl.textContent = `স্টক বাকি: ~${leftStock}টি`;
+        stockEl.textContent = `সীমিত সময়ের ফ্ল্যাশ স্টক বাকি: ~${leftStock}টি`;
       }
     }
 
@@ -2855,6 +2992,7 @@
 
       const users = (Array.isArray(state.users) ? state.users : []).filter((u) => normalizeEmail(u && u.email).includes("@"));
       const orders = Array.isArray(state.orders) ? state.orders : [];
+      const tgList = Array.isArray(state.tgVerifiedUsers) ? state.tgVerifiedUsers : [];
       const q = String(memberSearchQuery || "").trim().toLowerCase();
 
       const filteredUsers = users.filter((u) => !q || normalizeEmail(u.email).includes(q));
@@ -2869,6 +3007,7 @@
         const walletBal = computeUserWallet(orders, email);
         const userOrdersCount = orders.filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money" && o.service !== "Admin Wallet Adjust").length;
         const rankInfo = getRankDetailsBySpend(totalSpend);
+        const tgDone = tgList.includes(email);
         const passDisplay = u.password && String(u.password).trim()
           ? `<code style="color:#93c5fd;">${escapeHtml(u.password)}</code>`
           : `<span style="color:#fbbf24;">পাসওয়ার্ড সেট করা নেই (নিচে সেট করুন)</span>`;
@@ -2878,7 +3017,7 @@
             <div class="member-head">
               <div>
                 <strong>${escapeHtml(email)}</strong>
-                <div style="font-size:11px; color:var(--muted);">বর্তমান পাসওয়ার্ড: ${passDisplay}</div>
+                <div style="font-size:11px; color:var(--muted);">বর্তমান পাসওয়ার্ড: ${passDisplay} • TG জয়েন দাবি: <strong style="color:${tgDone ? "#4ade80" : "#94a3b8"};">${tgDone ? "হ্যাঁ" : "না"}</strong></div>
               </div>
               <span class="tag tag-done">${escapeHtml(rankInfo.tier.icon)} ${escapeHtml(rankInfo.tier.name)} (Lv.${rankInfo.tier.level})</span>
             </div>
@@ -3612,7 +3751,8 @@
         packages: ensureDefaultPackagesPresent(record.packages),
         spinItems: Array.isArray(record.spinItems) && record.spinItems.length ? record.spinItems : DEFAULT_SPIN_ITEMS,
         spinLimitMode: record.spinLimitMode || "daily_1",
-        pinnedSpinId: record.pinnedSpinId || ""
+        pinnedSpinId: record.pinnedSpinId || "",
+        tgVerifiedUsers: Array.isArray(record.tgVerifiedUsers) ? record.tgVerifiedUsers : []
       };
       saveLocalBackup(normalized);
       return normalized;
@@ -3639,7 +3779,8 @@
         packages: ensureDefaultPackagesPresent(nextState.packages),
         spinItems: Array.isArray(nextState.spinItems) && nextState.spinItems.length ? nextState.spinItems : DEFAULT_SPIN_ITEMS,
         spinLimitMode: nextState.spinLimitMode || "daily_1",
-        pinnedSpinId: nextState.pinnedSpinId || ""
+        pinnedSpinId: nextState.pinnedSpinId || "",
+        tgVerifiedUsers: Array.isArray(nextState.tgVerifiedUsers) ? nextState.tgVerifiedUsers : []
       };
 
       saveLocalBackup(payloadData);
