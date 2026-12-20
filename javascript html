@@ -1,1 +1,117 @@
 
+async function adminAdjustUserWallet(targetEmail, inputId, direction) {
+  const session = getSession();
+  if (!session || session.role !== "admin") return;
+
+  const email = normalizeEmail(targetEmail);
+  const inp = document.getElementById(inputId);
+  const amount = Math.floor(Number(inp ? inp.value : 0));
+  const msgEl = document.getElementById("memberMonitorMsg");
+
+  if (direction !== "zero" && (!Number.isFinite(amount) || amount < 0)) {
+    if (msgEl) msgEl.textContent = "সঠিক টাকার পরিমাণ লিখুন।";
+    return;
+  }
+  if ((direction === "add" || direction === "deduct") && amount <= 0) {
+    if (msgEl) msgEl.textContent = "১ বা তার বেশি টাকা লিখুন।";
+    return;
+  }
+
+  let state;
+  try {
+    state = await fetchCloudState();
+  } catch {
+    state = readLocalBackup() || { ...cachedState };
+  }
+
+  // ইউজার লিস্টে না থাকলে যুক্ত করুন যাতে পরবর্তীতে ম্যানেজ করা যায়
+  state.users = Array.isArray(state.users) ? state.users : [];
+  if (!state.users.some((u) => normalizeEmail(u.email) === email)) {
+    state.users.push({ email, password: "", createdAt: new Date().toISOString() });
+  }
+
+  const currentWallet = computeUserWallet(state.orders || [], email);
+  let nextWallet = currentWallet;
+  let label = "";
+
+  if (direction === "zero") {
+    nextWallet = 0;
+    label = `0 TK Reset (was ${currentWallet} TK)`;
+  } else if (direction === "setExact") {
+    nextWallet = amount;
+    label = `Set Exact Balance: ${nextWallet} TK (was ${currentWallet} TK)`;
+  } else if (direction === "add") {
+    nextWallet = currentWallet + amount;
+    label = `+${amount} TK Added -> ${nextWallet} TK`;
+  } else if (direction === "deduct") {
+    nextWallet = Math.max(0, currentWallet - amount);
+    label = `-${amount} TK Deducted -> ${nextWallet} TK`;
+  }
+
+  state.orders = [
+    ...(state.orders || []),
+    {
+      id: "WLT" + Date.now(),
+      customerEmail: email,
+      service: "Admin Wallet Adjust",
+      txType: "admin_manual_adjust",
+      package: label,
+      price: nextWallet,
+      targetBalance: nextWallet,
+      resultingBalance: nextWallet,
+      forceExactBalance: true,
+      forceZeroBalance: nextWallet === 0,
+      uid: "N/A",
+      senderPhone: "Admin Panel",
+      trxId: "ADMIN-" + Date.now().toString().slice(-6),
+      status: "Completed",
+      createdAt: new Date().toISOString()
+    }
+  ];
+
+  await saveCloudState(state);
+  if (inp) inp.value = "";
+  renderAll(state);
+  if (msgEl) msgEl.textContent = `✅ ${email} এর নতুন ওয়ালেট: ${computeUserWallet(state.orders, email)} TK`;
+}
+
+async function adminResetMemberPassword(targetEmail, inputId) {
+  const session = getSession();
+  if (!session || session.role !== "admin") return;
+
+  const email = normalizeEmail(targetEmail);
+  const inp = document.getElementById(inputId);
+  const newPass = String(inp ? inp.value : "").trim();
+  const msgEl = document.getElementById("memberMonitorMsg");
+
+  if (newPass.length < 6) {
+    if (msgEl) msgEl.textContent = "নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";
+    return;
+  }
+
+  let state;
+  try {
+    state = await fetchCloudState();
+  } catch {
+    state = readLocalBackup() || { ...cachedState };
+  }
+
+  state.users = Array.isArray(state.users) ? state.users : [];
+  let updated = false;
+  state.users = state.users.map((u) => {
+    if (normalizeEmail(u.email) === email) {
+      updated = true;
+      return { ...u, email, password: newPass, updatedAt: new Date().toISOString() };
+    }
+    return u;
+  });
+
+  if (!updated) {
+    state.users.push({ email, password: newPass, createdAt: new Date().toISOString() });
+  }
+
+  await saveCloudState(state);
+  if (inp) inp.value = "";
+  renderAll(state);
+  if (msgEl) msgEl.textContent = `✅ ${email} এর পাসওয়ার্ড আপডেট হয়েছে।`;
+}
