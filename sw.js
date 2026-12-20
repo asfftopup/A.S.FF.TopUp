@@ -1,5 +1,4 @@
 const CACHE_NAME = "as-ff-topup-pwa-v1";
-
 self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
