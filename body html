@@ -1,0 +1,134 @@
+<body>
+  <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+
+  <div class="cyber-bg-layer" aria-hidden="true">
+    <div class="cyber-grid"></div>
+    <div class="cyber-orb cyber-orb-1"></div>
+    <div class="cyber-orb cyber-orb-2"></div>
+    <div class="cyber-orb cyber-orb-3"></div>
+  </div>
+
+  <div id="splashScreen">
+    <div class="splash-ring-wrap">
+      <div class="splash-orbit-ring"></div>
+      <div class="splash-logo">
+        <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp" onerror="this.style.display='none'; this.parentElement.textContent='AS';" />
+      </div>
+    </div>
+    <h2 class="splash-title">A.S FF TopUp</h2>
+    <p class="splash-sub">আপনার বিশ্বস্ত ও দ্রুততম টপ-আপ সেবা</p>
+    <div class="splash-loader-track">
+      <div id="splashLoaderFill" class="splash-loader-fill"></div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div id="headerBrandHome" class="brand" title="Home">
+        <div id="headerLogoBadge" class="logo-badge">
+          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp Logo" onerror="this.onerror=null; this.parentElement.textContent='AS';" />
+        </div>
+        <div class="brand-info">
+          <h1>A.S FF TopUp</h1>
+          <p>সকাল ৮:০০ – রাত ১০:০০ সাপোর্ট খোলা</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="miniWalletDisplay" class="mini-wallet hidden">0 TK</span>
+        <div id="headerAvatarBtn" class="header-avatar-btn hidden" title="My Account">
+          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="Profile" />
+        </div>
+        <button type="button" id="logoutBtn" class="btn-ghost btn-mini hidden">লগআউট</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="runtimeAlertBox" class="runtime-alert hidden"></div>
+
+    <div class="policy-strip">
+      <span>⚠️</span>
+      <div><strong>১৮ বছরের নিচে টপ-আপ নিষেধ:</strong> নাবালক বা ১৮ বছরের কম বয়সীদের জন্য অভিভাবকের অনুমতি বাধ্যতামূলক। বেআইনি লেনদেনের জন্য কর্তৃপক্ষ দায়ী নয়।</div>
+    </div>
+
+    <div id="liveNoticeBanner" class="live-notice-banner">
+      <span>📢</span>
+      <span id="liveNoticeText">হালাল ও সৎ ব্যবসাই আমাদের অঙ্গীকার। দ্রুততম সময়ে ডায়মন্ড ও লাইক সার্ভিস চালু আছে।</span>
+    </div>
+
+    <div id="specialOfferBox" class="special-offer-box">
+      <span class="special-offer-badge">🔥 SPECIAL PACKAGE</span>
+      <div id="specialOfferTitle" style="font-size:15px; font-weight:800; color:#fff;">মেগা ডায়মন্ড ও মেম্বারশিপ স্পেশাল অফার</div>
+      <div id="specialOfferDesc" style="font-size:12px; color:#e2e8f0; margin-top:3px;">নিয়মিত আপডেট ও বিশেষ ছাড়ের প্যাকেজ দেখতে নিচের প্যাকেজ বক্স চেক করুন।</div>
+    </div>
+
+    <div class="quick-social-grid">
+      <a id="linkTgSupport" href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="q-social-card">
+        <div class="q-icon qi-tg">✈️</div>
+        <div class="q-text"><strong>Support</strong><span id="labelTgSupport">Telegram</span></div>
+      </a>
+      <a id="linkTgGroup" href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="q-social-card">
+        <div class="q-icon qi-grp">👥</div>
+        <div class="q-text"><strong>Group</strong><span id="labelTgGroup">Join Group</span></div>
+      </a>
+      <a id="linkFbPage" href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="q-social-card">
+        <div class="q-icon qi-fb">f</div>
+        <div class="q-text"><strong>Page</strong><span id="labelFbPage">Facebook</span></div>
+      </a>
+      <a id="linkWaChat" href="https://wa.me/8801820313593" target="_blank" rel="noopener noreferrer" class="q-social-card">
+        <div class="q-icon qi-wa">💬</div>
+        <div class="q-text"><strong>Chat</strong><span id="labelWaChat">WhatsApp</span></div>
+      </a>
+    </div>
+
+    <section id="authSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="authHeading">অ্যাকাউন্ট তৈরি করুন</h2>
+          <p id="authSubDesc" class="panel-sub">Gmail ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি বা সাইন ইন করুন।</p>
+        </div>
+      </div>
+      <div class="seg-tabs">
+        <button type="button" id="modeRegisterBtn" class="seg-btn active">নতুন অ্যাকাউন্ট</button>
+        <button type="button" id="modeLoginBtn" class="seg-btn">সাইন ইন</button>
+      </div>
+      <form id="customerAuthForm">
+        <label for="custGmail" class="field-label">আপনার Gmail ঠিকানা</label>
+        <input type="email" id="custGmail" placeholder="example@gmail.com" required />
+        <label for="custPassword" class="field-label">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+        <input type="password" id="custPassword" minlength="6" placeholder="পাসওয়ার্ড লিখুন" required />
+        <button type="submit" id="authSubmitBtn">অ্যাকাউন্ট তৈরি করুন</button>
+      </form>
+      <div id="custAuthMsg" class="msg-line"></div>
+    </section>
+
+    <section id="adminAuthSection" class="panel hidden">
+      <div class="panel-head">
+        <h2>Admin Access</h2>
+        <button type="button" id="closeAdminBoxBtn" class="btn-ghost btn-mini">বন্ধ করুন</button>
+      </div>
+      <form id="adminAuthForm">
+        <label for="adminEmail" class="field-label">অ্যাডমিন জিমেইল</label>
+        <input type="text" id="adminEmail" placeholder="mdassadikislambd123@gmail" required />
+        <label for="adminPassword" class="field-label">অ্যাডমিন পাসওয়ার্ড</label>
+        <input type="password" id="adminPassword" placeholder="পাসওয়ার্ড লিখুন" required />
+        <button type="submit">অ্যাডমিন প্যানেলে প্রবেশ করুন</button>
+      </form>
+      <div id="adminAuthMsg" class="msg-line"></div>
+    </section>
+
+    <section id="profileCard" class="panel hidden">
+      <div class="acc-hero">
+        <div class="acc-avatar-wrap">
+          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="Profile Picture" class="acc-avatar-img" />
+          <span class="acc-active-dot"></span>
+        </div>
+        <h2 id="profileTitle" style="margin:0; font-size:20px;">Md Alamin</h2>
+        <div><span id="rolePill" class="acc-verified-pill">✓ Verified Account</span></div>
+        <div id="customerPinRow" class="acc-pin-row">
+          <span class="acc-pin-chip">Support PIN: <strong id="supportPinVal">3784</strong></span>
+          <span>⭐ Verified Member</span>
+        </div>
+      </div>
+
+      <div id="walletPanel" class
