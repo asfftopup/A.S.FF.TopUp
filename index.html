@@ -12,11 +12,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" />
-  <script defer src="./js/service-worker-register.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 
-  <script type="module" src="./js/firebase-analytics.js"></script>
-
-    <link rel="stylesheet" href="./css/style.css" />
+  <script type="module" src="./js/firebase-init.js"></script>
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
 

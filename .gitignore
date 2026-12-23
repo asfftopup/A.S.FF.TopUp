@@ -1,18 +1,7 @@
-
-# Private migration data
-migration.json
-migration-data.json
-*.migration.json
-
-# Firebase credentials
-serviceAccountKey.json
-service-account.json
-firebase-admin-key.json
+node_modules/
+.firebase/
 .env
 .env.*
-!.env.example
-
-# Local dependencies and generated files
-node_modules/
-npm-debug.log*
+service-account*.json
+*-service-account*.json
 .DS_Store

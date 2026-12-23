@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Temporary safe default. Add narrowly scoped rules only after schema
+    // and trusted server-side operations have been implemented and tested.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
