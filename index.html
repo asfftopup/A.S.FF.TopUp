@@ -15,7 +15,25 @@
   <link rel="stylesheet" href="./style.css" />
 
   <script>
-    if ("serviceWorker" in navigator) {
+    // স্প্ল্যাশ স্ক্রিন যেন কখনো আটকে না থাকে (Fail-safe)
+    window.__hideSplashSafe = function () {
+      const splash = document.getElementById("splashScreen");
+      if (!splash) return;
+      splash.classList.add("hidden", "fade-out");
+      splash.style.opacity = "0";
+      splash.style.pointerEvents = "none";
+      setTimeout(() => {
+        splash.style.display = "none";
+      }, 250);
+    };
+
+    setTimeout(() => {
+      if (typeof window.__hideSplashSafe === "function") {
+        window.__hideSplashSafe();
+      }
+    }, 1800);
+
+    if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
@@ -83,6 +101,7 @@
         </div>
       </div>
       <div class="header-right">
+        <button type="button" id="headerInstallBtn" class="btn-ok btn-mini hidden" title="অ্যাপ ইনস্টল করুন">📲 App</button>
         <span id="miniWalletDisplay" class="mini-wallet hidden">0 TK</span>
         <div id="headerAvatarBtn" class="header-avatar-btn hidden" title="My Account">
           <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="Profile" />
@@ -509,6 +528,21 @@
     </div>
   </main>
 
+  <!-- কাস্টম অ্যাপ ইনস্টল পপআপ/ব্যানার -->
+  <div id="pwaInstallBanner" class="hidden" style="position:fixed; left:12px; right:12px; bottom:74px; z-index:9998; background:linear-gradient(135deg,#0f172a,#1e293b); border:1px solid #38bdf8; border-radius:14px; padding:12px 14px; box-shadow:0 12px 30px rgba(0,0,0,0.55); align-items:center; justify-content:space-between; gap:10px;">
+    <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+      <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp App" style="width:42px; height:42px; border-radius:10px; object-fit:cover; flex-shrink:0;" />
+      <div style="min-width:0;">
+        <div style="font-size:14px; font-weight:800; color:#fff;">A.S FF TopUp App</div>
+        <div id="pwaInstallSub" style="font-size:11px; color:#cbd5e1;">এক ক্লিকে ফোনে অ্যাপ হিসেবে ইনস্টল করুন</div>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+      <button type="button" id="pwaInstallActionBtn" style="background:#22c55e; color:#052e16; font-weight:800; border:none; border-radius:10px; padding:8px 12px; font-size:12px; cursor:pointer; white-space:nowrap;">ইনস্টল করুন</button>
+      <button type="button" id="pwaInstallCloseBtn" style="background:transparent; color:#94a3b8; border:none; font-size:16px; cursor:pointer; padding:4px 6px;" aria-label="Close">✕</button>
+    </div>
+  </div>
+
   <div id="modalContainer" class="modal-bg hidden"></div>
 
   <nav id="bottomNav" class="dock-nav">
@@ -529,6 +563,72 @@
       <span>My Account</span>
     </button>
   </nav>
+
+  <!-- PWA Install Handler (Play Store style prompt) -->
+  <script>
+    (function () {
+      let deferredPrompt = null;
+      const banner = document.getElementById("pwaInstallBanner");
+      const installBtn = document.getElementById("pwaInstallActionBtn");
+      const headerInstallBtn = document.getElementById("headerInstallBtn");
+      const closeBtn = document.getElementById("pwaInstallCloseBtn");
+      const subText = document.getElementById("pwaInstallSub");
+
+      const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+
+      if (isStandalone || !banner) return;
+
+      async function triggerAppInstall() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const choice = await deferredPrompt.userChoice;
+          if (choice.outcome === "accepted") {
+            banner.style.display = "none";
+            headerInstallBtn?.classList.add("hidden");
+          }
+          deferredPrompt = null;
+        } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+          alert("Safari ব্রাউজারে নিচের Share (□↑) আইকনে চাপুন, এরপর 'Add to Home Screen' সিলেক্ট করে Add দিন।");
+        } else {
+          alert("ব্রাউজারের উপরের ডানপাশে ⋮ মেনু চেপে 'Install app' বা 'Add to Home screen' সিলেক্ট করুন।");
+        }
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        banner.classList.remove("hidden");
+        banner.style.display = "flex";
+        headerInstallBtn?.classList.remove("hidden");
+      });
+
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIos) {
+        setTimeout(() => {
+          subText.textContent = "নিচের Share (□↑) চেপে 'Add to Home Screen' দিন";
+          installBtn.textContent = "নিয়ম দেখুন";
+          banner.classList.remove("hidden");
+          banner.style.display = "flex";
+          headerInstallBtn?.classList.remove("hidden");
+        }, 2200);
+      }
+
+      installBtn?.addEventListener("click", triggerAppInstall);
+      headerInstallBtn?.addEventListener("click", triggerAppInstall);
+
+      closeBtn?.addEventListener("click", () => {
+        banner.style.display = "none";
+      });
+
+      window.addEventListener("appinstalled", () => {
+        banner.style.display = "none";
+        headerInstallBtn?.classList.add("hidden");
+        deferredPrompt = null;
+      });
+    })();
+  </script>
 
   <script src="./app.js"></script>
 </body>
