@@ -2,8 +2,8 @@
 // ১. এখানে আপনার সব গোপন তথ্য ও টোকেন বসিয়ে নিন (শুধু কোটেশনের ভেতরের লেখা বদলান)
 // =========================================================================
 const CONFIG = {
-  JSONBIN_BIN_ID: "PASTE_JSONBIN_BIN_ID_HERE",
-  JSONBIN_API_KEY: "PASTE_JSONBIN_API_KEY_HERE",
+  JSONBIN_BIN_ID: "6b067cb4ac6210605aa290d1",
+  JSONBIN_API_KEY: "$2a$10$hFnsw8RXKpBMnoN9zhWweOIDv7RM.6JridYInXonsAzcZcD2UoPTC",
   ADMIN_EMAIL: "mdassadikislambd123@gmail.com",
   ADMIN_PASSWORD: "/like bd 6817246793",
   TELEGRAM_BOT_TOKEN: "PASTE_TELEGRAM_BOT_TOKEN_HERE",
