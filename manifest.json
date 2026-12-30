@@ -1,0 +1,25 @@
+{
+  "name": "A.S FF TopUp",
+  "short_name": "AS TopUp",
+  "description": "আপনার বিশ্বস্ত ও দ্রুততম টপ-আপ সেবা",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050814",
+  "theme_color": "#050814",
+  "icons": [
+    {
+      "src": "https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
