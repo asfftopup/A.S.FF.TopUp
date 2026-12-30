@@ -86,7 +86,7 @@ const SPIN_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 const REQUIRED_TG_VISIT_SECONDS = 6;
 
 const AUTO_CANCEL_NOTICE_TEXT =
-  "যান্ত্রিক ত্রুটি বা আমাদের ওয়েবসাইটের বটের সংযোগ সমস্যার কারণে নির্ধারিত সময়ে অর্ডারটি সম্পন্ন করা যায়নি, তাই আপনার অর্ডারটি অটোমেটিক ক্যানসেল করে ওয়ালেটে রিফান্ড দেওয়া হয়েছে। অনুগ্রহ করে এটি ম্যানুয়ালি অ্যাডমিনকে জানান, অ্যাডমিন নিজে আপনাকে অর্ডার কমপ্লিট করে দেবেন।";
+  "যান্ত্রিক ত্রুটি বা আমাদের ওয়েবসাইটের বটের সংযোগ সমস্যার কারণে নির্ধারিত সময়ে অর্ডারটি সম্পন্ন করা যায়নি, তাই আপনার অর্ডারটি অটোমেটিক ক্যানসেল করা হয়েছে (ওয়ালেট থেকে কোনো টাকা কাটা হয়নি বা অতিরিক্ত রিফান্ড যোগ হয়নি)। অনুগ্রহ করে এটি ম্যানুয়ালি অ্যাডমিনকে জানান, অ্যাডমিন নিজে আপনাকে অর্ডার কমপ্লিট করে দেবেন।";
 
 const DEFAULT_BKASH_NUM = "01820313593";
 const DEFAULT_ROCKET_NUM = "01820313593";
@@ -613,7 +613,6 @@ window.markTelegramJoinedForSpin = async function() {
 
   const checkResult = await verifyTelegramChannelMember(tgUserIdInput);
 
-  // Strict check: isMember === true না হলে কখনোই আনলক হবে না
   if (checkResult.isMember !== true) {
     if (confirmBtn) confirmBtn.disabled = false;
     const errDetail = checkResult.error
@@ -1001,6 +1000,15 @@ function isOrderExpired(order) {
   return getRemainingOrderSeconds(order.createdAt) <= 0;
 }
 
+function isWalletOrderItem(order) {
+  if (!order) return false;
+  return (
+    Boolean(order.walletPaidOnComplete) ||
+    String(order.senderPhone || "").startsWith("Wallet") ||
+    order.txType === "wallet_payment"
+  );
+}
+
 async function processExpiredOrdersIfNeeded() {
   if (isAutoCancelling || isSavingState) return false;
   const hasExpired = (cachedState.orders || []).some((o) => isOrderExpired(o));
@@ -1015,12 +1023,14 @@ async function processExpiredOrdersIfNeeded() {
     state.orders = (state.orders || []).map((item) => {
       if (isOrderExpired(item)) {
         changed = true;
+        const walletOrder = isWalletOrderItem(item);
         const updatedItem = {
           ...item,
-          txType: item.txType || "refund_credit",
+          txType: walletOrder ? "wallet_payment" : (item.txType || "refund_credit"),
           status: "Cancelled",
-          autoRefunded: true,
-          autoTimeoutRefunded: true,
+          autoRefunded: !walletOrder,
+          autoTimeoutRefunded: !walletOrder,
+          preventWalletRefund: walletOrder,
           cancelReason: AUTO_CANCEL_NOTICE_TEXT,
           cancelledAt: new Date().toISOString()
         };
@@ -1034,13 +1044,16 @@ async function processExpiredOrdersIfNeeded() {
       await saveCloudState(state);
       renderAll(state);
       for (const cOrd of cancelledList) {
+        const walletOrder = isWalletOrderItem(cOrd);
+        const refundLine = walletOrder
+          ? `\nℹ️ <b>Wallet:</b> অর্ডার কমপ্লিট না হওয়ায় টাকা কাটা হয়নি ও অতিরিক্ত রিফান্ড হয়নি`
+          : `\n♻️ <b>Refund:</b> ${Number(cOrd.price) || 0} TK`;
         await sendTelegramMessage(
-          `⏱️ <b>অর্ডার অটো ক্যানসেল ও রিফান্ড!</b>\n` +
+          `⏱️ <b>অর্ডার অটো ক্যানসেল!</b>\n` +
           `🆔 <b>ID:</b> <code>${escapeHtml(cOrd.id)}</code>\n` +
           `📧 <b>Gmail:</b> ${escapeHtml(cOrd.customerEmail)}\n` +
           `🎮 <b>UID:</b> ${escapeHtml(cOrd.uid || "N/A")}\n` +
-          `💎 <b>Package:</b> ${escapeHtml(cOrd.package)}\n` +
-          `♻️ <b>Refund:</b> ${Number(cOrd.price) || 0} TK`,
+          `💎 <b>Package:</b> ${escapeHtml(cOrd.package)}${refundLine}`,
           false
         );
       }
@@ -1091,7 +1104,7 @@ function startOrderWatchLoop() {
         el.textContent = `⏳ অটো-ক্যানসেল টাইমার বাকি: ${formatTime(rem)}`;
         el.style.color = "#fbbf24";
       } else {
-        el.textContent = "⏱️ সময় শেষ! অটো ক্যানসেল ও রিফান্ড প্রসেস হচ্ছে...";
+        el.textContent = "⏱️ সময় শেষ! অটো ক্যানসেল প্রসেস হচ্ছে...";
         el.style.color = "#f87171";
       }
     });
@@ -1122,8 +1135,8 @@ function getTxModeLabel(order) {
   if (order.service === "Add Money" || order.txType === "bkash_rocket_payment") {
     return "বিকাশ/রকেট পেমেন্ট";
   }
-  if (String(order.senderPhone || "").startsWith("Wallet") || order.txType === "wallet_payment") {
-    return "ওয়ালেট পেমেন্ট";
+  if (isWalletOrderItem(order)) {
+    return "ওয়ালেট পেমেন্ট (Completed-এ কাটা হবে)";
   }
   if (order.status === "Cancelled" || order.txType === "refund_credit") {
     return "রিফান্ড প্রসেসিং";
@@ -1188,6 +1201,7 @@ function getRankDetailsBySpend(totalSpend) {
   };
 }
 
+// নতুন লজিক: Pending বা Cancelled ওয়ালেট অর্ডারে টাকা কাটা বা ডাবল রিফান্ড হবে না; শুধু Completed হলেই কাটা হবে।
 function computeUserWallet(orders, email) {
   const targetEmail = normalizeEmail(email);
   const userItems = (Array.isArray(orders) ? orders : [])
@@ -1218,19 +1232,55 @@ function computeUserWallet(orders, email) {
     const o = userItems[i];
     if (o.service === "Admin Wallet Adjust") continue;
 
-    if (o.service === "Add Money" && o.status === "Completed") {
-      wallet += (Number(o.price) || 0);
-    } else if (o.service !== "Add Money") {
-      if (o.status === "Cancelled" && !o.preventWalletRefund) {
+    const isWalletOrder = isWalletOrderItem(o);
+
+    if (o.service === "Add Money") {
+      if (o.status === "Completed") {
         wallet += (Number(o.price) || 0);
-      } else if (o.status !== "Cancelled" && String(o.senderPhone || "").startsWith("Wallet")) {
+      }
+      continue;
+    }
+
+    if (isWalletOrder) {
+      if (o.status === "Completed") {
         wallet -= (Number(o.price) || 0);
         if (wallet < 0) wallet = 0;
       }
+      // Pending বা Cancelled হলে টাকা কাটাও হবে না, রিফান্ডও যোগ হবে না।
     }
   }
 
   return Math.max(0, Math.round(wallet));
+}
+
+function computePendingWalletHold(orders, email) {
+  const targetEmail = normalizeEmail(email);
+  const userItems = (Array.isArray(orders) ? orders : [])
+    .filter((o) => o && normalizeEmail(o.customerEmail) === targetEmail);
+
+  let lastAnchorIdx = -1;
+  for (let i = userItems.length - 1; i >= 0; i--) {
+    if (userItems[i].service === "Admin Wallet Adjust") {
+      lastAnchorIdx = i;
+      break;
+    }
+  }
+
+  let hold = 0;
+  for (let i = (lastAnchorIdx >= 0 ? lastAnchorIdx + 1 : 0); i < userItems.length; i++) {
+    const o = userItems[i];
+    if (!o || o.service === "Admin Wallet Adjust" || o.service === "Add Money") continue;
+    if (isWalletOrderItem(o) && o.status === "Pending") {
+      hold += (Number(o.price) || 0);
+    }
+  }
+  return Math.max(0, Math.round(hold));
+}
+
+function computeUsableWalletBalance(orders, email) {
+  const wallet = computeUserWallet(orders, email);
+  const hold = computePendingWalletHold(orders, email);
+  return Math.max(0, wallet - hold);
 }
 
 function updateCustomerStats(orders, email) {
@@ -1280,6 +1330,7 @@ function renderMemberMonitor(state) {
     const email = normalizeEmail(u.email);
     const totalSpend = getUserTotalSpend(orders, email);
     const walletBal = computeUserWallet(orders, email);
+    const pendingHold = computePendingWalletHold(orders, email);
     const userOrdersCount = orders.filter((o) => matchesUser(o.customerEmail, email) && o.service !== "Add Money" && o.service !== "Admin Wallet Adjust").length;
     const rankInfo = getRankDetailsBySpend(totalSpend);
     const tgDone = tgList.includes(email);
@@ -1299,7 +1350,7 @@ function renderMemberMonitor(state) {
 
         <div class="member-meta">
           <div><strong>মোট খরচ:</strong> ${totalSpend} TK</div>
-          <div><strong>লাইভ ওয়ালেট:</strong> <span id="memberWalletVal_${idx}" style="color:#4ade80; font-weight:800;">${walletBal} TK</span></div>
+          <div><strong>লাইভ ওয়ালেট:</strong> <span id="memberWalletVal_${idx}" style="color:#4ade80; font-weight:800;">${walletBal} TK</span>${pendingHold > 0 ? ` <small style="color:#fbbf24;">(Hold: ${pendingHold} TK)</small>` : ""}</div>
           <div><strong>মোট অর্ডার:</strong> ${userOrdersCount}</div>
           <div><strong>PIN:</strong> ${generateSupportPin(email)}</div>
         </div>
@@ -1808,21 +1859,22 @@ function renderOrders(orders) {
     const statusText = String(order.status || "").trim();
     const isPendingOrder = statusText === "Pending";
     const isCancelledOrder = statusText === "Cancelled";
+    const walletOrder = isWalletOrderItem(order);
     const isTimedPending = isPendingOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust";
     const remSec = isTimedPending ? getRemainingOrderSeconds(order.createdAt) : 0;
     const timerText = isTimedPending
-      ? (remSec > 0 ? `⏳ অটো-ক্যানসেল টাইমার বাকি: ${formatTime(remSec)}` : "⏱️ সময় শেষ! অটো ক্যানসেল ও রিফান্ড প্রসেস হচ্ছে...")
+      ? (remSec > 0 ? `⏳ অটো-ক্যানসেল টাইমার বাকি: ${formatTime(remSec)}` : "⏱️ সময় শেষ! অটো ক্যানসেল প্রসেস হচ্ছে...")
       : "";
     const timerColor = remSec > 0 ? "#fbbf24" : "#f87171";
-    const isAutoTimedOut = isCancelledOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && Boolean(order.autoTimeoutRefunded);
+    const isAutoTimedOut = isCancelledOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && Boolean(order.autoTimeoutRefunded) && !walletOrder;
     const isCompletedOrder = statusText === "Completed" && order.service !== "Admin Wallet Adjust";
-    const isRefundedCancel = isCancelledOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && !order.preventWalletRefund;
+    const isRefundedCancel = isCancelledOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && !walletOrder && !order.preventWalletRefund;
     const noticeText = order.cancelReason || AUTO_CANCEL_NOTICE_TEXT;
 
     const normTrxKey = String(order.trxId || "").trim().toUpperCase();
     const isDuplicateTrx = session.role === "admin" && normTrxKey && !normTrxKey.startsWith("WALLET-") && (trxCounts[normTrxKey] || 0) > 1;
     const showAdminDecisionButtons = session.role === "admin" && isPendingOrder && !isCancelledOrder;
-    const showRefundToggle = session.role === "admin" && isCancelledOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust";
+    const showRefundToggle = session.role === "admin" && isCancelledOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && !walletOrder;
 
     return `
       <div class="order-box">
@@ -1842,6 +1894,12 @@ function renderOrders(orders) {
           ? `<div class="completed-success-notice">
                ✅ <strong>অর্ডার সফলভাবে কমপ্লিট হয়েছে!</strong> আপনার ${escapeHtml(order.service === "Add Money" ? "ওয়ালেট ব্যালেন্স" : order.package)} সফলভাবে ডেলিভারি/আপডেট করা হয়েছে। ধন্যবাদ!
              </div>`
+          : ""}
+        ${walletOrder && isPendingOrder
+          ? `<div style="margin-top:6px; font-size:12px; color:#93c5fd; font-weight:700;">⏳ ওয়ালেট অর্ডার: কমপ্লিট না হওয়া পর্যন্ত ${escapeHtml(Number(order.price) || 0)} TK কাটা হবে না।</div>`
+          : ""}
+        ${walletOrder && isCancelledOrder
+          ? `<div style="margin-top:6px; font-size:12px; color:#cbd5e1; font-weight:700;">ℹ️ ওয়ালেট অর্ডার ক্যানসেল হয়েছে: টাকা কাটা হয়নি এবং অতিরিক্ত রিফান্ড যোগ হয়নি।</div>`
           : ""}
         ${isAutoTimedOut
           ? `<div class="auto-cancel-notice">
@@ -2243,7 +2301,7 @@ window.updateOrderStatus = async function(orderId, newStatus) {
 
   const actionLabelBn = newStatus === "Completed" ? "Completed (সম্পন্ন)" : "Cancelled (বাতিল)";
   const confirmMsg = newStatus === "Cancelled"
-    ? `অর্ডার ${orderId} কি সত্যিই Cancelled করবেন? (ওয়ালেটে রিফান্ড যুক্ত হবে)`
+    ? `অর্ডার ${orderId} কি সত্যিই Cancelled করবেন?`
     : `অর্ডার ${orderId} কি সত্যিই ${actionLabelBn} করবেন?`;
 
   if (!window.confirm(confirmMsg)) return;
@@ -2257,14 +2315,15 @@ window.updateOrderStatus = async function(orderId, newStatus) {
         targetOrder = item;
         return item;
       }
-      const refundedNow = newStatus === "Cancelled" && item.service !== "Add Money";
+      const walletOrder = isWalletOrderItem(item);
+      const refundedNow = newStatus === "Cancelled" && item.service !== "Add Money" && !walletOrder;
       const updated = {
         ...item,
-        txType: newStatus === "Cancelled" && item.service !== "Add Money" ? "refund_credit" : (item.txType || "bkash_rocket_payment"),
+        txType: walletOrder ? "wallet_payment" : (newStatus === "Cancelled" && item.service !== "Add Money" ? "refund_credit" : (item.txType || "bkash_rocket_payment")),
         status: newStatus,
         autoRefunded: refundedNow,
         autoTimeoutRefunded: false,
-        preventWalletRefund: false,
+        preventWalletRefund: walletOrder ? true : false,
         cancelReason: "",
         updatedAt: new Date().toISOString()
       };
@@ -2276,8 +2335,11 @@ window.updateOrderStatus = async function(orderId, newStatus) {
 
     if (targetOrder) {
       const isDone = newStatus === "Completed";
+      const walletOrder = isWalletOrderItem(targetOrder);
       const refundLine = !isDone && targetOrder.service !== "Add Money"
-        ? `\n♻️ <b>Wallet Refund:</b> ${Number(targetOrder.price) || 0} TK`
+        ? (walletOrder
+            ? `\nℹ️ <b>Wallet:</b> অর্ডার কমপ্লিট না হওয়ায় টাকা কাটা হয়নি ও অতিরিক্ত রিফান্ড হয়নি`
+            : `\n♻️ <b>Wallet Refund:</b> ${Number(targetOrder.price) || 0} TK`)
         : "";
       await sendTelegramMessage(
         `${isDone ? "✅" : "❌"} <b>অর্ডার স্ট্যাটাস আপডেট: ${escapeHtml(newStatus)}!</b>\n` +
@@ -2356,17 +2418,23 @@ async function saveOrderImmediately(service, pkg, price, uid, senderPhone, trxId
     if (duplicateTrx) throw new Error("এই Transaction ID (TrxID) দিয়ে আগেই অর্ডার জমা দেওয়া হয়েছে!");
   }
 
-  const resolvedTxType = txTypeOverride || (
-    service === "Add Money"
-      ? "bkash_rocket_payment"
-      : (String(senderPhone || "").startsWith("Wallet") ? "wallet_payment" : "bkash_rocket_payment")
-  );
+  const isWalletTx = txTypeOverride === "wallet_payment" || String(senderPhone || "").startsWith("Wallet");
+  const resolvedTxType = txTypeOverride || (service === "Add Money" ? "bkash_rocket_payment" : (isWalletTx ? "wallet_payment" : "bkash_rocket_payment"));
+
+  if (isWalletTx && service !== "Add Money") {
+    const usable = computeUsableWalletBalance(state.orders, session.email);
+    if (usable < (Number(price) || 0)) {
+      throw new Error("আপনার পেন্ডিং ওয়ালেট অর্ডার বাদ দিয়ে পর্যাপ্ত ওয়ালেট ব্যালেন্স নেই।");
+    }
+  }
 
   const newOrder = {
     id: (service === "Add Money" ? "ADD" : "ORD") + Date.now(),
     customerEmail: session.email,
     service,
     txType: resolvedTxType,
+    walletPaidOnComplete: isWalletTx && service !== "Add Money",
+    preventWalletRefund: isWalletTx && service !== "Add Money",
     package: pkg,
     price: Number(price) || 0,
     uid,
@@ -2508,7 +2576,11 @@ function showPaymentStepModal() {
   const userWallet = session && session.role === "customer"
     ? computeUserWallet(cachedState.orders, session.email)
     : 0;
-  const canUseWallet = userWallet >= finalPriceVal && finalPriceVal > 0;
+  const pendingHold = session && session.role === "customer"
+    ? computePendingWalletHold(cachedState.orders, session.email)
+    : 0;
+  const usableWallet = Math.max(0, userWallet - pendingHold);
+  const canUseWallet = usableWallet >= finalPriceVal && finalPriceVal > 0;
 
   modalContainer.classList.remove("hidden");
   modalContainer.innerHTML = `
@@ -2518,8 +2590,8 @@ function showPaymentStepModal() {
 
       ${canUseWallet ? `
         <div class="pay-box" style="border-color:rgba(34,197,94,0.45); background:rgba(34,197,94,0.08);">
-          <div><strong>💰 আপনার ওয়ালেট ব্যালেন্স: ${escapeHtml(userWallet)} TK</strong></div>
-          <p class="panel-sub" style="margin:4px 0 8px;">বিকাশ/রকেট ছাড়াই সরাসরি ওয়ালেট থেকে অর্ডার করতে পারেন।</p>
+          <div><strong>💰 ব্যবহারযোগ্য ওয়ালেট ব্যালেন্স: ${escapeHtml(usableWallet)} TK</strong>${pendingHold > 0 ? ` <small style="color:#fbbf24;">(Pending Hold: ${escapeHtml(pendingHold)} TK)</small>` : ""}</div>
+          <p class="panel-sub" style="margin:4px 0 8px;">অর্ডার কমপ্লিট না হওয়া পর্যন্ত টাকা কাটা হবে না।</p>
           <button type="button" id="payWithWalletBtn" class="btn-ok" style="margin-top:0;">ওয়ালেট ব্যালেন্স দিয়ে অর্ডার করুন</button>
         </div>
       ` : ""}
@@ -2999,7 +3071,8 @@ function renderAll(state) {
   if (!session) return;
   if (session.role === "customer") {
     const wallet = computeUserWallet(state.orders, session.email);
-    miniWalletDisplay.textContent = `${wallet} TK`;
+    const usable = computeUsableWalletBalance(state.orders, session.email);
+    miniWalletDisplay.textContent = `${usable} TK`;
     walletBalanceDisplay.textContent = `${wallet} TK`;
     updateCustomerStats(state.orders, session.email);
   } else {
@@ -3175,7 +3248,10 @@ runSplashSequence();
       const session = typeof getSession === "function" ? getSession() : null;
       if (session && session.role === "customer" && typeof computeUserWallet === "function") {
         const wallet = computeUserWallet(state.orders, session.email);
-        animateWalletNumber(document.getElementById("miniWalletDisplay"), wallet);
+        const usable = typeof computeUsableWalletBalance === "function"
+          ? computeUsableWalletBalance(state.orders, session.email)
+          : wallet;
+        animateWalletNumber(document.getElementById("miniWalletDisplay"), usable);
         animateWalletNumber(document.getElementById("walletBalanceDisplay"), wallet);
       }
       requestAnimationFrame(applyStaggeredReveal);
