@@ -1059,7 +1059,7 @@ function startOrderWatchLoop() {
     });
   }
 
-
+}
 function statusClass(status) {
   const s = String(status || "").toLowerCase();
   if (s === "completed" || s === "resolved") return "tag-done";
