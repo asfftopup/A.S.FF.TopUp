@@ -1827,11 +1827,7 @@ function renderOrders(orders) {
             ? `<button type="button" class="btn-ok btn-mini" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'Completed')">Completed</button>
                <button type="button" class="btn-no btn-mini" onclick="updateOrderStatus('${escapeHtml(order.id)}', 'Cancelled')">Cancelled</button>`
             : ""}
-          ${showRefundToggle
-            ? `<button type="button" class="btn-ghost btn-mini" onclick="toggleOrderWalletRefund('${escapeHtml(order.id)}')">
-                 ${order.preventWalletRefund ? "♻️ রিফান্ড চালু করুন" : "🚫 রিফান্ড বাতিল"}
-               </button>`
-            : ""}
+          
         </div>
       </div>
     `;
