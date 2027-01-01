@@ -1035,7 +1035,6 @@ async function silentLiveSync() {
     if (prevJson !== nextJson) {
       renderAll(freshState);
     }
-    await processExpiredOrdersIfNeeded();
   } catch (err) {
     console.error("Live sync error:", err);
   } finally {
