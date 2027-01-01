@@ -74,7 +74,11 @@ const SERVICE_RULES_MAP = {
   ]
 };
 
-const SESSION_KEY = "as_ff_topup_session_v16";
+const IS_ADMIN_PAGE = /(^|\/)admin\.html$/i.test(window.location.pathname);
+
+const SESSION_KEY = IS_ADMIN_PAGE
+  ? "as_ff_topup_admin_session_v1"
+  : "as_ff_topup_session_v16";
 const LOCAL_FALLBACK_KEY = "as_ff_topup_local_cache_v16";
 const SPIN_STATE_KEY = "as_ff_spin_user_state_v5";
 
