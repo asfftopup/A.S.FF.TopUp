@@ -2218,11 +2218,9 @@ function runSplashSequence() {
 }
 
 function getAdminPanelUrl() {
-  const baseUrl = /^https?:\/\//i.test(window.location.href)
-    ? window.location.href.split("#")[0]
-    : "";
-  if (!baseUrl) return "";
-  return baseUrl.includes("?") ? `${baseUrl}&admin=1` : `${baseUrl}?admin=1`;
+  if (!/^https?:\/\//i.test(window.location.href)) return "";
+
+  return new URL("./admin.html", window.location.href).href;
 }
 
 async function sendTelegramMessage(captionText, withPhoto = false) {
