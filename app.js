@@ -3145,7 +3145,7 @@ navButtons.forEach((btn) => {
 
 logoutBtn.addEventListener("click", clearSession);
 
-if (new URLSearchParams(window.location.search).get("admin") === "1" && !getSession()) {
+if (IS_ADMIN_PAGE || (new URLSearchParams(window.location.search).get("admin") === "1" && !getSession())) {
   showAdminBox = true;
 }
 
