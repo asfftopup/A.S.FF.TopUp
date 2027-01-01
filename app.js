@@ -1772,7 +1772,7 @@ function renderOrders(orders) {
      
     const isCompletedOrder = statusText === "Completed" && order.service !== "Admin Wallet Adjust";
     
-    const noticeText = order.cancelReason || AUTO_CANCEL_NOTICE_TEXT;
+  
 
     const normTrxKey = String(order.trxId || "").trim().toUpperCase();
     const isDuplicateTrx = session.role === "admin" && normTrxKey && !normTrxKey.startsWith("WALLET-") && (trxCounts[normTrxKey] || 0) > 1;
