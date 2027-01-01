@@ -1043,6 +1043,22 @@ async function silentLiveSync() {
 }
 
 function startOrderWatchLoop() {
+  if (orderWatchInterval) {
+    clearInterval(orderWatchInterval);
+    orderWatchInterval = null;
+  }
+
+  updateFlashSaleBar();
+  updateSpinBannerUI();
+
+  if (!liveSyncInterval) {
+    liveSyncInterval = setInterval(silentLiveSync, LIVE_SYNC_INTERVAL_MS);
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) silentLiveSync();
+    });
+  }
+}
   if (orderWatchInterval) clearInterval(orderWatchInterval);
   updateFlashSaleBar();
   orderWatchInterval = setInterval(async () => {
