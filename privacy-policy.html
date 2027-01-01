@@ -1,1 +1,555 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<meta name="robots" content="index, follow">
+<meta name="description" content="A.S FF TopUp Privacy Center — আপনার ব্যক্তিগত তথ্য, গোপনীয়তা এবং ডেটা ব্যবহারের নীতিমালা।">
+<title>Privacy Center | A.S FF TopUp</title>
+
+<style>
+:root {
+  --bg: #070a13;
+  --panel: #101727;
+  --panel2: #151f32;
+  --border: rgba(91,190,255,.18);
+  --cyan: #38dcff;
+  --blue: #557bff;
+  --green: #47e5a0;
+  --text: #edf5ff;
+  --muted: #a4b4ca;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(38,111,255,.15), transparent 38%),
+    radial-gradient(ellipse at 90% 25%, rgba(0,219,255,.08), transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  width: min(100% - 30px, 1050px);
+  margin: auto;
+}
+
+.topbar {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+  background: rgba(7,10,19,.85);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #07101c;
+  font-size: 17px;
+  background: linear-gradient(135deg,var(--cyan),var(--blue));
+  box-shadow: 0 0 22px rgba(56,220,255,.25);
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 15px 48px;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 7px 15px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  color: var(--cyan);
+  background: rgba(56,220,255,.06);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(34px,7vw,65px);
+  line-height: 1.15;
+  margin: 23px 0 15px;
+  font-weight: 900;
+  background: linear-gradient(100deg,#fff,var(--cyan),#8297ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 680px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.hero-date {
+  margin-top: 22px;
+  color: #8095b2;
+  font-size: 12px;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+  margin: 20px 0 40px;
+}
+
+.trust-card {
+  padding: 20px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(145deg,#121e32,#0d1422);
+}
+
+.trust-card .symbol {
+  font-size: 25px;
+}
+
+.trust-card strong {
+  display: block;
+  color: var(--cyan);
+  margin: 5px 0;
+}
+
+.trust-card span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.content-layout {
+  display: grid;
+  grid-template-columns: 245px 1fr;
+  gap: 22px;
+  align-items: start;
+  padding-bottom: 65px;
+}
+
+.sidebar {
+  position: sticky;
+  top: 18px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.sidebar h3 {
+  font-size: 13px;
+  color: var(--cyan);
+  letter-spacing: 1px;
+  margin-top: 0;
+}
+
+.sidebar a {
+  display: block;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sidebar a:hover {
+  color: var(--cyan);
+}
+
+.policy-content {
+  min-width: 0;
+}
+
+.section {
+  padding: 27px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: linear-gradient(145deg,rgba(18,29,47,.96),rgba(12,19,32,.96));
+  scroll-margin-top: 20px;
+}
+
+.section h2 {
+  margin-top: 0;
+  color: var(--cyan);
+  font-size: 21px;
+}
+
+.section p,
+.section li {
+  color: #c5d2e5;
+  font-size: 14px;
+}
+
+.section ul {
+  padding-left: 22px;
+}
+
+.section li {
+  margin: 7px 0;
+}
+
+.notice {
+  padding: 17px;
+  margin: 18px 0;
+  border-left: 3px solid var(--green);
+  border-radius: 8px;
+  background: rgba(71,229,160,.07);
+  color: #d7f9e9;
+  font-size: 13px;
+}
+
+.footer {
+  padding: 35px 15px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  background: #080d18;
+}
+
+.footer strong {
+  color: var(--cyan);
+}
+
+.footer p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 10px 17px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: rgba(56,220,255,.06);
+}
+
+@media(max-width:750px) {
+  .content-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+  }
+
+  .trust-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 48px;
+  }
+
+  .section {
+    padding: 20px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="container brand">
+    <div class="logo">AS</div>
+    <div>
+      A.S FF TOPUP
+      <small>OFFICIAL PRIVACY CENTER</small>
+    </div>
+  </div>
+</header>
+
+<section class="hero container">
+  <span class="eyebrow">PRIVACY • TRANSPARENCY • CONTROL</span>
+  <h1>Your Privacy.<br>Our Responsibility.</h1>
+  <p>
+    আপনার তথ্য, আপনার গোপনীয়তা, আপনার অধিকার।
+    A.S FF TopUp-এ কোন তথ্য কেন ব্যবহার করা হয়,
+    কীভাবে সংরক্ষণ করা হতে পারে এবং আপনার কী কী অধিকার রয়েছে,
+    সবকিছু সহজ ভাষায় জানুন।
+  </p>
+  <div class="hero-date">
+    সর্বশেষ আপডেট: ১ জানুয়ারি ২০২৭
+  </div>
+</section>
+
+<main class="container">
+
+  <div class="trust-grid">
+    <div class="trust-card">
+      <div class="symbol">🔐</div>
+      <strong>Privacy Matters</strong>
+      <span>আপনার গোপনীয়তা গুরুত্বপূর্ণ</span>
+    </div>
+
+    <div class="trust-card">
+      <div class="symbol">📋</div>
+      <strong>Clear Information</strong>
+      <span>তথ্য ব্যবহারে স্বচ্ছতা</span>
+    </div>
+
+    <div class="trust-card">
+      <div class="symbol">🛡️</div>
+      <strong>Responsible Handling</strong>
+      <span>দায়িত্বশীল তথ্য ব্যবস্থাপনা</span>
+    </div>
+  </div>
+
+  <div class="content-layout">
+
+    <aside class="sidebar">
+      <h3>PRIVACY GUIDE</h3>
+      <nav>
+        <a href="#intro">পরিচিতি</a>
+        <a href="#collect">তথ্য সংগ্রহ</a>
+        <a href="#usage">তথ্যের ব্যবহার</a>
+        <a href="#storage">তথ্য সংরক্ষণ</a>
+        <a href="#thirdparty">তৃতীয় পক্ষ</a>
+        <a href="#security">নিরাপত্তা</a>
+        <a href="#rights">আপনার অধিকার</a>
+        <a href="#cookies">ব্রাউজার ডেটা</a>
+        <a href="#children">বয়স সংক্রান্ত নীতি</a>
+        <a href="#changes">নীতির পরিবর্তন</a>
+        <a href="#contact">যোগাযোগ</a>
+      </nav>
+    </aside>
+
+    <div class="policy-content">
+
+      <a class="back-link" href="./index.html">
+        ← মূল ওয়েবসাইটে ফিরে যান
+      </a>
+
+      <section class="section" id="intro">
+        <h2>01. আমাদের Privacy Commitment</h2>
+        <p>
+          A.S FF TopUp ব্যবহারকারীদের তথ্যের গোপনীয়তাকে
+          গুরুত্ব দেয়। এই Privacy Policy আমাদের ওয়েবসাইট
+          ও সংশ্লিষ্ট সেবা ব্যবহারের ক্ষেত্রে প্রযোজ্য।
+        </p>
+        <p>
+          ওয়েবসাইট ব্যবহার করার আগে অনুগ্রহ করে এই নীতিটি
+          মনোযোগ দিয়ে পড়ুন। এখানে আমাদের তথ্য সংগ্রহ,
+          ব্যবহার, সংরক্ষণ এবং শেয়ার করার পদ্ধতি ব্যাখ্যা করা হয়েছে।
+        </p>
+      </section>
+
+      <section class="section" id="collect">
+        <h2>02. আমরা কী ধরনের তথ্য সংগ্রহ করতে পারি?</h2>
+        <p>সেবা প্রদানের প্রয়োজন অনুযায়ী আমরা সংগ্রহ করতে পারি:</p>
+        <ul>
+          <li>নাম ও ইমেইল ঠিকানা।</li>
+          <li>Free Fire Player UID এবং অর্ডারের বিবরণ।</li>
+          <li>প্যাকেজ, মূল্য ও অর্ডার স্ট্যাটাস।</li>
+          <li>পেমেন্ট যাচাইয়ের জন্য Transaction ID ও প্রয়োজনীয় তথ্য।</li>
+          <li>ওয়ালেট ব্যালেন্স ও লেনদেনের ইতিহাস।</li>
+          <li>সাপোর্ট টিকিট ও যোগাযোগের বার্তা।</li>
+          <li>সেবা পরিচালনার জন্য প্রয়োজনীয় প্রযুক্তিগত তথ্য।</li>
+        </ul>
+        <div class="notice">
+          আমরা কেবল সেবা পরিচালনা ও প্রয়োজনীয় যাচাইয়ের
+          সঙ্গে সম্পর্কিত তথ্য সংগ্রহ করার নীতি অনুসরণ করি।
+        </div>
+      </section>
+
+      <section class="section" id="usage">
+        <h2>03. আপনার তথ্য কেন ব্যবহার করা হয়?</h2>
+        <ul>
+          <li>অ্যাকাউন্ট তৈরি ও পরিচালনা করতে।</li>
+          <li>Top-Up অর্ডার গ্রহণ ও প্রসেস করতে।</li>
+          <li>পেমেন্ট ও Transaction যাচাই করতে।</li>
+          <li>ওয়ালেট ও অর্ডারের সঠিক হিসাব রাখতে।</li>
+          <li>আপনার প্রশ্ন ও অভিযোগের উত্তর দিতে।</li>
+          <li>জালিয়াতি ও অননুমোদিত কার্যক্রম প্রতিরোধে সহায়তা করতে।</li>
+          <li>সেবার মান উন্নত করতে।</li>
+        </ul>
+      </section>
+
+      <section class="section" id="storage">
+        <h2>04. তথ্য কোথায় ও কীভাবে সংরক্ষিত হতে পারে?</h2>
+        <p>
+          আমাদের ব্যবহৃত প্রযুক্তি অনুযায়ী কিছু তথ্য Firebase
+          বা অন্যান্য কনফিগার করা স্টোরেজ সেবায় সংরক্ষিত হতে পারে।
+          ব্রাউজারের Local Storage বা Session Storage-এও
+          কিছু তথ্য সাময়িকভাবে থাকতে পারে।
+        </p>
+        <p>
+          তথ্য সংরক্ষণের সময়সীমা সেবার প্রয়োজন,
+          নিরাপত্তা এবং প্রযোজ্য আইনগত বাধ্যবাধকতার ওপর
+          নির্ভর করতে পারে।
+        </p>
+      </section>
+
+      <section class="section" id="thirdparty">
+        <h2>05. Third-Party Services</h2>
+        <p>
+          আমাদের সেবা পরিচালনায় কিছু বাইরের প্ল্যাটফর্ম
+          ব্যবহৃত হতে পারে। যেমন:
+        </p>
+        <ul>
+          <li>Firebase — অ্যাকাউন্ট ও ডেটা ব্যবস্থাপনা।</li>
+          <li>Telegram — যোগাযোগ ও সাপোর্ট।</li>
+          <li>WhatsApp — কাস্টমার যোগাযোগ।</li>
+          <li>বিকাশ, রকেট বা অন্যান্য পেমেন্ট সেবা — লেনদেন।</li>
+        </ul>
+        <p>
+          তৃতীয় পক্ষের সেবায় তথ্য ব্যবহারের ক্ষেত্রে
+          সংশ্লিষ্ট প্রতিষ্ঠানের নিজস্ব Privacy Policy
+          ও শর্তাবলী প্রযোজ্য হবে।
+        </p>
+      </section>
+
+      <section class="section" id="security">
+        <h2>06. Data Security</h2>
+        <p>
+          ব্যবহারকারীর তথ্য সুরক্ষায় যুক্তিসংগত প্রযুক্তিগত
+          ও সাংগঠনিক ব্যবস্থা গ্রহণের চেষ্টা করা হয়।
+          তবে ইন্টারনেট বা অনলাইন স্টোরেজের কোনো ব্যবস্থাই
+          শতভাগ নিরাপত্তার নিশ্চয়তা দিতে পারে না।
+        </p>
+        <div class="notice">
+          আপনার অ্যাকাউন্টের পাসওয়ার্ড, OTP এবং
+          পেমেন্ট সংক্রান্ত গোপন তথ্য কখনো অপরিচিত কারও
+          সঙ্গে শেয়ার করবেন না।
+        </div>
+      </section>
+
+      <section class="section" id="rights">
+        <h2>07. আপনার তথ্যের ওপর আপনার অধিকার</h2>
+        <p>প্রযোজ্য আইন ও সেবার সীমাবদ্ধতা সাপেক্ষে আপনি:</p>
+        <ul>
+          <li>আপনার তথ্য সম্পর্কে জানতে চাইতে পারেন।</li>
+          <li>ভুল তথ্য সংশোধনের অনুরোধ করতে পারেন।</li>
+          <li>তথ্য মুছে ফেলার অনুরোধ করতে পারেন।</li>
+          <li>গোপনীয়তা সম্পর্কিত প্রশ্ন বা অভিযোগ জানাতে পারেন।</li>
+        </ul>
+        <p>
+          নিরাপত্তা, লেনদেনের রেকর্ড বা আইনগত প্রয়োজনে
+          কিছু তথ্য সংরক্ষণ করা প্রয়োজন হতে পারে।
+        </p>
+      </section>
+
+      <section class="section" id="cookies">
+        <h2>08. Cookies ও Browser Storage</h2>
+        <p>
+          ওয়েবসাইটের কিছু ফিচার পরিচালনার জন্য ব্রাউজারের
+          Local Storage, Session Storage বা অন্যান্য
+          অনুরূপ প্রযুক্তি ব্যবহার হতে পারে।
+        </p>
+        <p>
+          ব্রাউজারের সেটিংস থেকে স্টোরেজ নিয়ন্ত্রণ বা
+          মুছে ফেলা যেতে পারে। তবে এতে কিছু ফিচার
+          সঠিকভাবে কাজ নাও করতে পারে।
+        </p>
+      </section>
+
+      <section class="section" id="children">
+        <h2>09. শিশু ও বয়স সংক্রান্ত নীতি</h2>
+        <p>
+          আমাদের সেবা ব্যবহারের ক্ষেত্রে প্রযোজ্য বয়সসীমা
+          এবং স্থানীয় আইন মেনে চলতে হবে। অপ্রাপ্তবয়স্ক
+          ব্যবহারকারীদের ক্ষেত্রে প্রয়োজনীয় অভিভাবকীয়
+          অনুমতি গ্রহণ করতে হবে।
+        </p>
+      </section>
+
+      <section class="section" id="changes">
+        <h2>10. Privacy Policy Updates</h2>
+        <p>
+          সেবা, প্রযুক্তি বা আইনগত প্রয়োজন পরিবর্তিত হলে
+          এই Privacy Policy আপডেট করা হতে পারে।
+          সংশোধিত নীতি এই পেজে প্রকাশ করা হবে।
+        </p>
+        <p>
+          সর্বশেষ আপডেটের তারিখ এই পেজের উপরে উল্লেখ থাকবে।
+        </p>
+      </section>
+
+      <section class="section" id="contact">
+        <h2>11. Contact & Support</h2>
+        <p>
+          Privacy Policy, ব্যক্তিগত তথ্য বা তথ্য সংশোধন
+          সংক্রান্ত প্রশ্নের জন্য আমাদের সাপোর্ট টিমের
+          সঙ্গে যোগাযোগ করুন।
+        </p>
+        <p>
+          <strong>Telegram Support:</strong><br>
+          <a href="https://t.me/A_S_FPTopUp_bot"
+             target="_blank" rel="noopener noreferrer">
+            A.S FF TopUp Official Support
+          </a>
+        </p>
+        <div class="notice">
+          আমাদের সাপোর্টে যোগাযোগের সময় কখনো
+          আপনার পাসওয়ার্ড বা OTP পাঠাবেন না।
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <strong>A.S FF TOPUP</strong>
+    <p>Privacy • Transparency • Responsible Service</p>
+    <p>© 2027 A.S FF TopUp. All Rights Reserved.</p>
+    <a href="./index.html">Return to Home</a>
+  </div>
+</footer>
+
+</body>
+</html>
+
