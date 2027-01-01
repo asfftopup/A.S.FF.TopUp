@@ -1767,8 +1767,7 @@ function renderOrders(orders) {
     const isPendingOrder = statusText === "Pending";
     const isCancelledOrder = statusText === "Cancelled";
     const walletOrder = isWalletOrderItem(order);
-    const isTimedPending = isPendingOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust";
-    const remSec = isTimedPending ? getRemainingOrderSeconds(order.createdAt) : 0;
+
      
     const isCompletedOrder = statusText === "Completed" && order.service !== "Admin Wallet Adjust";
     
