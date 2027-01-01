@@ -3042,7 +3042,7 @@ async function loadAndRender() {
     const state = await fetchCloudState();
     showRuntimeAlert("");
     renderAll(state);
-    await processExpiredOrdersIfNeeded();
+    
   } catch (err) {
     applyStoreCustomizationUI();
     renderPackageCards();
