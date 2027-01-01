@@ -387,10 +387,12 @@ function saveSession(sessionObj) {
 function clearSession() {
   localStorage.removeItem(SESSION_KEY);
   pendingActionAfterAuth = null;
-  showAdminBox = false;
+
+  showAdminBox = IS_ADMIN_PAGE;
   isServicePageOpen = false;
-  activeTab = "order";
+  activeTab = IS_ADMIN_PAGE ? "orders" : "order";
   activeAdminTab = "orders";
+
   syncNavActive();
   applySessionUI();
 }
