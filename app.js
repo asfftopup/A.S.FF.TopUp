@@ -1805,15 +1805,7 @@ function renderOrders(orders) {
         ${walletOrder && isCancelledOrder
           ? `<div style="margin-top:6px; font-size:12px; color:#cbd5e1; font-weight:700;">ℹ️ ওয়ালেট অর্ডার ক্যানসেল হয়েছে: টাকা কাটা হয়নি এবং অতিরিক্ত রিফান্ড যোগ হয়নি।</div>`
           : ""}
-        ${isAutoTimedOut
-          ? `<div class="auto-cancel-notice">
-               <strong>⚠️ অটো ক্যানসেল ও রিফান্ড (${escapeHtml(Number(order.price) || 0)} TK ওয়ালেটে যুক্ত):</strong><br/>
-               ${escapeHtml(noticeText)}
-             </div>`
-          : (isRefundedCancel
-              ? `<div style="margin-top:6px; font-size:12px; color:#4ade80; font-weight:700;">♻️ অর্ডার ক্যানসেল হওয়ায় ওয়ালেটে ${escapeHtml(Number(order.price) || 0)} TK রিফান্ড যোগ হয়েছে</div>`
-              : "")}
-        ${isTimedPending ? `<div class="order-countdown-timer" data-created="${escapeHtml(order.createdAt || "")}" style="margin-top:8px; font-weight:700; font-size:12px; color:${timerColor};">${timerText}</div>` : ""}
+        
         <div class="action-pair">
           <button type="button" class="btn-ghost btn-mini" onclick="viewOrderReceipt('${escapeHtml(order.id)}')">🧾 রিসিট</button>
           ${showAdminDecisionButtons
