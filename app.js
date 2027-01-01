@@ -1058,36 +1058,7 @@ function startOrderWatchLoop() {
       if (!document.hidden) silentLiveSync();
     });
   }
-}
-  if (orderWatchInterval) clearInterval(orderWatchInterval);
-  updateFlashSaleBar();
-  orderWatchInterval = setInterval(async () => {
-    updateFlashSaleBar();
-    updateSpinBannerUI();
 
-    const timerEls = document.querySelectorAll(".order-countdown-timer[data-created]");
-    timerEls.forEach((el) => {
-      const created = el.getAttribute("data-created");
-      const rem = getRemainingOrderSeconds(created);
-      if (rem > 0) {
-        el.textContent = `⏳ অটো-ক্যানসেল টাইমার বাকি: ${formatTime(rem)}`;
-        el.style.color = "#fbbf24";
-      } else {
-        el.textContent = "⏱️ সময় শেষ! অটো ক্যানসেল প্রসেস হচ্ছে...";
-        el.style.color = "#f87171";
-      }
-    });
-
-    await processExpiredOrdersIfNeeded();
-  }, 1000);
-
-  if (!liveSyncInterval) {
-    liveSyncInterval = setInterval(silentLiveSync, LIVE_SYNC_INTERVAL_MS);
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) silentLiveSync();
-    });
-  }
-}
 
 function statusClass(status) {
   const s = String(status || "").toLowerCase();
