@@ -1769,10 +1769,7 @@ function renderOrders(orders) {
     const walletOrder = isWalletOrderItem(order);
     const isTimedPending = isPendingOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust";
     const remSec = isTimedPending ? getRemainingOrderSeconds(order.createdAt) : 0;
-    const timerText = isTimedPending
-      ? (remSec > 0 ? `⏳ অটো-ক্যানসেল টাইমার বাকি: ${formatTime(remSec)}` : "⏱️ সময় শেষ! অটো ক্যানসেল প্রসেস হচ্ছে...")
-      : "";
-    const timerColor = remSec > 0 ? "#fbbf24" : "#f87171";
+    
     const isAutoTimedOut = isCancelledOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && Boolean(order.autoTimeoutRefunded) && !walletOrder;
     const isCompletedOrder = statusText === "Completed" && order.service !== "Admin Wallet Adjust";
     const isRefundedCancel = isCancelledOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && !walletOrder && !order.preventWalletRefund;
