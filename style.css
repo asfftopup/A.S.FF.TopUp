@@ -1833,3 +1833,76 @@ button:active:not(:disabled),
     transition-duration: 0.01ms !important;
   }
 }
+/* =========================================
+   A.S FF TOPUP - ADMIN PAGE
+========================================= */
+
+body.admin-mode .policy-strip,
+body.admin-mode #liveNoticeBanner,
+body.admin-mode #specialOfferBox,
+body.admin-mode .quick-social-grid,
+body.admin-mode #authSection,
+body.admin-mode #profileCard,
+body.admin-mode #tabOrder,
+body.admin-mode #tabSupport,
+body.admin-mode #pwaInstallBanner,
+body.admin-mode .docker-footer {
+  display: none !important;
+}
+
+body.admin-mode #closeAdminBoxBtn {
+  display: none !important;
+}
+
+body.admin-mode .wrap {
+  width: 96%;
+  max-width: 1100px;
+  margin: 20px auto;
+}
+
+body.admin-mode #adminAuthSection {
+  width: 100%;
+  max-width: 520px;
+  margin: 35px auto;
+}
+
+/* =========================================
+   PRIVACY POLICY
+========================================= */
+
+.policy-footer {
+  text-align: center;
+  padding: 18px;
+}
+
+.policy-footer a {
+  color: #67e8f9;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.policy-page {
+  width: 94%;
+  max-width: 900px;
+  margin: 30px auto;
+  color: #e2e8f0;
+  line-height: 1.8;
+}
+
+.policy-page .policy-card {
+  background: rgba(15, 24, 48, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.policy-page h1,
+.policy-page h2 {
+  color: #67e8f9;
+}
+
+.policy-page a {
+  color: #67e8f9;
+  text-decoration: none;
+}
