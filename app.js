@@ -2397,7 +2397,10 @@ function setAuthMode(mode) {
 
 modeRegisterBtn.addEventListener("click", () => setAuthMode("register"));
 modeLoginBtn.addEventListener("click", () => setAuthMode("login"));
-openAdminBoxBtn.addEventListener("click", () => { showAdminBox = true; applySessionUI(); });
+openAdminBoxBtn?.addEventListener("click", () => {
+  showAdminBox = true;
+  applySessionUI();
+});
 closeAdminBoxBtn.addEventListener("click", () => { showAdminBox = false; applySessionUI(); });
 headerAvatarBtn.addEventListener("click", () => {
   activeTab = "account";
