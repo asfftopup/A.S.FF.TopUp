@@ -1078,9 +1078,7 @@ function getTxModeLabel(order) {
   if (isWalletOrderItem(order)) {
     return "ওয়ালেট পেমেন্ট (Completed-এ কাটা হবে)";
   }
-  if (order.status === "Cancelled" || order.txType === "refund_credit") {
-    return "রিফান্ড প্রসেসিং";
-  }
+  
   return "বিকাশ/রকেট অর্ডার";
 }
 
