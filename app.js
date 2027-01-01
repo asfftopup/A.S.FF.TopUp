@@ -1769,8 +1769,7 @@ function renderOrders(orders) {
     const walletOrder = isWalletOrderItem(order);
     const isTimedPending = isPendingOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust";
     const remSec = isTimedPending ? getRemainingOrderSeconds(order.createdAt) : 0;
-    
-    const isAutoTimedOut = isCancelledOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && Boolean(order.autoTimeoutRefunded) && !walletOrder;
+     
     const isCompletedOrder = statusText === "Completed" && order.service !== "Admin Wallet Adjust";
     const isRefundedCancel = isCancelledOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && !walletOrder && !order.preventWalletRefund;
     const noticeText = order.cancelReason || AUTO_CANCEL_NOTICE_TEXT;
