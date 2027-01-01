@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta name="google-site-verification" content="SVBa1SAQ7LV7JyesVKj2T1AAgJeGXdrPvqQpAS1BNqk" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A.S FF TopUp — Official Futuristic Store</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#050814" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" />
+  <link rel="stylesheet" href="./style.css" />
+
+  <script>
+    // স্প্ল্যাশ স্ক্রিন যেন কখনো আটকে না থাকে (Fail-safe)
+    window.__hideSplashSafe = function () {
+      const splash = document.getElementById("splashScreen");
+      if (!splash) return;
+      splash.classList.add("hidden", "fade-out");
+      splash.style.opacity = "0";
+      splash.style.pointerEvents = "none";
+      setTimeout(() => {
+        splash.style.display = "none";
+      }, 250);
+    };
+
+    setTimeout(() => {
+      if (typeof window.__hideSplashSafe === "function") {
+        window.__hideSplashSafe();
+      }
+    }, 1800);
+
+    if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+
+  <script type="module">
+    try {
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js");
+      const { getAnalytics } = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js");
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyCE-FEVFOaGRaDHSk-Wz9v5q3D5Ma6weFA",
+        authDomain: "as-ff-topup.firebaseapp.com",
+        projectId: "as-ff-topup",
+        storageBucket: "as-ff-topup.firebasestorage.app",
+        messagingSenderId: "22387329816",
+        appId: "1:22387329816:web:0a61675d74cade0d7fac6d",
+        measurementId: "G-RXBG2THFP6"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      if (window.location.protocol !== "file:") {
+        getAnalytics(app);
+      }
+    } catch (e) {
+      console.warn("Firebase optional analytics skipped:", e);
+    }
+  </script>
+  <script>
+  if (new URLSearchParams(window.location.search).get("admin") === "1") {
+    window.location.replace("./admin.html");
+  }
+</script>
+</head>
+<body>
+
+  <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+
+  <div class="cyber-bg-layer" aria-hidden="true">
+    <div class="cyber-grid"></div>
+    <div class="cyber-orb cyber-orb-1"></div>
+    <div class="cyber-orb cyber-orb-2"></div>
+    <div class="cyber-orb cyber-orb-3"></div>
+  </div>
+
+  <div id="splashScreen">
+    <div class="splash-ring-wrap">
+      <div class="splash-orbit-ring"></div>
+      <div class="splash-logo">
+        <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp" onerror="this.style.display='none'; this.parentElement.textContent='AS';" />
+      </div>
+    </div>
+    <h2 class="splash-title">A.S FF TopUp</h2>
+    <p class="splash-sub">আপনার বিশ্বস্ত ও দ্রুততম টপ-আপ সেবা</p>
+    <div class="splash-loader-track">
+      <div id="splashLoaderFill" class="splash-loader-fill"></div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div id="headerBrandHome" class="brand" title="Home">
+        <div id="headerLogoBadge" class="logo-badge">
+          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp Logo" onerror="this.onerror=null; this.parentElement.textContent='AS';" />
+        </div>
+        <div class="brand-info">
+          <h1>A.S FF TopUp</h1>
+          <p>সকাল ৮:০০ – রাত ১০:০০ সাপোর্ট খোলা</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button type="button" id="headerInstallBtn" class="btn-ok btn-mini hidden" title="অ্যাপ ইনস্টল করুন">📲 App</button>
+        <span id="miniWalletDisplay" class="mini-wallet hidden">0 TK</span>
+        <div id="headerAvatarBtn" class="header-avatar-btn hidden" title="My Account">
+          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="Profile" />
+        </div>
+        <button type="button" id="logoutBtn" class="btn-ghost btn-mini hidden">লগআউট</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="runtimeAlertBox" class="runtime-alert hidden"></div>
+
+    <div class="policy-strip">
+      <span>⚠️</span>
+      <div><strong>১৮ বছরের নিচে টপ-আপ নিষেধ:</strong> নাবালক বা ১৮ বছরের কম বয়সীদের জন্য অভিভাবকের অনুমতি বাধ্যতামূলক। বেআইনি লেনদেনের জন্য কর্তৃপক্ষ দায়ী নয়।</div>
+    </div>
+
+    <div id="liveNoticeBanner" class="live-notice-banner">
+      <span>📢</span>
+      <span id="liveNoticeText">হালাল ও সৎ ব্যবসাই আমাদের অঙ্গীকার। দ্রুততম সময়ে ডায়মন্ড ও লাইক সার্ভিস চালু আছে।</span>
+    </div>
+
+    <div id="specialOfferBox" class="special-offer-box">
+      <span class="special-offer-badge">🔥 SPECIAL PACKAGE</span>
+      <div id="specialOfferTitle" style="font-size:15px; font-weight:800; color:#fff;">মেগা ডায়মন্ড ও মেম্বারশিপ স্পেশাল অফার</div>
+      <div id="specialOfferDesc" style="font-size:12px; color:#e2e8f0; margin-top:3px;">নিয়মিত আপডেট ও বিশেষ ছাড়ের প্যাকেজ দেখতে নিচের প্যাকেজ বক্স চেক করুন।</div>
+    </div>
+
+    <div class="quick-social-grid">
+      <a id="linkTgSupport" href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="q-social-card">
+        <div class="q-icon qi-tg">✈️</div>
+        <div class="q-text">
+          <strong>Support</strong>
+          <span id="labelTgSupport">Telegram</span>
+        </div>
+      </a>
+      <a id="linkTgGroup" href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="q-social-card">
+        <div class="q-icon qi-grp">👥</div>
+        <div class="q-text">
+          <strong>Group</strong>
+          <span id="labelTgGroup">Join Group</span>
+        </div>
+      </a>
+      <a id="linkFbPage" href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="q-social-card">
+        <div class="q-icon qi-fb">f</div>
+        <div class="q-text">
+          <strong>Page</strong>
+          <span id="labelFbPage">Facebook</span>
+        </div>
+      </a>
+      <a id="linkWaChat" href="https://wa.me/8801820313593" target="_blank" rel="noopener noreferrer" class="q-social-card">
+        <div class="q-icon qi-wa">💬</div>
+        <div class="q-text">
+          <strong>Chat</strong>
+          <span id="labelWaChat">WhatsApp</span>
+        </div>
+      </a>
+    </div>
+
+    <section id="authSection" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="authHeading">অ্যাকাউন্ট তৈরি করুন</h2>
+          <p id="authSubDesc" class="panel-sub">Gmail ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি বা সাইন ইন করুন। একবার করলে আর করতে হবে না।</p>
+        </div>
+      </div>
+
+      <div class="seg-tabs">
+        <button type="button" id="modeRegisterBtn" class="seg-btn active">নতুন অ্যাকাউন্ট</button>
+        <button type="button" id="modeLoginBtn" class="seg-btn">সাইন ইন</button>
+      </div>
+
+      <form id="customerAuthForm">
+        <label for="custGmail" class="field-label">আপনার Gmail ঠিকানা</label>
+        <input type="email" id="custGmail" placeholder="example@gmail.com" required />
+
+        <label for="custPassword" class="field-label">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+        <input type="password" id="custPassword" minlength="6" placeholder="পাসওয়ার্ড লিখুন" required />
+
+        <button type="submit" id="authSubmitBtn">অ্যাকাউন্ট তৈরি করুন</button>
+      </form>
+      <div id="custAuthMsg" class="msg-line"></div>
+    </section>
+
+    <section id="adminAuthSection" class="panel hidden">
+      <div class="panel-head">
+        <h2>Admin Access</h2>
+        <button type="button" id="closeAdminBoxBtn" class="btn-ghost btn-mini">বন্ধ করুন</button>
+      </div>
+      <form id="adminAuthForm">
+        <label for="adminEmail" class="field-label">অ্যাডমিন জিমেইল</label>
+        <input type="text" id="adminEmail" placeholder="Admin Gmail লিখুন" required />
+
+        <label for="adminPassword" class="field-label">অ্যাডমিন পাসওয়ার্ড</label>
+        <input type="password" id="adminPassword" placeholder="পাসওয়ার্ড লিখুন" required />
+
+        <button type="submit">অ্যাডমিন প্যানেলে প্রবেশ করুন</button>
+      </form>
+      <div id="adminAuthMsg" class="msg-line"></div>
+    </section>
+
+    <section id="profileCard" class="panel hidden">
+      <div class="acc-hero">
+        <div class="acc-avatar-wrap">
+          <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="Profile Picture" class="acc-avatar-img" />
+          <span class="acc-active-dot"></span>
+        </div>
+        <h2 id="profileTitle" style="margin:0; font-size:20px;">Member</h2>
+        <div>
+          <span id="rolePill" class="acc-verified-pill">✓ Verified Account</span>
+        </div>
+        <div id="customerPinRow" class="acc-pin-row">
+          <span class="acc-pin-chip">Support PIN: <strong id="supportPinVal">3784</strong></span>
+          <span>⭐ Verified Member</span>
+        </div>
+      </div>
+
+      <div id="walletPanel" class="wallet-card">
+        <small style="color: var(--muted); font-size: 13px;">Wallet Balance (Live)</small>
+        <div id="walletBalanceDisplay" class="wallet-balance">0 TK</div>
+        <button type="button" class="btn-ok btn-mini" style="margin-top: 6px;" onclick="showAddMoneyModal()">+ Add Money</button>
+      </div>
+
+      <div id="rankDashboardCard" class="platinum-rank-card">
+        <div class="platinum-glow"></div>
+        <div class="rank-badge-icon" id="rankBadgeIcon">🥉</div>
+        <div class="rank-level-tag" id="rankLevelLabel">Level 1 • Bronze I</div>
+        <div class="rank-main-name" id="rankTierName">Bronze I</div>
+        <div id="rankSubTagline" style="font-size:12px; color:#cbd5e1; position:relative;">Bronze I — আপনার টপ-আপ যাত্রা শুরু হলো।</div>
+        <div class="rank-progress-track">
+          <div id="rankProgressFill" class="rank-progress-fill" style="width: 0%;"></div>
+        </div>
+        <div id="rankProgressHint" style="font-size:11px; color:#94a3b8; position:relative;">Bronze II লেভেলে যেতে আরও 500 TK খরচ করুন</div>
+      </div>
+
+      <div id="customerStats" class="stats-row">
+        <div class="stat-tile">
+          <small>ORDERS</small>
+          <strong id="statOrdersCount">0</strong>
+        </div>
+        <div class="stat-tile">
+          <small>TOTAL SPEND</small>
+          <strong id="statTotalSpend">0 TK</strong>
+        </div>
+        <div class="stat-tile">
+          <small>WEEKLY SPEND</small>
+          <strong id="statWeeklySpend">0 TK</strong>
+        </div>
+        <div class="stat-tile">
+          <small>RANK</small>
+          <strong id="statRankValue" style="color:#38bdf8;">Bronze I</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="tabOrder" class="panel">
+      <div id="homeCategoryDashboard">
+        <div class="top-promo-stack">
+          <div class="hero-spin-card">
+            <div class="hero-spin-top">
+              <div class="hero-spin-icon">🎡</div>
+              <div>
+                <h2 class="hero-spin-title">লাকি স্পিন হুইল</h2>
+                <p id="spinBannerStatusText" class="hero-spin-sub">চ্যানেল/গ্রুপে জয়েন করে স্পিন করুন এবং আকর্ষণীয় রিওয়ার্ড জিতে নিন!</p>
+              </div>
+            </div>
+            <div id="activeSpinDiscountBadge" class="discount-active-pill hidden"></div>
+            <button type="button" id="openSpinBannerBtn" class="hero-spin-btn" onclick="openSpinWheelModal()">🎡 এখনই স্পিন করুন</button>
+          </div>
+
+          <div class="hero-flash-card">
+            <div class="hero-flash-head">
+              <h2 class="hero-flash-title">⚡ ফ্ল্যাশ সেল</h2>
+              <span id="flashSaleTimer" class="flash-countdown-pill">⏳ 14:59</span>
+            </div>
+            <div id="flashStockInfo" class="hero-flash-stock">স্টক সক্রিয় আছে</div>
+            <button type="button" id="quickFlashSelectBtn" class="hero-flash-btn" onclick="quickSelectFlashPackage()">⚡ কুইক সিলেক্ট প্যাকেজ</button>
+          </div>
+        </div>
+
+        <div id="visualCategoryGrid" class="visual-cat-grid">
+          <div class="visual-cat-card active" data-service="UID TopUp" role="button" tabindex="0" aria-label="UID TopUp">
+            <img src="https://i.postimg.cc/90BRV6G0/1797404379323.jpg" alt="UID TopUp" class="visual-cat-thumb" />
+          </div>
+
+          <div class="visual-cat-card" data-service="Free Fire Auto Likes" role="button" tabindex="0" aria-label="Free Fire Auto Likes">
+            <img src="https://i.postimg.cc/76K3xyH4/1797404883332.jpg" alt="Free Fire Auto Likes" class="visual-cat-thumb" />
+          </div>
+
+          <div class="visual-cat-card" data-service="Glory Bot" role="button" tabindex="0" aria-label="Glory Bot">
+            <img src="https://i.postimg.cc/VvSCmrZr/1797268996968.jpg" alt="Glory Bot" class="visual-cat-thumb" />
+          </div>
+        </div>
+      </div>
+
+      <div id="dedicatedServicePage" class="hidden">
+        <div class="service-page-header">
+          <strong id="activeCategoryTitle" style="font-size:16px; color:#fff;">UID TopUp</strong>
+          <button type="button" id="backToCategoriesBtn" class="btn-ghost btn-mini">← সব ক্যাটাগরি</button>
+        </div>
+
+        <form id="orderForm">
+          <input type="hidden" id="serviceType" value="UID TopUp" />
+
+          <div id="categoryPackageView">
+            <div id="packageGrid" class="pkg-boxes"></div>
+            <input type="hidden" id="packageName" value="" data-price="0" />
+          </div>
+
+          <label for="playerUid" id="uidFieldLabel" class="field-label">ইন-গেম UID কোড</label>
+          <input type="text" id="playerUid" placeholder="যেমন: 6817246793" required />
+
+          <div class="service-rules-box">
+            <div class="service-rules-title">সার্ভিসের নিয়ম ও শর্তাবলী</div>
+            <ul id="serviceRulesList" class="service-rules-list"></ul>
+          </div>
+
+          <button type="submit">পেমেন্টে যান</button>
+        </form>
+        <div id="formStatus" class="msg-line"></div>
+      </div>
+    </section>
+
+    <section id="tabOrdersList" class="panel hidden">
+      <div id="adminSubTabsBar" class="admin-sub-tabs hidden" role="tablist" aria-label="Admin Sections">
+        <button type="button" class="admin-tab-btn active" data-admintab="orders">📋 অর্ডারসমূহ</button>
+        <button type="button" class="admin-tab-btn" data-admintab="packages">💎 প্যাকেজ ও দাম</button>
+        <button type="button" class="admin-tab-btn" data-admintab="spin">🎡 স্পিন ম্যানেজার</button>
+        <button type="button" class="admin-tab-btn" data-admintab="store">🎨 স্টোর কাস্টমাইজ</button>
+        <button type="button" class="admin-tab-btn" data-admintab="payment">💳 পেমেন্ট নম্বর</button>
+        <button type="button" class="admin-tab-btn" data-admintab="members">👥 সদস্য মনিটর</button>
+      </div>
+
+      <div id="adminPriceManager" class="admin-box hidden">
+        <h3>💎 নতুন প্যাকেজ যোগ, স্টক ও দাম ম্যানেজ করুন</h3>
+        <p class="panel-sub">প্যাকেজ যুক্ত করুন, স্টক আউট (`Sold Out`) করুন বা নাম-দাম বদলে লাইভ সেভ করুন।</p>
+
+        <form id="addPackageForm" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+          <div class="price-edit-row" style="flex-wrap:wrap;">
+            <select id="newPkgType" style="width:auto; min-width:130px; padding:8px 10px; font-size:12px;">
+              <option value="uid">UID TopUp</option>
+              <option value="likes">Auto Likes</option>
+              <option value="glory">Glory Bot</option>
+            </select>
+            <input type="text" id="newPkgLabel" placeholder="প্যাকেজের নাম (যেমন: 🤖 Classic Bot)" required />
+            <input type="number" id="newPkgPrice" placeholder="টাকা" min="1" required />
+            <button type="submit" class="btn-mini btn-ok">+ যোগ করুন</button>
+          </div>
+        </form>
+
+        <form id="priceManagerForm">
+          <div id="priceEditorGrid" class="price-edit-grid"></div>
+          <button type="submit" class="btn-ok">সব প্যাকেজ ও দাম আপডেট করুন</button>
+        </form>
+        <div id="priceSaveMsg" class="msg-line"></div>
+      </div>
+
+      <div id="adminSpinManager" class="admin-box hidden">
+        <h3>🎡 স্পিন অফার, প্রাইজ ও ফিক্সড উইনার (ট্যাপ করলে সেটাই উঠবে)</h3>
+        <p class="panel-sub">স্পিনের ডিসকাউন্ট/অফার নিজের মতো বদলান এবং নিচের যেকোনো একটি বক্সে <strong>ট্যাপ</strong> করলে সবাই স্পিন করলে <strong>শুধু সেটাই</strong> উঠবে।</p>
+
+        <div class="pay-box" style="margin:12px 0;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <strong>🎯 ফিক্সড উইনার মোড (যেকোনো একটায় ট্যাপ করুন)</strong>
+            <button type="button" id="clearPinnedSpinBtn" class="btn-ghost btn-mini" onclick="setPinnedSpinPrize('')">🎲 র‍্যান্ডম মোডে ফিরুন</button>
+          </div>
+          <div id="pinnedSpinStatusBanner" style="font-size:12px; color:#4ade80; font-weight:700; margin-bottom:8px;">
+            বর্তমানে র‍্যান্ডম মোড চালু আছে। নিচের যেকোনো অফারে ট্যাপ করলে শুধু সেটাই উঠবে।
+          </div>
+          <div id="spinTapSelectorGrid" class="spin-tap-grid"></div>
+        </div>
+
+        <div class="pay-box" style="margin:12px 0;">
+          <label for="adminSpinLimitMode" class="field-label" style="margin-top:0;">স্পিন লিমিট নিয়ম</label>
+          <select id="adminSpinLimitMode" style="margin-bottom:10px;">
+            <option value="daily_1">প্রতি ২৪ ঘণ্টায় ১ বার স্পিন (ব্যবসায়িক নিরাপত্তার জন্য সেরা)</option>
+            <option value="once_ever">অ্যাকাউন্টে মাত্র ১ বার স্পিন</option>
+            <option value="unlimited">সীমাহীন (শুধুমাত্র টেস্টিংয়ের জন্য)</option>
+          </select>
+          <button type="button" id="saveSpinLimitBtn" class="btn-ok btn-mini">স্পিন লিমিট সেভ করুন</button>
+        </div>
+
+        <form id="addSpinPrizeForm" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+          <div class="price-edit-row" style="flex-wrap:wrap;">
+            <input type="text" id="newSpinLabel" placeholder="অফার/প্রাইজ নাম (যেমন: 🎁 ৫ টাকা ডিসকাউন্ট)" required />
+            <input type="number" id="newSpinDiscount" placeholder="ছাড় (টাকা)" min="0" value="5" required />
+            <input type="number" id="newSpinWeight" placeholder="ওয়েট (১-১০০)" min="1" max="100" value="10" required />
+            <button type="submit" class="btn-mini btn-ok">+ স্পিন অফার যোগ</button>
+          </div>
+        </form>
+
+        <form id="spinManagerForm">
+          <div id="spinEditorGrid" class="price-edit-grid"></div>
+          <button type="submit" class="btn-ok">সব স্পিন অফার ও দাম সেভ করুন</button>
+        </form>
+        <div id="spinSaveMsg" class="msg-line"></div>
+      </div>
+
+      <div id="adminStoreCustomizer" class="admin-box hidden">
+        <h3>🎨 পপআপ সতর্কতা, স্পেশাল অফার, নোটিশ ও সোশ্যাল লিঙ্ক কাস্টমাইজ করুন</h3>
+        <form id="storeCustomizeForm">
+          <label for="adminPopupWarning" class="field-label">পপআপ সতর্কতা / নীতিবাচক নোটিশ বার্তা</label>
+          <textarea id="adminPopupWarning" placeholder="১৮ বছরের নিচে টপ-আপ নিষেধ, বেআইনি লেনদেন বা নীতিগত সতর্কতা লিখুন..." required></textarea>
+
+          <label for="adminSpecialTitle" class="field-label">স্পেশাল প্যাকেজ হেডিং</label>
+          <input type="text" id="adminSpecialTitle" placeholder="যেমন: বিশেষ ফ্ল্যাশ ডায়মন্ড অফার" required />
+
+          <label for="adminSpecialDesc" class="field-label">স্পেশাল প্যাকেজ বিস্তারিত লেখা</label>
+          <input type="text" id="adminSpecialDesc" placeholder="যেমন: আজকের বিশেষ প্যাকেজ ও অফারগুলো নিচে দেওয়া হলো" required />
+
+          <label for="adminLiveNotice" class="field-label">লাইভ নোটিশ বার্তা</label>
+          <input type="text" id="adminLiveNotice" placeholder="সব গ্রাহকের জন্য নোটিশ লিখুন..." required />
+
+          <label for="adminTgSupportUrl" class="field-label">Telegram Support লিঙ্ক</label>
+          <input type="text" id="adminTgSupportUrl" placeholder="https://t.me/..." required />
+
+          <label for="adminTgGroupUrl" class="field-label">Telegram Channel / Group লিঙ্ক (স্পিনের জন্য বাধ্যতামূলক)</label>
+          <input type="text" id="adminTgGroupUrl" placeholder="https://t.me/..." required />
+
+          <label for="adminFbPageUrl" class="field-label">Facebook Page লিঙ্ক</label>
+          <input type="text" id="adminFbPageUrl" placeholder="https://facebook.com/..." required />
+
+          <label for="adminWaChatUrl" class="field-label">WhatsApp Chat লিঙ্ক (https://wa.me/880...)</label>
+          <input type="text" id="adminWaChatUrl" placeholder="https://wa.me/8801820313593" required />
+
+          <button type="submit" class="btn-ok">সব কাস্টমাইজেশন লাইভ সেভ করুন</button>
+        </form>
+        <div id="storeCustomizeMsg" class="msg-line"></div>
+      </div>
+
+      <div id="adminPaymentSettings" class="admin-box hidden">
+        <h3>💳 পেমেন্ট নম্বর আপডেট (পার্সোনাল)</h3>
+        <form id="paymentNumbersForm">
+          <label for="panelBkashNum" class="field-label">বিকাশ নম্বর</label>
+          <input type="text" id="panelBkashNum" placeholder="01820313593" required />
+
+          <label for="panelRocketNum" class="field-label">রকেট নম্বর</label>
+          <input type="text" id="panelRocketNum" placeholder="01820313593" required />
+
+          <button type="submit" class="btn-ok">নম্বর সেভ করুন</button>
+        </form>
+        <div id="paymentSaveMsg" class="msg-line"></div>
+      </div>
+
+      <div id="adminMemberMonitor" class="admin-box hidden">
+        <h3>👥 সদস্য মনিটরিং, ওয়ালেট কন্ট্রোল ও পাসওয়ার্ড রিসেট</h3>
+        <p class="panel-sub">যেকোনো সদস্যের পাশে টাকা লিখে <strong>মাইনাস করুন</strong> বা <strong>+ যোগ করুন</strong> বা <strong>ব্যালেন্স সেট করুন</strong> চাপলেই সাথে সাথে নতুন ব্যালেন্স সেট ও আপডেট হবে।</p>
+        <input type="text" id="memberSearchInput" placeholder="সদস্যের Gmail দিয়ে খুঁজুন..." style="padding:9px 12px; font-size:13px; margin-top:10px;" />
+        <div id="memberMonitorMsg" class="msg-line"></div>
+        <div id="memberMonitorList"></div>
+      </div>
+
+      <div id="adminOrdersSection">
+        <div class="panel-head">
+          <h2 id="ordersHeading">অর্ডারসমূহ</h2>
+          <button type="button" id="refreshBtn" class="btn-ghost btn-mini">লাইভ রিফ্রেশ</button>
+        </div>
+
+        <div class="filter-bar" id="orderFilterBar">
+          <button type="button" class="filter-chip active" data-filter="All">সব</button>
+          <button type="button" class="filter-chip" data-filter="Pending">Pending</button>
+          <button type="button" class="filter-chip" data-filter="Completed">Completed</button>
+          <button type="button" class="filter-chip" data-filter="Cancelled">Cancelled</button>
+        </div>
+        <input type="text" id="orderSearchInput" placeholder="Order ID, UID বা TrxID দিয়ে খুঁজুন..." style="padding:9px 12px; font-size:13px; margin-bottom:6px;" />
+
+        <div id="ordersList"></div>
+      </div>
+    </section>
+
+    <section id="tabSupport" class="panel hidden">
+      <div class="panel-head">
+        <div>
+          <h2>কাস্টমার সাপোর্ট</h2>
+          <p class="panel-sub">সাপোর্ট সময়: প্রতিদিন সকাল ৮:০০টা থেকে রাত ১০:০০টা পর্যন্ত।</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <a id="supCardWa" href="https://wa.me/8801820313593" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div>
+            <strong>WhatsApp সাপোর্ট</strong>
+            <span id="supTextWa">01820313593</span>
+          </div>
+          <span class="contact-badge cb-wa">মেসেজ করুন</span>
+        </a>
+
+        <a id="supCardTg" href="https://t.me/A_S_FPTopUp_bot" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div>
+            <strong>Telegram বট / সাপোর্ট</strong>
+            <span id="supTextTg">@A_S_FPTopUp_bot</span>
+          </div>
+          <span class="contact-badge cb-tg">টেলিগ্রামে যান</span>
+        </a>
+
+        <a href="tel:+8801820313593" class="contact-card">
+          <div>
+            <strong>সরাসরি কল / নম্বর</strong>
+            <span>01820313593</span>
+          </div>
+          <span class="contact-badge cb-ph">কল করুন</span>
+        </a>
+      </div>
+
+      <div id="supportFormBox">
+        <form id="supportForm">
+          <label for="supportOrderId" class="field-label">Order ID (ঐচ্ছিক)</label>
+          <input type="text" id="supportOrderId" placeholder="যেমন: ORD1732512345678" />
+
+          <label for="supportMessage" class="field-label">সমস্যার বিবরণ</label>
+          <textarea id="supportMessage" placeholder="আপনার সমস্যা বিস্তারিত লিখুন..." required></textarea>
+
+          <button type="submit">রিকোয়েস্ট পাঠান</button>
+        </form>
+        <div id="supportStatus" class="msg-line"></div>
+      </div>
+
+      <h3 id="ticketsHeading" style="margin-top: 20px; font-size: 15px;">সাপোর্ট টিকিটসমূহ</h3>
+      <div id="ticketsList"></div>
+    </section>
+
+    <div class="docker-footer policy-footer">
+  <a href="./privacy-policy.html">প্রাইভেসি পলিসি</a>
+</div>
+  </main>
+
+  <!-- কাস্টম অ্যাপ ইনস্টল পপআপ/ব্যানার -->
+  <div id="pwaInstallBanner" class="hidden" style="position:fixed; left:12px; right:12px; bottom:74px; z-index:9998; background:linear-gradient(135deg,#0f172a,#1e293b); border:1px solid #38bdf8; border-radius:14px; padding:12px 14px; box-shadow:0 12px 30px rgba(0,0,0,0.55); align-items:center; justify-content:space-between; gap:10px;">
+    <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+      <img src="https://i.postimg.cc/pTzSZY5j/image-35a7e2c0.jpg" alt="A.S FF TopUp App" style="width:42px; height:42px; border-radius:10px; object-fit:cover; flex-shrink:0;" />
+      <div style="min-width:0;">
+        <div style="font-size:14px; font-weight:800; color:#fff;">A.S FF TopUp App</div>
+        <div id="pwaInstallSub" style="font-size:11px; color:#cbd5e1;">এক ক্লিকে ফোনে অ্যাপ হিসেবে ইনস্টল করুন</div>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+      <button type="button" id="pwaInstallActionBtn" style="background:#22c55e; color:#052e16; font-weight:800; border:none; border-radius:10px; padding:8px 12px; font-size:12px; cursor:pointer; white-space:nowrap;">ইনস্টল করুন</button>
+      <button type="button" id="pwaInstallCloseBtn" style="background:transparent; color:#94a3b8; border:none; font-size:16px; cursor:pointer; padding:4px 6px;" aria-label="Close">✕</button>
+    </div>
+  </div>
+
+  <div id="modalContainer" class="modal-bg hidden"></div>
+
+  <nav id="bottomNav" class="dock-nav">
+    <button type="button" class="dock-btn active" data-tab="order">
+      <span class="nav-ico">🏠</span>
+      <span>Home</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="orders">
+      <span class="nav-ico">📋</span>
+      <span>My Orders</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="addmoney">
+      <span class="dock-plus-circle">+</span>
+      <span>Add Money</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="account">
+      <span class="nav-ico">👤</span>
+      <span>My Account</span>
+    </button>
+  </nav>
+
+  <!-- PWA Install Handler (Play Store style prompt) -->
+  <script>
+    (function () {
+      let deferredPrompt = null;
+      const banner = document.getElementById("pwaInstallBanner");
+      const installBtn = document.getElementById("pwaInstallActionBtn");
+      const headerInstallBtn = document.getElementById("headerInstallBtn");
+      const closeBtn = document.getElementById("pwaInstallCloseBtn");
+      const subText = document.getElementById("pwaInstallSub");
+
+      const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+
+      if (isStandalone || !banner) return;
+
+      async function triggerAppInstall() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const choice = await deferredPrompt.userChoice;
+          if (choice.outcome === "accepted") {
+            banner.style.display = "none";
+            headerInstallBtn?.classList.add("hidden");
+          }
+          deferredPrompt = null;
+        } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+          alert("Safari ব্রাউজারে নিচের Share (□↑) আইকনে চাপুন, এরপর 'Add to Home Screen' সিলেক্ট করে Add দিন।");
+        } else {
+          alert("ব্রাউজারের উপরের ডানপাশে ⋮ মেনু চেপে 'Install app' বা 'Add to Home screen' সিলেক্ট করুন।");
+        }
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        banner.classList.remove("hidden");
+        banner.style.display = "flex";
+        headerInstallBtn?.classList.remove("hidden");
+      });
+
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIos) {
+        setTimeout(() => {
+          subText.textContent = "নিচের Share (□↑) চেপে 'Add to Home Screen' দিন";
+          installBtn.textContent = "নিয়ম দেখুন";
+          banner.classList.remove("hidden");
+          banner.style.display = "flex";
+          headerInstallBtn?.classList.remove("hidden");
+        }, 2200);
+      }
+
+      installBtn?.addEventListener("click", triggerAppInstall);
+      headerInstallBtn?.addEventListener("click", triggerAppInstall);
+
+      closeBtn?.addEventListener("click", () => {
+        banner.style.display = "none";
+      });
+
+      window.addEventListener("appinstalled", () => {
+        banner.style.display = "none";
+        headerInstallBtn?.classList.add("hidden");
+        deferredPrompt = null;
+      });
+    })();
+  </script>
+
+  <script src="./app.js"></script>
+</body>
+</html>
