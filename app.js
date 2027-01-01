@@ -1771,7 +1771,7 @@ function renderOrders(orders) {
     const remSec = isTimedPending ? getRemainingOrderSeconds(order.createdAt) : 0;
      
     const isCompletedOrder = statusText === "Completed" && order.service !== "Admin Wallet Adjust";
-    const isRefundedCancel = isCancelledOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && !walletOrder && !order.preventWalletRefund;
+    
     const noticeText = order.cancelReason || AUTO_CANCEL_NOTICE_TEXT;
 
     const normTrxKey = String(order.trxId || "").trim().toUpperCase();
