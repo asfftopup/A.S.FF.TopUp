@@ -2237,9 +2237,14 @@ window.updateOrderStatus = async function(orderId, newStatus) {
   const session = getSession();
   if (!session || session.role !== "admin") return;
 
-  const actionLabelBn = newStatus === "Completed" ? "Completed (সম্পন্ন)" : "Cancelled (বাতিল)";
+  if (!["Completed", "Cancelled"].includes(newStatus)) return;
+
+  const actionLabelBn = newStatus === "Completed"
+    ? "Completed (সম্পন্ন)"
+    : "Cancelled (বাতিল)";
+
   const confirmMsg = newStatus === "Cancelled"
-    ? `অর্ডার ${orderId} কি সত্যিই Cancelled করবেন?`
+    ? `অর্ডার ${orderId} কি সত্যিই Cancelled করবেন? কোনো স্বয়ংক্রিয় Refund দেওয়া হবে না।`
     : `অর্ডার ${orderId} কি সত্যিই ${actionLabelBn} করবেন?`;
 
   if (!window.confirm(confirmMsg)) return;
@@ -2247,47 +2252,64 @@ window.updateOrderStatus = async function(orderId, newStatus) {
   try {
     const state = await fetchCloudState();
     let targetOrder = null;
+    let changed = false;
+
     state.orders = state.orders.map((item) => {
       if (item.id !== orderId) return item;
+
       if (item.status === "Completed" || item.status === "Cancelled") {
         targetOrder = item;
         return item;
       }
+
       const walletOrder = isWalletOrderItem(item);
-      const refundedNow = newStatus === "Cancelled" && item.service !== "Add Money" && !walletOrder;
+
       const updated = {
         ...item,
-        txType: walletOrder ? "wallet_payment" : (newStatus === "Cancelled" && item.service !== "Add Money" ? "refund_credit" : (item.txType || "bkash_rocket_payment")),
+        txType: walletOrder
+          ? "wallet_payment"
+          : (item.txType || "bkash_rocket_payment"),
         status: newStatus,
-        autoRefunded: refundedNow,
-        autoTimeoutRefunded: false,
-        preventWalletRefund: walletOrder ? true : false,
+        autoRefunded: Boolean(item.autoRefunded),
+        autoTimeoutRefunded: Boolean(item.autoTimeoutRefunded),
+        preventWalletRefund: newStatus === "Cancelled"
+          ? true
+          : Boolean(item.preventWalletRefund),
         cancelReason: "",
         updatedAt: new Date().toISOString()
       };
+
       targetOrder = updated;
+      changed = true;
       return updated;
     });
+
+    if (!targetOrder || !changed) {
+      alert("অর্ডারটি পাওয়া যায়নি অথবা আগে থেকেই Final Status-এ আছে।");
+      return;
+    }
+
     await saveCloudState(state);
     renderAll(state);
 
-    if (targetOrder) {
-      const isDone = newStatus === "Completed";
-      const walletOrder = isWalletOrderItem(targetOrder);
-      const refundLine = !isDone && targetOrder.service !== "Add Money"
-        ? (walletOrder
-            ? `\nℹ️ <b>Wallet:</b> অর্ডার কমপ্লিট না হওয়ায় টাকা কাটা হয়নি ও অতিরিক্ত রিফান্ড হয়নি`
-            : `\n♻️ <b>Wallet Refund:</b> ${Number(targetOrder.price) || 0} TK`)
-        : "";
-      await sendTelegramMessage(
-        `${isDone ? "✅" : "❌"} <b>অর্ডার স্ট্যাটাস আপডেট: ${escapeHtml(newStatus)}!</b>\n` +
-        `🆔 <b>ID:</b> <code>${escapeHtml(targetOrder.id)}</code>\n` +
-        `📧 <b>Gmail:</b> ${escapeHtml(targetOrder.customerEmail)}\n` +
-        `🎮 <b>UID:</b> ${escapeHtml(targetOrder.uid || "N/A")}\n` +
-        `💎 <b>Package:</b> ${escapeHtml(targetOrder.package)}${refundLine}`,
-        false
-      );
-    }
+    const isDone = newStatus === "Completed";
+    const walletOrder = isWalletOrderItem(targetOrder);
+
+    const statusNote = isDone
+      ? ""
+      : (walletOrder
+          ? "\nℹ️ Wallet: বাতিল হওয়ায় টাকা কাটা হয়নি।"
+          : "\nℹ️ স্বয়ংক্রিয় Refund দেওয়া হয়নি। প্রয়োজন হলে অ্যাডমিন আলাদাভাবে Manual Refund দেবেন।");
+
+    await sendTelegramMessage(
+      `${isDone ? "✅" : "❌"} <b>অর্ডার স্ট্যাটাস আপডেট: ${escapeHtml(newStatus)}!</b>\n` +
+      `🆔 <b>ID:</b> <code>${escapeHtml(targetOrder.id)}</code>\n` +
+      `📧 <b>Gmail:</b> ${escapeHtml(targetOrder.customerEmail)}\n` +
+      `🎮 <b>UID:</b> ${escapeHtml(targetOrder.uid || "N/A")}\n` +
+      `💎 <b>Package:</b> ${escapeHtml(targetOrder.package)}${statusNote}`,
+      false
+    );
+
   } catch (err) {
     alert(err.message);
   }
