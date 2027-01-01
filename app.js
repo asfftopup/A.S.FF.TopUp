@@ -1016,61 +1016,9 @@ function isWalletOrderItem(order) {
 }
 
 async function processExpiredOrdersIfNeeded() {
-  if (isAutoCancelling || isSavingState) return false;
-  const hasExpired = (cachedState.orders || []).some((o) => isOrderExpired(o));
-  if (!hasExpired) return false;
-
-  isAutoCancelling = true;
-  try {
-    const state = await fetchCloudState();
-    let changed = false;
-    const cancelledList = [];
-
-    state.orders = (state.orders || []).map((item) => {
-      if (isOrderExpired(item)) {
-        changed = true;
-        const walletOrder = isWalletOrderItem(item);
-        const updatedItem = {
-          ...item,
-          txType: walletOrder ? "wallet_payment" : (item.txType || "refund_credit"),
-          status: "Cancelled",
-          autoRefunded: !walletOrder,
-          autoTimeoutRefunded: !walletOrder,
-          preventWalletRefund: walletOrder,
-          cancelReason: AUTO_CANCEL_NOTICE_TEXT,
-          cancelledAt: new Date().toISOString()
-        };
-        cancelledList.push(updatedItem);
-        return updatedItem;
-      }
-      return item;
-    });
-
-    if (changed) {
-      await saveCloudState(state);
-      renderAll(state);
-      for (const cOrd of cancelledList) {
-        const walletOrder = isWalletOrderItem(cOrd);
-        const refundLine = walletOrder
-          ? `\nℹ️ <b>Wallet:</b> অর্ডার কমপ্লিট না হওয়ায় টাকা কাটা হয়নি ও অতিরিক্ত রিফান্ড হয়নি`
-          : `\n♻️ <b>Refund:</b> ${Number(cOrd.price) || 0} TK`;
-        await sendTelegramMessage(
-          `⏱️ <b>অর্ডার অটো ক্যানসেল!</b>\n` +
-          `🆔 <b>ID:</b> <code>${escapeHtml(cOrd.id)}</code>\n` +
-          `📧 <b>Gmail:</b> ${escapeHtml(cOrd.customerEmail)}\n` +
-          `🎮 <b>UID:</b> ${escapeHtml(cOrd.uid || "N/A")}\n` +
-          `💎 <b>Package:</b> ${escapeHtml(cOrd.package)}${refundLine}`,
-          false
-        );
-      }
-    }
-    return changed;
-  } catch (err) {
-    console.error(err);
-    return false;
-  } finally {
-    isAutoCancelling = false;
-  }
+  // অর্ডার নিজে থেকে Cancel বা Refund হবে না।
+  // অ্যাডমিন নিজে সিদ্ধান্ত নেবেন।
+  return false;
 }
 
 async function silentLiveSync() {
