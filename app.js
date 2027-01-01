@@ -1785,7 +1785,7 @@ function renderOrders(orders) {
     const normTrxKey = String(order.trxId || "").trim().toUpperCase();
     const isDuplicateTrx = session.role === "admin" && normTrxKey && !normTrxKey.startsWith("WALLET-") && (trxCounts[normTrxKey] || 0) > 1;
     const showAdminDecisionButtons = session.role === "admin" && isPendingOrder && !isCancelledOrder;
-    const showRefundToggle = session.role === "admin" && isCancelledOrder && order.service !== "Add Money" && order.service !== "Admin Wallet Adjust" && !walletOrder;
+    
 
     return `
       <div class="order-box">
