@@ -1397,36 +1397,7 @@ window.adminAdjustUserWallet = async function(targetEmail, inputId, direction) {
   }
 };
 
-window.toggleOrderWalletRefund = async function(orderId) {
-  const session = getSession();
-  if (!session || session.role !== "admin") return;
-  try {
-    let state = cachedState;
-    try {
-      state = await fetchCloudState();
-    } catch {
-      state = readLocalBackup() || { ...cachedState };
-    }
 
-    state.orders = (state.orders || []).map((item) => {
-      if (item.id !== orderId) return item;
-      return {
-        ...item,
-        preventWalletRefund: !Boolean(item.preventWalletRefund),
-        updatedAt: new Date().toISOString()
-      };
-    });
-    try {
-      await saveCloudState(state);
-    } catch {
-      saveLocalBackup(state);
-      cachedState = { ...state };
-    }
-    renderAll(state);
-  } catch (err) {
-    alert(err.message);
-  }
-};
 
 window.adminResetMemberPassword = async function(targetEmail, inputId) {
   const session = getSession();
